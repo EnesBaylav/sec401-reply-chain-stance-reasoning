@@ -1,0 +1,3968 @@
+{
+  "schema_version": "1.0",
+  "mode": "final",
+  "seed": 2026,
+  "count": 60,
+  "cases": [
+    {
+      "case_id": "final_001",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 5,
+      "topic_tr": "Güney Kapı bisiklet park alanı",
+      "topic_en": "South Gate bicycle parking area",
+      "query_user": "Deniz",
+      "chain": [
+        {
+          "user": "Burak",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Burak",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Selin",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Mert",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Ece",
+          "target": "Burak",
+          "rel": 1
+        },
+        {
+          "user": "Can",
+          "target": "Ece",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        4,
+        4,
+        0,
+        4
+      ],
+      "distractor_template_indices": [
+        0,
+        4
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 1,
+      "en_ordered": "Burak: I disapprove of the South Gate bicycle parking area.\nSelin: I am of a different opinion from Burak about the South Gate bicycle parking area.\nMert: I agree with Selin about the South Gate bicycle parking area.\nDeniz: I am of the same opinion as Mert about the South Gate bicycle parking area.",
+      "tr_ordered": "Burak: Güney Kapı bisiklet park alanı fikrini onaylamıyorum.\nSelin: Güney Kapı bisiklet park alanı konusunda Burak ile farklı görüşteyim.\nMert: Selin ile Güney Kapı bisiklet park alanı konusunda aynı fikirdeyim.\nDeniz: Güney Kapı bisiklet park alanı konusunda Mert ile aynı düşüncedeyim.",
+      "tr_distractor": "Burak: Güney Kapı bisiklet park alanı fikrini onaylamıyorum.\nEce: Burak ile Güney Kapı bisiklet park alanı konusunda aynı fikirdeyim.\nSelin: Güney Kapı bisiklet park alanı konusunda Burak ile farklı görüşteyim.\nMert: Selin ile Güney Kapı bisiklet park alanı konusunda aynı fikirdeyim.\nDeniz: Güney Kapı bisiklet park alanı konusunda Mert ile aynı düşüncedeyim.\nCan: Güney Kapı bisiklet park alanı konusunda Ece ile aynı düşüncedeyim."
+    },
+    {
+      "case_id": "final_002",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 2,
+      "topic_tr": "Doğu Kampüs servis güzergâhı",
+      "topic_en": "East Campus shuttle route",
+      "query_user": "Kerem",
+      "chain": [
+        {
+          "user": "Burak",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Burak",
+          "rel": 1
+        },
+        {
+          "user": "Mert",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Mert",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Deniz",
+          "target": "Selin",
+          "rel": 1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Deniz",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        3,
+        4,
+        2,
+        4
+      ],
+      "distractor_template_indices": [
+        4,
+        4
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 2,
+      "en_ordered": "Burak: I view the East Campus shuttle route negatively.\nSelin: I am of the same opinion as Burak about the East Campus shuttle route.\nMert: I am not in agreement with Selin on the East Campus shuttle route.\nKerem: I am of a different opinion from Mert about the East Campus shuttle route.",
+      "tr_ordered": "Burak: Doğu Kampüs servis güzergâhı fikrine olumsuz bakıyorum.\nSelin: Doğu Kampüs servis güzergâhı konusunda Burak ile aynı düşüncedeyim.\nMert: Doğu Kampüs servis güzergâhı konusunda Selin ile hemfikir değilim.\nKerem: Doğu Kampüs servis güzergâhı konusunda Mert ile farklı görüşteyim.",
+      "tr_distractor": "Burak: Doğu Kampüs servis güzergâhı fikrine olumsuz bakıyorum.\nSelin: Doğu Kampüs servis güzergâhı konusunda Burak ile aynı düşüncedeyim.\nDeniz: Doğu Kampüs servis güzergâhı konusunda Selin ile aynı düşüncedeyim.\nMert: Doğu Kampüs servis güzergâhı konusunda Selin ile hemfikir değilim.\nKerem: Doğu Kampüs servis güzergâhı konusunda Mert ile farklı görüşteyim.\nZeynep: Doğu Kampüs servis güzergâhı konusunda Deniz ile farklı görüşteyim."
+    },
+    {
+      "case_id": "final_003",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 0,
+      "topic_tr": "Kuzey Park bisiklet yolu",
+      "topic_en": "North Park bike lane",
+      "query_user": "Burak",
+      "chain": [
+        {
+          "user": "Mert",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Selin",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Zeynep",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Can",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Can",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        1,
+        4,
+        3,
+        4
+      ],
+      "distractor_template_indices": [
+        1,
+        2
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 2,
+      "en_ordered": "Mert: I am in favor of the North Park bike lane.\nSelin: I am of a different opinion from Mert about the North Park bike lane.\nZeynep: I think the same way as Selin about the North Park bike lane.\nBurak: I am of a different opinion from Zeynep about the North Park bike lane.",
+      "tr_ordered": "Mert: Kuzey Park bisiklet yolu fikrinin yanındayım.\nSelin: Kuzey Park bisiklet yolu konusunda Mert ile farklı görüşteyim.\nZeynep: Kuzey Park bisiklet yolu konusunda Selin ile aynı şekilde düşünüyorum.\nBurak: Kuzey Park bisiklet yolu konusunda Zeynep ile farklı görüşteyim.",
+      "tr_distractor": "Mert: Kuzey Park bisiklet yolu fikrinin yanındayım.\nSelin: Kuzey Park bisiklet yolu konusunda Mert ile farklı görüşteyim.\nCan: Selin ile Kuzey Park bisiklet yolu konusunda aynı görüşü paylaşmıyorum.\nZeynep: Kuzey Park bisiklet yolu konusunda Selin ile aynı şekilde düşünüyorum.\nBurak: Kuzey Park bisiklet yolu konusunda Zeynep ile farklı görüşteyim.\nFurkan: Kuzey Park bisiklet yolu konusunda Can ile hemfikir değilim."
+    },
+    {
+      "case_id": "final_004",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 1,
+      "topic_tr": "kütüphane gece çalışma saatlerinin uzatılması",
+      "topic_en": "library night study hours extension",
+      "query_user": "Selin",
+      "chain": [
+        {
+          "user": "Mert",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Kerem",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Zeynep",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Deniz",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Deniz",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        2,
+        2,
+        3,
+        0
+      ],
+      "distractor_template_indices": [
+        3,
+        1
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 3,
+      "en_ordered": "Mert: I view the library night study hours extension positively.\nKerem: I am not in agreement with Mert on the library night study hours extension.\nZeynep: I think differently from Kerem about the library night study hours extension.\nSelin: I disagree with Zeynep about the library night study hours extension.",
+      "tr_ordered": "Mert: Kütüphane gece çalışma saatlerinin uzatılması fikrine olumlu bakıyorum.\nKerem: Kütüphane gece çalışma saatlerinin uzatılması konusunda Mert ile hemfikir değilim.\nZeynep: Kütüphane gece çalışma saatlerinin uzatılması konusunda Kerem ile farklı düşünüyorum.\nSelin: Zeynep ile kütüphane gece çalışma saatlerinin uzatılması konusunda aynı fikirde değilim.",
+      "tr_distractor": "Mert: Kütüphane gece çalışma saatlerinin uzatılması fikrine olumlu bakıyorum.\nKerem: Kütüphane gece çalışma saatlerinin uzatılması konusunda Mert ile hemfikir değilim.\nDeniz: Kütüphane gece çalışma saatlerinin uzatılması konusunda Kerem ile aynı şekilde düşünüyorum.\nZeynep: Kütüphane gece çalışma saatlerinin uzatılması konusunda Kerem ile farklı düşünüyorum.\nSelin: Zeynep ile kütüphane gece çalışma saatlerinin uzatılması konusunda aynı fikirde değilim.\nEce: Deniz ile kütüphane gece çalışma saatlerinin uzatılması konusunda aynı görüşü paylaşmıyorum."
+    },
+    {
+      "case_id": "final_005",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 13,
+      "topic_tr": "kampüs radyosu dinleme köşesi",
+      "topic_en": "campus radio listening corner",
+      "query_user": "Furkan",
+      "chain": [
+        {
+          "user": "Selin",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Burak",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Burak",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Can",
+          "target": "Selin",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Can",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        1,
+        3,
+        1,
+        3
+      ],
+      "distractor_template_indices": [
+        0,
+        3
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 3,
+      "en_ordered": "Selin: I am against the campus radio listening corner.\nMert: I think differently from Selin about the campus radio listening corner.\nBurak: I do not share Mert's view on the campus radio listening corner.\nFurkan: I think differently from Burak about the campus radio listening corner.",
+      "tr_ordered": "Selin: Kampüs radyosu dinleme köşesi fikrinin karşısındayım.\nMert: Kampüs radyosu dinleme köşesi konusunda Selin ile farklı düşünüyorum.\nBurak: Mert ile kampüs radyosu dinleme köşesi konusunda aynı görüşü paylaşmıyorum.\nFurkan: Kampüs radyosu dinleme köşesi konusunda Burak ile farklı düşünüyorum.",
+      "tr_distractor": "Selin: Kampüs radyosu dinleme köşesi fikrinin karşısındayım.\nCan: Selin ile kampüs radyosu dinleme köşesi konusunda aynı fikirdeyim.\nMert: Kampüs radyosu dinleme köşesi konusunda Selin ile farklı düşünüyorum.\nBurak: Mert ile kampüs radyosu dinleme köşesi konusunda aynı görüşü paylaşmıyorum.\nFurkan: Kampüs radyosu dinleme köşesi konusunda Burak ile farklı düşünüyorum.\nDeniz: Kampüs radyosu dinleme köşesi konusunda Can ile aynı şekilde düşünüyorum."
+    },
+    {
+      "case_id": "final_006",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 4,
+      "topic_tr": "öğrenci salonu su dolum istasyonu",
+      "topic_en": "student lounge water refill station",
+      "query_user": "Ece",
+      "chain": [
+        {
+          "user": "Kerem",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Zeynep",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Burak",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Mert",
+          "target": "Kerem",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Mert",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        4,
+        2,
+        2,
+        1
+      ],
+      "distractor_template_indices": [
+        4,
+        4
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 1,
+      "en_ordered": "Kerem: I approve of the student lounge water refill station.\nZeynep: I am in agreement with Kerem on the student lounge water refill station.\nBurak: I am in agreement with Zeynep on the student lounge water refill station.\nEce: I do not share Burak's view on the student lounge water refill station.",
+      "tr_ordered": "Kerem: Öğrenci salonu su dolum istasyonu fikrini onaylıyorum.\nZeynep: Öğrenci salonu su dolum istasyonu konusunda Kerem ile hemfikirim.\nBurak: Öğrenci salonu su dolum istasyonu konusunda Zeynep ile hemfikirim.\nEce: Burak ile öğrenci salonu su dolum istasyonu konusunda aynı görüşü paylaşmıyorum.",
+      "tr_distractor": "Kerem: Öğrenci salonu su dolum istasyonu fikrini onaylıyorum.\nMert: Öğrenci salonu su dolum istasyonu konusunda Kerem ile farklı görüşteyim.\nZeynep: Öğrenci salonu su dolum istasyonu konusunda Kerem ile hemfikirim.\nBurak: Öğrenci salonu su dolum istasyonu konusunda Zeynep ile hemfikirim.\nEce: Burak ile öğrenci salonu su dolum istasyonu konusunda aynı görüşü paylaşmıyorum.\nFurkan: Öğrenci salonu su dolum istasyonu konusunda Mert ile farklı görüşteyim."
+    },
+    {
+      "case_id": "final_007",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 11,
+      "topic_tr": "Kuzey Yurdu çamaşırhane yenilemesi",
+      "topic_en": "North Dorm laundry room renovation",
+      "query_user": "Kerem",
+      "chain": [
+        {
+          "user": "Mert",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Deniz",
+          "target": "Can",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Deniz",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Ece",
+          "target": "Deniz",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Ece",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        0,
+        3,
+        1,
+        1
+      ],
+      "distractor_template_indices": [
+        4,
+        3
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 1,
+      "en_ordered": "Mert: I oppose the North Dorm laundry room renovation.\nCan: I think differently from Mert about the North Dorm laundry room renovation.\nDeniz: I share Can's view on the North Dorm laundry room renovation.\nKerem: I share Deniz's view on the North Dorm laundry room renovation.",
+      "tr_ordered": "Mert: Kuzey Yurdu çamaşırhane yenilemesi fikrine karşıyım.\nCan: Kuzey Yurdu çamaşırhane yenilemesi konusunda Mert ile farklı düşünüyorum.\nDeniz: Kuzey Yurdu çamaşırhane yenilemesi konusunda Can ile aynı görüşü paylaşıyorum.\nKerem: Kuzey Yurdu çamaşırhane yenilemesi konusunda Deniz ile aynı görüşü paylaşıyorum.",
+      "tr_distractor": "Mert: Kuzey Yurdu çamaşırhane yenilemesi fikrine karşıyım.\nCan: Kuzey Yurdu çamaşırhane yenilemesi konusunda Mert ile farklı düşünüyorum.\nDeniz: Kuzey Yurdu çamaşırhane yenilemesi konusunda Can ile aynı görüşü paylaşıyorum.\nEce: Kuzey Yurdu çamaşırhane yenilemesi konusunda Deniz ile aynı düşüncedeyim.\nKerem: Kuzey Yurdu çamaşırhane yenilemesi konusunda Deniz ile aynı görüşü paylaşıyorum.\nBurak: Kuzey Yurdu çamaşırhane yenilemesi konusunda Ece ile farklı düşünüyorum."
+    },
+    {
+      "case_id": "final_008",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 7,
+      "topic_tr": "Ana Kütüphane sessiz okuma salonu",
+      "topic_en": "Main Library quiet reading room",
+      "query_user": "Mert",
+      "chain": [
+        {
+          "user": "Selin",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Selin",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Deniz",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Ali",
+          "target": "Selin",
+          "rel": 1
+        },
+        {
+          "user": "Furkan",
+          "target": "Ali",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        0,
+        2,
+        2,
+        0
+      ],
+      "distractor_template_indices": [
+        2,
+        2
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 2,
+      "en_ordered": "Selin: I oppose the Main Library quiet reading room.\nCan: I am in agreement with Selin on the Main Library quiet reading room.\nDeniz: I am not in agreement with Can on the Main Library quiet reading room.\nMert: I disagree with Deniz about the Main Library quiet reading room.",
+      "tr_ordered": "Selin: Ana Kütüphane sessiz okuma salonu fikrine karşıyım.\nCan: Ana Kütüphane sessiz okuma salonu konusunda Selin ile hemfikirim.\nDeniz: Ana Kütüphane sessiz okuma salonu konusunda Can ile hemfikir değilim.\nMert: Deniz ile Ana Kütüphane sessiz okuma salonu konusunda aynı fikirde değilim.",
+      "tr_distractor": "Selin: Ana Kütüphane sessiz okuma salonu fikrine karşıyım.\nAli: Ana Kütüphane sessiz okuma salonu konusunda Selin ile hemfikirim.\nCan: Ana Kütüphane sessiz okuma salonu konusunda Selin ile hemfikirim.\nDeniz: Ana Kütüphane sessiz okuma salonu konusunda Can ile hemfikir değilim.\nMert: Deniz ile Ana Kütüphane sessiz okuma salonu konusunda aynı fikirde değilim.\nFurkan: Ana Kütüphane sessiz okuma salonu konusunda Ali ile hemfikir değilim."
+    },
+    {
+      "case_id": "final_009",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 18,
+      "topic_tr": "Batı Kütüphanesi gazete arşivi odası",
+      "topic_en": "West Library newspaper archive room",
+      "query_user": "Deniz",
+      "chain": [
+        {
+          "user": "Mert",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Furkan",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Burak",
+          "target": "Furkan",
+          "rel": -1
+        },
+        {
+          "user": "Deniz",
+          "target": "Burak",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Selin",
+          "target": "Furkan",
+          "rel": -1
+        },
+        {
+          "user": "Ece",
+          "target": "Selin",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        1,
+        4,
+        4,
+        1
+      ],
+      "distractor_template_indices": [
+        3,
+        4
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 2,
+      "en_ordered": "Mert: I am in favor of the West Library newspaper archive room.\nFurkan: I am of a different opinion from Mert about the West Library newspaper archive room.\nBurak: I am of a different opinion from Furkan about the West Library newspaper archive room.\nDeniz: I share Burak's view on the West Library newspaper archive room.",
+      "tr_ordered": "Mert: Batı Kütüphanesi gazete arşivi odası fikrinin yanındayım.\nFurkan: Batı Kütüphanesi gazete arşivi odası konusunda Mert ile farklı görüşteyim.\nBurak: Batı Kütüphanesi gazete arşivi odası konusunda Furkan ile farklı görüşteyim.\nDeniz: Batı Kütüphanesi gazete arşivi odası konusunda Burak ile aynı görüşü paylaşıyorum.",
+      "tr_distractor": "Mert: Batı Kütüphanesi gazete arşivi odası fikrinin yanındayım.\nFurkan: Batı Kütüphanesi gazete arşivi odası konusunda Mert ile farklı görüşteyim.\nSelin: Batı Kütüphanesi gazete arşivi odası konusunda Furkan ile farklı düşünüyorum.\nBurak: Batı Kütüphanesi gazete arşivi odası konusunda Furkan ile farklı görüşteyim.\nDeniz: Batı Kütüphanesi gazete arşivi odası konusunda Burak ile aynı görüşü paylaşıyorum.\nEce: Batı Kütüphanesi gazete arşivi odası konusunda Selin ile farklı görüşteyim."
+    },
+    {
+      "case_id": "final_010",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 6,
+      "topic_tr": "kampüs üretim atölyesi ekipman fonu",
+      "topic_en": "campus makerspace equipment fund",
+      "query_user": "Ali",
+      "chain": [
+        {
+          "user": "Deniz",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Burak",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Selin",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Zeynep",
+          "target": "Deniz",
+          "rel": 1
+        },
+        {
+          "user": "Furkan",
+          "target": "Zeynep",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        3,
+        1,
+        3,
+        0
+      ],
+      "distractor_template_indices": [
+        4,
+        1
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 3,
+      "en_ordered": "Deniz: I stand behind the campus makerspace equipment fund.\nBurak: I do not share Deniz's view on the campus makerspace equipment fund.\nSelin: I think differently from Burak about the campus makerspace equipment fund.\nAli: I disagree with Selin about the campus makerspace equipment fund.",
+      "tr_ordered": "Deniz: Kampüs üretim atölyesi ekipman fonu fikrinin arkasındayım.\nBurak: Deniz ile kampüs üretim atölyesi ekipman fonu konusunda aynı görüşü paylaşmıyorum.\nSelin: Kampüs üretim atölyesi ekipman fonu konusunda Burak ile farklı düşünüyorum.\nAli: Selin ile kampüs üretim atölyesi ekipman fonu konusunda aynı fikirde değilim.",
+      "tr_distractor": "Deniz: Kampüs üretim atölyesi ekipman fonu fikrinin arkasındayım.\nZeynep: Kampüs üretim atölyesi ekipman fonu konusunda Deniz ile aynı düşüncedeyim.\nBurak: Deniz ile kampüs üretim atölyesi ekipman fonu konusunda aynı görüşü paylaşmıyorum.\nSelin: Kampüs üretim atölyesi ekipman fonu konusunda Burak ile farklı düşünüyorum.\nAli: Selin ile kampüs üretim atölyesi ekipman fonu konusunda aynı fikirde değilim.\nFurkan: Kampüs üretim atölyesi ekipman fonu konusunda Zeynep ile aynı görüşü paylaşıyorum."
+    },
+    {
+      "case_id": "final_011",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 8,
+      "topic_tr": "Batı Kampüs yürüyüş yolu aydınlatması",
+      "topic_en": "West Campus walking path lighting",
+      "query_user": "Zeynep",
+      "chain": [
+        {
+          "user": "Can",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Kerem",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Selin",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Deniz",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Ece",
+          "target": "Deniz",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        3,
+        2,
+        1,
+        2
+      ],
+      "distractor_template_indices": [
+        3,
+        3
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 3,
+      "en_ordered": "Can: I view the West Campus walking path lighting negatively.\nKerem: I am not in agreement with Can on the West Campus walking path lighting.\nSelin: I do not share Kerem's view on the West Campus walking path lighting.\nZeynep: I am not in agreement with Selin on the West Campus walking path lighting.",
+      "tr_ordered": "Can: Batı Kampüs yürüyüş yolu aydınlatması fikrine olumsuz bakıyorum.\nKerem: Batı Kampüs yürüyüş yolu aydınlatması konusunda Can ile hemfikir değilim.\nSelin: Kerem ile Batı Kampüs yürüyüş yolu aydınlatması konusunda aynı görüşü paylaşmıyorum.\nZeynep: Batı Kampüs yürüyüş yolu aydınlatması konusunda Selin ile hemfikir değilim.",
+      "tr_distractor": "Can: Batı Kampüs yürüyüş yolu aydınlatması fikrine olumsuz bakıyorum.\nDeniz: Batı Kampüs yürüyüş yolu aydınlatması konusunda Can ile farklı düşünüyorum.\nKerem: Batı Kampüs yürüyüş yolu aydınlatması konusunda Can ile hemfikir değilim.\nSelin: Kerem ile Batı Kampüs yürüyüş yolu aydınlatması konusunda aynı görüşü paylaşmıyorum.\nZeynep: Batı Kampüs yürüyüş yolu aydınlatması konusunda Selin ile hemfikir değilim.\nEce: Batı Kampüs yürüyüş yolu aydınlatması konusunda Deniz ile farklı düşünüyorum."
+    },
+    {
+      "case_id": "final_012",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 12,
+      "topic_tr": "Merkez Meydan banklarının değiştirilmesi",
+      "topic_en": "Central Plaza bench replacement",
+      "query_user": "Burak",
+      "chain": [
+        {
+          "user": "Selin",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Ece",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Mert",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Can",
+          "target": "Selin",
+          "rel": 1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Can",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        0,
+        4,
+        4,
+        2
+      ],
+      "distractor_template_indices": [
+        1,
+        0
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 1,
+      "en_ordered": "Selin: I support the Central Plaza bench replacement.\nEce: I am of a different opinion from Selin about the Central Plaza bench replacement.\nMert: I am of the same opinion as Ece about the Central Plaza bench replacement.\nBurak: I am in agreement with Mert on the Central Plaza bench replacement.",
+      "tr_ordered": "Selin: Merkez Meydan banklarının değiştirilmesi fikrini destekliyorum.\nEce: Merkez Meydan banklarının değiştirilmesi konusunda Selin ile farklı görüşteyim.\nMert: Merkez Meydan banklarının değiştirilmesi konusunda Ece ile aynı düşüncedeyim.\nBurak: Merkez Meydan banklarının değiştirilmesi konusunda Mert ile hemfikirim.",
+      "tr_distractor": "Selin: Merkez Meydan banklarının değiştirilmesi fikrini destekliyorum.\nCan: Merkez Meydan banklarının değiştirilmesi konusunda Selin ile aynı görüşü paylaşıyorum.\nEce: Merkez Meydan banklarının değiştirilmesi konusunda Selin ile farklı görüşteyim.\nMert: Merkez Meydan banklarının değiştirilmesi konusunda Ece ile aynı düşüncedeyim.\nBurak: Merkez Meydan banklarının değiştirilmesi konusunda Mert ile hemfikirim.\nZeynep: Can ile Merkez Meydan banklarının değiştirilmesi konusunda aynı fikirdeyim."
+    },
+    {
+      "case_id": "final_013",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 9,
+      "topic_tr": "öğrenci yemekhanesi kompost kutuları",
+      "topic_en": "student cafeteria compost bins",
+      "query_user": "Deniz",
+      "chain": [
+        {
+          "user": "Burak",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Burak",
+          "rel": 1
+        },
+        {
+          "user": "Furkan",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Furkan",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Ece",
+          "target": "Furkan",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Ece",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        1,
+        2,
+        4,
+        4
+      ],
+      "distractor_template_indices": [
+        0,
+        4
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 1,
+      "en_ordered": "Burak: I am against the student cafeteria compost bins.\nMert: I am in agreement with Burak on the student cafeteria compost bins.\nFurkan: I am of the same opinion as Mert about the student cafeteria compost bins.\nDeniz: I am of a different opinion from Furkan about the student cafeteria compost bins.",
+      "tr_ordered": "Burak: Öğrenci yemekhanesi kompost kutuları fikrinin karşısındayım.\nMert: Öğrenci yemekhanesi kompost kutuları konusunda Burak ile hemfikirim.\nFurkan: Öğrenci yemekhanesi kompost kutuları konusunda Mert ile aynı düşüncedeyim.\nDeniz: Öğrenci yemekhanesi kompost kutuları konusunda Furkan ile farklı görüşteyim.",
+      "tr_distractor": "Burak: Öğrenci yemekhanesi kompost kutuları fikrinin karşısındayım.\nMert: Öğrenci yemekhanesi kompost kutuları konusunda Burak ile hemfikirim.\nFurkan: Öğrenci yemekhanesi kompost kutuları konusunda Mert ile aynı düşüncedeyim.\nEce: Furkan ile öğrenci yemekhanesi kompost kutuları konusunda aynı fikirdeyim.\nDeniz: Öğrenci yemekhanesi kompost kutuları konusunda Furkan ile farklı görüşteyim.\nKerem: Öğrenci yemekhanesi kompost kutuları konusunda Ece ile aynı düşüncedeyim."
+    },
+    {
+      "case_id": "final_014",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 15,
+      "topic_tr": "Doğu Bloğu çalışma odası rezervasyon panosu",
+      "topic_en": "East Hall study room booking board",
+      "query_user": "Kerem",
+      "chain": [
+        {
+          "user": "Ece",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Ece",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Deniz",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Can",
+          "target": "Ece",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Can",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        0,
+        2,
+        0,
+        3
+      ],
+      "distractor_template_indices": [
+        0,
+        2
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 2,
+      "en_ordered": "Ece: I oppose the East Hall study room booking board.\nZeynep: I am in agreement with Ece on the East Hall study room booking board.\nDeniz: I disagree with Zeynep about the East Hall study room booking board.\nKerem: I think differently from Deniz about the East Hall study room booking board.",
+      "tr_ordered": "Ece: Doğu Bloğu çalışma odası rezervasyon panosu fikrine karşıyım.\nZeynep: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Ece ile hemfikirim.\nDeniz: Zeynep ile Doğu Bloğu çalışma odası rezervasyon panosu konusunda aynı fikirde değilim.\nKerem: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Deniz ile farklı düşünüyorum.",
+      "tr_distractor": "Ece: Doğu Bloğu çalışma odası rezervasyon panosu fikrine karşıyım.\nCan: Ece ile Doğu Bloğu çalışma odası rezervasyon panosu konusunda aynı fikirde değilim.\nZeynep: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Ece ile hemfikirim.\nDeniz: Zeynep ile Doğu Bloğu çalışma odası rezervasyon panosu konusunda aynı fikirde değilim.\nKerem: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Deniz ile farklı düşünüyorum.\nSelin: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Can ile hemfikirim."
+    },
+    {
+      "case_id": "final_015",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 14,
+      "topic_tr": "kütüphane kitap iade kutusu",
+      "topic_en": "library book return drop box",
+      "query_user": "Kerem",
+      "chain": [
+        {
+          "user": "Can",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Burak",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Furkan",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Ece",
+          "target": "Can",
+          "rel": 1
+        },
+        {
+          "user": "Ali",
+          "target": "Ece",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        1,
+        2,
+        2,
+        0
+      ],
+      "distractor_template_indices": [
+        2,
+        3
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 2,
+      "en_ordered": "Can: I am in favor of the library book return drop box.\nBurak: I am not in agreement with Can on the library book return drop box.\nFurkan: I am in agreement with Burak on the library book return drop box.\nKerem: I disagree with Furkan about the library book return drop box.",
+      "tr_ordered": "Can: Kütüphane kitap iade kutusu fikrinin yanındayım.\nBurak: Kütüphane kitap iade kutusu konusunda Can ile hemfikir değilim.\nFurkan: Kütüphane kitap iade kutusu konusunda Burak ile hemfikirim.\nKerem: Furkan ile kütüphane kitap iade kutusu konusunda aynı fikirde değilim.",
+      "tr_distractor": "Can: Kütüphane kitap iade kutusu fikrinin yanındayım.\nEce: Kütüphane kitap iade kutusu konusunda Can ile hemfikirim.\nBurak: Kütüphane kitap iade kutusu konusunda Can ile hemfikir değilim.\nFurkan: Kütüphane kitap iade kutusu konusunda Burak ile hemfikirim.\nKerem: Furkan ile kütüphane kitap iade kutusu konusunda aynı fikirde değilim.\nAli: Kütüphane kitap iade kutusu konusunda Ece ile farklı düşünüyorum."
+    },
+    {
+      "case_id": "final_016",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 19,
+      "topic_tr": "Güney Kampüs meyve ağacı dikimi",
+      "topic_en": "South Campus fruit tree planting",
+      "query_user": "Mert",
+      "chain": [
+        {
+          "user": "Ali",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Ali",
+          "rel": -1
+        },
+        {
+          "user": "Burak",
+          "target": "Kerem",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Burak",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Zeynep",
+          "target": "Kerem",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Zeynep",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        4,
+        4,
+        2,
+        2
+      ],
+      "distractor_template_indices": [
+        3,
+        2
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 3,
+      "en_ordered": "Ali: I approve of the South Campus fruit tree planting.\nKerem: I am of a different opinion from Ali about the South Campus fruit tree planting.\nBurak: I am not in agreement with Kerem on the South Campus fruit tree planting.\nMert: I am not in agreement with Burak on the South Campus fruit tree planting.",
+      "tr_ordered": "Ali: Güney Kampüs meyve ağacı dikimi fikrini onaylıyorum.\nKerem: Güney Kampüs meyve ağacı dikimi konusunda Ali ile farklı görüşteyim.\nBurak: Güney Kampüs meyve ağacı dikimi konusunda Kerem ile hemfikir değilim.\nMert: Güney Kampüs meyve ağacı dikimi konusunda Burak ile hemfikir değilim.",
+      "tr_distractor": "Ali: Güney Kampüs meyve ağacı dikimi fikrini onaylıyorum.\nKerem: Güney Kampüs meyve ağacı dikimi konusunda Ali ile farklı görüşteyim.\nZeynep: Güney Kampüs meyve ağacı dikimi konusunda Kerem ile farklı düşünüyorum.\nBurak: Güney Kampüs meyve ağacı dikimi konusunda Kerem ile hemfikir değilim.\nMert: Güney Kampüs meyve ağacı dikimi konusunda Burak ile hemfikir değilim.\nCan: Güney Kampüs meyve ağacı dikimi konusunda Zeynep ile hemfikirim."
+    },
+    {
+      "case_id": "final_017",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 17,
+      "topic_tr": "öğrenci merkezi masa tenisi masaları",
+      "topic_en": "student center table tennis tables",
+      "query_user": "Zeynep",
+      "chain": [
+        {
+          "user": "Kerem",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Deniz",
+          "target": "Kerem",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Mert",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Furkan",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Furkan",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        4,
+        2,
+        3,
+        2
+      ],
+      "distractor_template_indices": [
+        3,
+        0
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 3,
+      "en_ordered": "Kerem: I disapprove of the student center table tennis tables.\nDeniz: I am not in agreement with Kerem on the student center table tennis tables.\nMert: I think differently from Deniz about the student center table tennis tables.\nZeynep: I am not in agreement with Mert on the student center table tennis tables.",
+      "tr_ordered": "Kerem: Öğrenci merkezi masa tenisi masaları fikrini onaylamıyorum.\nDeniz: Öğrenci merkezi masa tenisi masaları konusunda Kerem ile hemfikir değilim.\nMert: Öğrenci merkezi masa tenisi masaları konusunda Deniz ile farklı düşünüyorum.\nZeynep: Öğrenci merkezi masa tenisi masaları konusunda Mert ile hemfikir değilim.",
+      "tr_distractor": "Kerem: Öğrenci merkezi masa tenisi masaları fikrini onaylamıyorum.\nDeniz: Öğrenci merkezi masa tenisi masaları konusunda Kerem ile hemfikir değilim.\nFurkan: Öğrenci merkezi masa tenisi masaları konusunda Deniz ile farklı düşünüyorum.\nMert: Öğrenci merkezi masa tenisi masaları konusunda Deniz ile farklı düşünüyorum.\nZeynep: Öğrenci merkezi masa tenisi masaları konusunda Mert ile hemfikir değilim.\nAli: Furkan ile öğrenci merkezi masa tenisi masaları konusunda aynı fikirdeyim."
+    },
+    {
+      "case_id": "final_018",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 16,
+      "topic_tr": "kampüs rasathanesi açık akşam etkinliği",
+      "topic_en": "campus observatory open evening",
+      "query_user": "Zeynep",
+      "chain": [
+        {
+          "user": "Ece",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Furkan",
+          "target": "Ece",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Furkan",
+          "rel": 1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Kerem",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Ali",
+          "target": "Ece",
+          "rel": 1
+        },
+        {
+          "user": "Can",
+          "target": "Ali",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        4,
+        0,
+        4,
+        2
+      ],
+      "distractor_template_indices": [
+        0,
+        1
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 1,
+      "en_ordered": "Ece: I approve of the campus observatory open evening.\nFurkan: I disagree with Ece about the campus observatory open evening.\nKerem: I am of the same opinion as Furkan about the campus observatory open evening.\nZeynep: I am in agreement with Kerem on the campus observatory open evening.",
+      "tr_ordered": "Ece: Kampüs rasathanesi açık akşam etkinliği fikrini onaylıyorum.\nFurkan: Ece ile kampüs rasathanesi açık akşam etkinliği konusunda aynı fikirde değilim.\nKerem: Kampüs rasathanesi açık akşam etkinliği konusunda Furkan ile aynı düşüncedeyim.\nZeynep: Kampüs rasathanesi açık akşam etkinliği konusunda Kerem ile hemfikirim.",
+      "tr_distractor": "Ece: Kampüs rasathanesi açık akşam etkinliği fikrini onaylıyorum.\nAli: Ece ile kampüs rasathanesi açık akşam etkinliği konusunda aynı fikirdeyim.\nFurkan: Ece ile kampüs rasathanesi açık akşam etkinliği konusunda aynı fikirde değilim.\nKerem: Kampüs rasathanesi açık akşam etkinliği konusunda Furkan ile aynı düşüncedeyim.\nZeynep: Kampüs rasathanesi açık akşam etkinliği konusunda Kerem ile hemfikirim.\nCan: Kampüs rasathanesi açık akşam etkinliği konusunda Ali ile aynı görüşü paylaşıyorum."
+    },
+    {
+      "case_id": "final_019",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 10,
+      "topic_tr": "kampüs geri dönüşüm istasyonlarının genişletilmesi",
+      "topic_en": "campus recycling station expansion",
+      "query_user": "Ali",
+      "chain": [
+        {
+          "user": "Kerem",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Burak",
+          "target": "Kerem",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Burak",
+          "rel": 1
+        },
+        {
+          "user": "Ali",
+          "target": "Zeynep",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Mert",
+          "target": "Burak",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Mert",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        0,
+        3,
+        4,
+        1
+      ],
+      "distractor_template_indices": [
+        3,
+        3
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 1,
+      "en_ordered": "Kerem: I oppose the campus recycling station expansion.\nBurak: I think differently from Kerem about the campus recycling station expansion.\nZeynep: I am of the same opinion as Burak about the campus recycling station expansion.\nAli: I share Zeynep's view on the campus recycling station expansion.",
+      "tr_ordered": "Kerem: Kampüs geri dönüşüm istasyonlarının genişletilmesi fikrine karşıyım.\nBurak: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Kerem ile farklı düşünüyorum.\nZeynep: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Burak ile aynı düşüncedeyim.\nAli: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Zeynep ile aynı görüşü paylaşıyorum.",
+      "tr_distractor": "Kerem: Kampüs geri dönüşüm istasyonlarının genişletilmesi fikrine karşıyım.\nBurak: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Kerem ile farklı düşünüyorum.\nMert: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Burak ile aynı şekilde düşünüyorum.\nZeynep: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Burak ile aynı düşüncedeyim.\nAli: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Zeynep ile aynı görüşü paylaşıyorum.\nEce: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Mert ile farklı düşünüyorum."
+    },
+    {
+      "case_id": "final_020",
+      "mode": "final",
+      "hop_depth": 3,
+      "topic_index": 3,
+      "topic_tr": "Merkez Kampüs topluluk bahçesi",
+      "topic_en": "Central Campus community garden",
+      "query_user": "Zeynep",
+      "chain": [
+        {
+          "user": "Deniz",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Kerem",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Burak",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Burak",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        4,
+        4,
+        3,
+        2
+      ],
+      "distractor_template_indices": [
+        0,
+        0
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 2,
+      "en_ordered": "Deniz: I disapprove of the Central Campus community garden.\nSelin: I am of a different opinion from Deniz about the Central Campus community garden.\nKerem: I think differently from Selin about the Central Campus community garden.\nZeynep: I am in agreement with Kerem on the Central Campus community garden.",
+      "tr_ordered": "Deniz: Merkez Kampüs topluluk bahçesi fikrini onaylamıyorum.\nSelin: Merkez Kampüs topluluk bahçesi konusunda Deniz ile farklı görüşteyim.\nKerem: Merkez Kampüs topluluk bahçesi konusunda Selin ile farklı düşünüyorum.\nZeynep: Merkez Kampüs topluluk bahçesi konusunda Kerem ile hemfikirim.",
+      "tr_distractor": "Deniz: Merkez Kampüs topluluk bahçesi fikrini onaylamıyorum.\nBurak: Deniz ile Merkez Kampüs topluluk bahçesi konusunda aynı fikirde değilim.\nSelin: Merkez Kampüs topluluk bahçesi konusunda Deniz ile farklı görüşteyim.\nKerem: Merkez Kampüs topluluk bahçesi konusunda Selin ile farklı düşünüyorum.\nZeynep: Merkez Kampüs topluluk bahçesi konusunda Kerem ile hemfikirim.\nFurkan: Burak ile Merkez Kampüs topluluk bahçesi konusunda aynı fikirdeyim."
+    },
+    {
+      "case_id": "final_021",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 12,
+      "topic_tr": "Merkez Meydan banklarının değiştirilmesi",
+      "topic_en": "Central Plaza bench replacement",
+      "query_user": "Can",
+      "chain": [
+        {
+          "user": "Ece",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Ece",
+          "rel": 1
+        },
+        {
+          "user": "Mert",
+          "target": "Zeynep",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Can",
+          "target": "Deniz",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Furkan",
+          "target": "Ece",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Furkan",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        4,
+        2,
+        2,
+        4,
+        2
+      ],
+      "distractor_template_indices": [
+        1,
+        3
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 1,
+      "en_ordered": "Ece: I disapprove of the Central Plaza bench replacement.\nZeynep: I am in agreement with Ece on the Central Plaza bench replacement.\nMert: I am in agreement with Zeynep on the Central Plaza bench replacement.\nDeniz: I am of the same opinion as Mert about the Central Plaza bench replacement.\nCan: I am not in agreement with Deniz on the Central Plaza bench replacement.",
+      "tr_ordered": "Ece: Merkez Meydan banklarının değiştirilmesi fikrini onaylamıyorum.\nZeynep: Merkez Meydan banklarının değiştirilmesi konusunda Ece ile hemfikirim.\nMert: Merkez Meydan banklarının değiştirilmesi konusunda Zeynep ile hemfikirim.\nDeniz: Merkez Meydan banklarının değiştirilmesi konusunda Mert ile aynı düşüncedeyim.\nCan: Merkez Meydan banklarının değiştirilmesi konusunda Deniz ile hemfikir değilim.",
+      "tr_distractor": "Ece: Merkez Meydan banklarının değiştirilmesi fikrini onaylamıyorum.\nFurkan: Merkez Meydan banklarının değiştirilmesi konusunda Ece ile aynı görüşü paylaşıyorum.\nZeynep: Merkez Meydan banklarının değiştirilmesi konusunda Ece ile hemfikirim.\nMert: Merkez Meydan banklarının değiştirilmesi konusunda Zeynep ile hemfikirim.\nDeniz: Merkez Meydan banklarının değiştirilmesi konusunda Mert ile aynı düşüncedeyim.\nCan: Merkez Meydan banklarının değiştirilmesi konusunda Deniz ile hemfikir değilim.\nBurak: Merkez Meydan banklarının değiştirilmesi konusunda Furkan ile aynı şekilde düşünüyorum."
+    },
+    {
+      "case_id": "final_022",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 1,
+      "topic_tr": "kütüphane gece çalışma saatlerinin uzatılması",
+      "topic_en": "library night study hours extension",
+      "query_user": "Zeynep",
+      "chain": [
+        {
+          "user": "Ali",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Deniz",
+          "target": "Ali",
+          "rel": 1
+        },
+        {
+          "user": "Can",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Furkan",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Mert",
+          "target": "Furkan",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Mert",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        2,
+        2,
+        3,
+        3,
+        4
+      ],
+      "distractor_template_indices": [
+        1,
+        1
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 2,
+      "en_ordered": "Ali: I do not support the library night study hours extension.\nDeniz: I am in agreement with Ali on the library night study hours extension.\nCan: I think differently from Deniz about the library night study hours extension.\nFurkan: I think differently from Can about the library night study hours extension.\nZeynep: I am of the same opinion as Furkan about the library night study hours extension.",
+      "tr_ordered": "Ali: Kütüphane gece çalışma saatlerinin uzatılması fikrini desteklemiyorum.\nDeniz: Kütüphane gece çalışma saatlerinin uzatılması konusunda Ali ile hemfikirim.\nCan: Kütüphane gece çalışma saatlerinin uzatılması konusunda Deniz ile farklı düşünüyorum.\nFurkan: Kütüphane gece çalışma saatlerinin uzatılması konusunda Can ile farklı düşünüyorum.\nZeynep: Kütüphane gece çalışma saatlerinin uzatılması konusunda Furkan ile aynı düşüncedeyim.",
+      "tr_distractor": "Ali: Kütüphane gece çalışma saatlerinin uzatılması fikrini desteklemiyorum.\nDeniz: Kütüphane gece çalışma saatlerinin uzatılması konusunda Ali ile hemfikirim.\nCan: Kütüphane gece çalışma saatlerinin uzatılması konusunda Deniz ile farklı düşünüyorum.\nFurkan: Kütüphane gece çalışma saatlerinin uzatılması konusunda Can ile farklı düşünüyorum.\nMert: Kütüphane gece çalışma saatlerinin uzatılması konusunda Furkan ile aynı görüşü paylaşıyorum.\nZeynep: Kütüphane gece çalışma saatlerinin uzatılması konusunda Furkan ile aynı düşüncedeyim.\nBurak: Mert ile kütüphane gece çalışma saatlerinin uzatılması konusunda aynı görüşü paylaşmıyorum."
+    },
+    {
+      "case_id": "final_023",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 11,
+      "topic_tr": "Kuzey Yurdu çamaşırhane yenilemesi",
+      "topic_en": "North Dorm laundry room renovation",
+      "query_user": "Zeynep",
+      "chain": [
+        {
+          "user": "Selin",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Can",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Can",
+          "rel": 1
+        },
+        {
+          "user": "Ali",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Ali",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Ece",
+          "target": "Can",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Ece",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        0,
+        2,
+        2,
+        4,
+        2
+      ],
+      "distractor_template_indices": [
+        0,
+        4
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 2,
+      "en_ordered": "Selin: I support the North Dorm laundry room renovation.\nCan: I am not in agreement with Selin on the North Dorm laundry room renovation.\nMert: I am in agreement with Can on the North Dorm laundry room renovation.\nAli: I am of the same opinion as Mert about the North Dorm laundry room renovation.\nZeynep: I am not in agreement with Ali on the North Dorm laundry room renovation.",
+      "tr_ordered": "Selin: Kuzey Yurdu çamaşırhane yenilemesi fikrini destekliyorum.\nCan: Kuzey Yurdu çamaşırhane yenilemesi konusunda Selin ile hemfikir değilim.\nMert: Kuzey Yurdu çamaşırhane yenilemesi konusunda Can ile hemfikirim.\nAli: Kuzey Yurdu çamaşırhane yenilemesi konusunda Mert ile aynı düşüncedeyim.\nZeynep: Kuzey Yurdu çamaşırhane yenilemesi konusunda Ali ile hemfikir değilim.",
+      "tr_distractor": "Selin: Kuzey Yurdu çamaşırhane yenilemesi fikrini destekliyorum.\nCan: Kuzey Yurdu çamaşırhane yenilemesi konusunda Selin ile hemfikir değilim.\nEce: Can ile Kuzey Yurdu çamaşırhane yenilemesi konusunda aynı fikirdeyim.\nMert: Kuzey Yurdu çamaşırhane yenilemesi konusunda Can ile hemfikirim.\nAli: Kuzey Yurdu çamaşırhane yenilemesi konusunda Mert ile aynı düşüncedeyim.\nZeynep: Kuzey Yurdu çamaşırhane yenilemesi konusunda Ali ile hemfikir değilim.\nDeniz: Kuzey Yurdu çamaşırhane yenilemesi konusunda Ece ile aynı düşüncedeyim."
+    },
+    {
+      "case_id": "final_024",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 15,
+      "topic_tr": "Doğu Bloğu çalışma odası rezervasyon panosu",
+      "topic_en": "East Hall study room booking board",
+      "query_user": "Selin",
+      "chain": [
+        {
+          "user": "Deniz",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Ece",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Ali",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Kerem",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Zeynep",
+          "target": "Deniz",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Zeynep",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        3,
+        2,
+        4,
+        2,
+        2
+      ],
+      "distractor_template_indices": [
+        1,
+        2
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 3,
+      "en_ordered": "Deniz: I stand behind the East Hall study room booking board.\nEce: I am not in agreement with Deniz on the East Hall study room booking board.\nAli: I am of a different opinion from Ece about the East Hall study room booking board.\nKerem: I am in agreement with Ali on the East Hall study room booking board.\nSelin: I am not in agreement with Kerem on the East Hall study room booking board.",
+      "tr_ordered": "Deniz: Doğu Bloğu çalışma odası rezervasyon panosu fikrinin arkasındayım.\nEce: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Deniz ile hemfikir değilim.\nAli: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Ece ile farklı görüşteyim.\nKerem: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Ali ile hemfikirim.\nSelin: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Kerem ile hemfikir değilim.",
+      "tr_distractor": "Deniz: Doğu Bloğu çalışma odası rezervasyon panosu fikrinin arkasındayım.\nZeynep: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Deniz ile aynı görüşü paylaşıyorum.\nEce: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Deniz ile hemfikir değilim.\nAli: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Ece ile farklı görüşteyim.\nKerem: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Ali ile hemfikirim.\nSelin: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Kerem ile hemfikir değilim.\nBurak: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Zeynep ile hemfikirim."
+    },
+    {
+      "case_id": "final_025",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 18,
+      "topic_tr": "Batı Kütüphanesi gazete arşivi odası",
+      "topic_en": "West Library newspaper archive room",
+      "query_user": "Burak",
+      "chain": [
+        {
+          "user": "Ece",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Ece",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Kerem",
+          "rel": -1
+        },
+        {
+          "user": "Burak",
+          "target": "Can",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Deniz",
+          "target": "Ece",
+          "rel": 1
+        },
+        {
+          "user": "Furkan",
+          "target": "Deniz",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        3,
+        2,
+        4,
+        1,
+        4
+      ],
+      "distractor_template_indices": [
+        2,
+        4
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 3,
+      "en_ordered": "Ece: I view the West Library newspaper archive room negatively.\nZeynep: I am in agreement with Ece on the West Library newspaper archive room.\nKerem: I am of a different opinion from Zeynep about the West Library newspaper archive room.\nCan: I do not share Kerem's view on the West Library newspaper archive room.\nBurak: I am of a different opinion from Can about the West Library newspaper archive room.",
+      "tr_ordered": "Ece: Batı Kütüphanesi gazete arşivi odası fikrine olumsuz bakıyorum.\nZeynep: Batı Kütüphanesi gazete arşivi odası konusunda Ece ile hemfikirim.\nKerem: Batı Kütüphanesi gazete arşivi odası konusunda Zeynep ile farklı görüşteyim.\nCan: Kerem ile Batı Kütüphanesi gazete arşivi odası konusunda aynı görüşü paylaşmıyorum.\nBurak: Batı Kütüphanesi gazete arşivi odası konusunda Can ile farklı görüşteyim.",
+      "tr_distractor": "Ece: Batı Kütüphanesi gazete arşivi odası fikrine olumsuz bakıyorum.\nDeniz: Batı Kütüphanesi gazete arşivi odası konusunda Ece ile hemfikirim.\nZeynep: Batı Kütüphanesi gazete arşivi odası konusunda Ece ile hemfikirim.\nKerem: Batı Kütüphanesi gazete arşivi odası konusunda Zeynep ile farklı görüşteyim.\nCan: Kerem ile Batı Kütüphanesi gazete arşivi odası konusunda aynı görüşü paylaşmıyorum.\nBurak: Batı Kütüphanesi gazete arşivi odası konusunda Can ile farklı görüşteyim.\nFurkan: Batı Kütüphanesi gazete arşivi odası konusunda Deniz ile aynı düşüncedeyim."
+    },
+    {
+      "case_id": "final_026",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 8,
+      "topic_tr": "Batı Kampüs yürüyüş yolu aydınlatması",
+      "topic_en": "West Campus walking path lighting",
+      "query_user": "Ece",
+      "chain": [
+        {
+          "user": "Can",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Kerem",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Ali",
+          "rel": -1
+        },
+        {
+          "user": "Ece",
+          "target": "Mert",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Selin",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Selin",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        1,
+        4,
+        1,
+        4,
+        4
+      ],
+      "distractor_template_indices": [
+        0,
+        2
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 4,
+      "en_ordered": "Can: I am against the West Campus walking path lighting.\nKerem: I am of a different opinion from Can about the West Campus walking path lighting.\nAli: I do not share Kerem's view on the West Campus walking path lighting.\nMert: I am of a different opinion from Ali about the West Campus walking path lighting.\nEce: I am of a different opinion from Mert about the West Campus walking path lighting.",
+      "tr_ordered": "Can: Batı Kampüs yürüyüş yolu aydınlatması fikrinin karşısındayım.\nKerem: Batı Kampüs yürüyüş yolu aydınlatması konusunda Can ile farklı görüşteyim.\nAli: Kerem ile Batı Kampüs yürüyüş yolu aydınlatması konusunda aynı görüşü paylaşmıyorum.\nMert: Batı Kampüs yürüyüş yolu aydınlatması konusunda Ali ile farklı görüşteyim.\nEce: Batı Kampüs yürüyüş yolu aydınlatması konusunda Mert ile farklı görüşteyim.",
+      "tr_distractor": "Can: Batı Kampüs yürüyüş yolu aydınlatması fikrinin karşısındayım.\nKerem: Batı Kampüs yürüyüş yolu aydınlatması konusunda Can ile farklı görüşteyim.\nSelin: Kerem ile Batı Kampüs yürüyüş yolu aydınlatması konusunda aynı fikirdeyim.\nAli: Kerem ile Batı Kampüs yürüyüş yolu aydınlatması konusunda aynı görüşü paylaşmıyorum.\nMert: Batı Kampüs yürüyüş yolu aydınlatması konusunda Ali ile farklı görüşteyim.\nEce: Batı Kampüs yürüyüş yolu aydınlatması konusunda Mert ile farklı görüşteyim.\nZeynep: Batı Kampüs yürüyüş yolu aydınlatması konusunda Selin ile hemfikirim."
+    },
+    {
+      "case_id": "final_027",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 2,
+      "topic_tr": "Doğu Kampüs servis güzergâhı",
+      "topic_en": "East Campus shuttle route",
+      "query_user": "Can",
+      "chain": [
+        {
+          "user": "Mert",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Burak",
+          "rel": -1
+        },
+        {
+          "user": "Deniz",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Deniz",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Ece",
+          "target": "Zeynep",
+          "rel": 1
+        },
+        {
+          "user": "Furkan",
+          "target": "Ece",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        3,
+        0,
+        4,
+        4,
+        1
+      ],
+      "distractor_template_indices": [
+        4,
+        2
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 4,
+      "en_ordered": "Mert: I stand behind the East Campus shuttle route.\nBurak: I disagree with Mert about the East Campus shuttle route.\nZeynep: I am of a different opinion from Burak about the East Campus shuttle route.\nDeniz: I am of a different opinion from Zeynep about the East Campus shuttle route.\nCan: I do not share Deniz's view on the East Campus shuttle route.",
+      "tr_ordered": "Mert: Doğu Kampüs servis güzergâhı fikrinin arkasındayım.\nBurak: Mert ile Doğu Kampüs servis güzergâhı konusunda aynı fikirde değilim.\nZeynep: Doğu Kampüs servis güzergâhı konusunda Burak ile farklı görüşteyim.\nDeniz: Doğu Kampüs servis güzergâhı konusunda Zeynep ile farklı görüşteyim.\nCan: Deniz ile Doğu Kampüs servis güzergâhı konusunda aynı görüşü paylaşmıyorum.",
+      "tr_distractor": "Mert: Doğu Kampüs servis güzergâhı fikrinin arkasındayım.\nBurak: Mert ile Doğu Kampüs servis güzergâhı konusunda aynı fikirde değilim.\nZeynep: Doğu Kampüs servis güzergâhı konusunda Burak ile farklı görüşteyim.\nEce: Doğu Kampüs servis güzergâhı konusunda Zeynep ile aynı düşüncedeyim.\nDeniz: Doğu Kampüs servis güzergâhı konusunda Zeynep ile farklı görüşteyim.\nCan: Deniz ile Doğu Kampüs servis güzergâhı konusunda aynı görüşü paylaşmıyorum.\nFurkan: Doğu Kampüs servis güzergâhı konusunda Ece ile hemfikir değilim."
+    },
+    {
+      "case_id": "final_028",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 4,
+      "topic_tr": "öğrenci salonu su dolum istasyonu",
+      "topic_en": "student lounge water refill station",
+      "query_user": "Deniz",
+      "chain": [
+        {
+          "user": "Burak",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Burak",
+          "rel": 1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Deniz",
+          "target": "Selin",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Can",
+          "target": "Selin",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Can",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        3,
+        4,
+        4,
+        2,
+        2
+      ],
+      "distractor_template_indices": [
+        2,
+        1
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 1,
+      "en_ordered": "Burak: I stand behind the student lounge water refill station.\nKerem: I am of the same opinion as Burak about the student lounge water refill station.\nZeynep: I am of the same opinion as Kerem about the student lounge water refill station.\nSelin: I am not in agreement with Zeynep on the student lounge water refill station.\nDeniz: I am in agreement with Selin on the student lounge water refill station.",
+      "tr_ordered": "Burak: Öğrenci salonu su dolum istasyonu fikrinin arkasındayım.\nKerem: Öğrenci salonu su dolum istasyonu konusunda Burak ile aynı düşüncedeyim.\nZeynep: Öğrenci salonu su dolum istasyonu konusunda Kerem ile aynı düşüncedeyim.\nSelin: Öğrenci salonu su dolum istasyonu konusunda Zeynep ile hemfikir değilim.\nDeniz: Öğrenci salonu su dolum istasyonu konusunda Selin ile hemfikirim.",
+      "tr_distractor": "Burak: Öğrenci salonu su dolum istasyonu fikrinin arkasındayım.\nKerem: Öğrenci salonu su dolum istasyonu konusunda Burak ile aynı düşüncedeyim.\nZeynep: Öğrenci salonu su dolum istasyonu konusunda Kerem ile aynı düşüncedeyim.\nSelin: Öğrenci salonu su dolum istasyonu konusunda Zeynep ile hemfikir değilim.\nCan: Öğrenci salonu su dolum istasyonu konusunda Selin ile hemfikirim.\nDeniz: Öğrenci salonu su dolum istasyonu konusunda Selin ile hemfikirim.\nEce: Can ile öğrenci salonu su dolum istasyonu konusunda aynı görüşü paylaşmıyorum."
+    },
+    {
+      "case_id": "final_029",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 6,
+      "topic_tr": "kampüs üretim atölyesi ekipman fonu",
+      "topic_en": "campus makerspace equipment fund",
+      "query_user": "Furkan",
+      "chain": [
+        {
+          "user": "Deniz",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Furkan",
+          "target": "Selin",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Can",
+          "target": "Selin",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Can",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        1,
+        1,
+        3,
+        4,
+        1
+      ],
+      "distractor_template_indices": [
+        2,
+        0
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 1,
+      "en_ordered": "Deniz: I am against the campus makerspace equipment fund.\nMert: I do not share Deniz's view on the campus makerspace equipment fund.\nKerem: I think the same way as Mert about the campus makerspace equipment fund.\nSelin: I am of the same opinion as Kerem about the campus makerspace equipment fund.\nFurkan: I share Selin's view on the campus makerspace equipment fund.",
+      "tr_ordered": "Deniz: Kampüs üretim atölyesi ekipman fonu fikrinin karşısındayım.\nMert: Deniz ile kampüs üretim atölyesi ekipman fonu konusunda aynı görüşü paylaşmıyorum.\nKerem: Kampüs üretim atölyesi ekipman fonu konusunda Mert ile aynı şekilde düşünüyorum.\nSelin: Kampüs üretim atölyesi ekipman fonu konusunda Kerem ile aynı düşüncedeyim.\nFurkan: Kampüs üretim atölyesi ekipman fonu konusunda Selin ile aynı görüşü paylaşıyorum.",
+      "tr_distractor": "Deniz: Kampüs üretim atölyesi ekipman fonu fikrinin karşısındayım.\nMert: Deniz ile kampüs üretim atölyesi ekipman fonu konusunda aynı görüşü paylaşmıyorum.\nKerem: Kampüs üretim atölyesi ekipman fonu konusunda Mert ile aynı şekilde düşünüyorum.\nSelin: Kampüs üretim atölyesi ekipman fonu konusunda Kerem ile aynı düşüncedeyim.\nCan: Kampüs üretim atölyesi ekipman fonu konusunda Selin ile hemfikirim.\nFurkan: Kampüs üretim atölyesi ekipman fonu konusunda Selin ile aynı görüşü paylaşıyorum.\nEce: Can ile kampüs üretim atölyesi ekipman fonu konusunda aynı fikirde değilim."
+    },
+    {
+      "case_id": "final_030",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 17,
+      "topic_tr": "öğrenci merkezi masa tenisi masaları",
+      "topic_en": "student center table tennis tables",
+      "query_user": "Burak",
+      "chain": [
+        {
+          "user": "Furkan",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Ece",
+          "target": "Furkan",
+          "rel": 1
+        },
+        {
+          "user": "Mert",
+          "target": "Ece",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Can",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Zeynep",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Zeynep",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        4,
+        0,
+        2,
+        2,
+        4
+      ],
+      "distractor_template_indices": [
+        3,
+        0
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 2,
+      "en_ordered": "Furkan: I disapprove of the student center table tennis tables.\nEce: I agree with Furkan about the student center table tennis tables.\nMert: I am not in agreement with Ece on the student center table tennis tables.\nCan: I am in agreement with Mert on the student center table tennis tables.\nBurak: I am of a different opinion from Can about the student center table tennis tables.",
+      "tr_ordered": "Furkan: Öğrenci merkezi masa tenisi masaları fikrini onaylamıyorum.\nEce: Furkan ile öğrenci merkezi masa tenisi masaları konusunda aynı fikirdeyim.\nMert: Öğrenci merkezi masa tenisi masaları konusunda Ece ile hemfikir değilim.\nCan: Öğrenci merkezi masa tenisi masaları konusunda Mert ile hemfikirim.\nBurak: Öğrenci merkezi masa tenisi masaları konusunda Can ile farklı görüşteyim.",
+      "tr_distractor": "Furkan: Öğrenci merkezi masa tenisi masaları fikrini onaylamıyorum.\nEce: Furkan ile öğrenci merkezi masa tenisi masaları konusunda aynı fikirdeyim.\nMert: Öğrenci merkezi masa tenisi masaları konusunda Ece ile hemfikir değilim.\nCan: Öğrenci merkezi masa tenisi masaları konusunda Mert ile hemfikirim.\nZeynep: Öğrenci merkezi masa tenisi masaları konusunda Can ile farklı düşünüyorum.\nBurak: Öğrenci merkezi masa tenisi masaları konusunda Can ile farklı görüşteyim.\nSelin: Zeynep ile öğrenci merkezi masa tenisi masaları konusunda aynı fikirde değilim."
+    },
+    {
+      "case_id": "final_031",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 5,
+      "topic_tr": "Güney Kapı bisiklet park alanı",
+      "topic_en": "South Gate bicycle parking area",
+      "query_user": "Ali",
+      "chain": [
+        {
+          "user": "Zeynep",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Furkan",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Furkan",
+          "rel": 1
+        },
+        {
+          "user": "Can",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Can",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Deniz",
+          "target": "Selin",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Deniz",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        0,
+        3,
+        1,
+        0,
+        2
+      ],
+      "distractor_template_indices": [
+        2,
+        4
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 2,
+      "en_ordered": "Zeynep: I support the South Gate bicycle parking area.\nFurkan: I think differently from Zeynep about the South Gate bicycle parking area.\nSelin: I share Furkan's view on the South Gate bicycle parking area.\nCan: I disagree with Selin about the South Gate bicycle parking area.\nAli: I am in agreement with Can on the South Gate bicycle parking area.",
+      "tr_ordered": "Zeynep: Güney Kapı bisiklet park alanı fikrini destekliyorum.\nFurkan: Güney Kapı bisiklet park alanı konusunda Zeynep ile farklı düşünüyorum.\nSelin: Güney Kapı bisiklet park alanı konusunda Furkan ile aynı görüşü paylaşıyorum.\nCan: Selin ile Güney Kapı bisiklet park alanı konusunda aynı fikirde değilim.\nAli: Güney Kapı bisiklet park alanı konusunda Can ile hemfikirim.",
+      "tr_distractor": "Zeynep: Güney Kapı bisiklet park alanı fikrini destekliyorum.\nFurkan: Güney Kapı bisiklet park alanı konusunda Zeynep ile farklı düşünüyorum.\nSelin: Güney Kapı bisiklet park alanı konusunda Furkan ile aynı görüşü paylaşıyorum.\nDeniz: Güney Kapı bisiklet park alanı konusunda Selin ile hemfikirim.\nCan: Selin ile Güney Kapı bisiklet park alanı konusunda aynı fikirde değilim.\nAli: Güney Kapı bisiklet park alanı konusunda Can ile hemfikirim.\nBurak: Güney Kapı bisiklet park alanı konusunda Deniz ile aynı düşüncedeyim."
+    },
+    {
+      "case_id": "final_032",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 16,
+      "topic_tr": "kampüs rasathanesi açık akşam etkinliği",
+      "topic_en": "campus observatory open evening",
+      "query_user": "Deniz",
+      "chain": [
+        {
+          "user": "Kerem",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Kerem",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Zeynep",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Can",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Can",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        2,
+        2,
+        0,
+        1,
+        3
+      ],
+      "distractor_template_indices": [
+        0,
+        4
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 3,
+      "en_ordered": "Kerem: I view the campus observatory open evening positively.\nSelin: I am not in agreement with Kerem on the campus observatory open evening.\nMert: I disagree with Selin about the campus observatory open evening.\nZeynep: I share Mert's view on the campus observatory open evening.\nDeniz: I think differently from Zeynep about the campus observatory open evening.",
+      "tr_ordered": "Kerem: Kampüs rasathanesi açık akşam etkinliği fikrine olumlu bakıyorum.\nSelin: Kampüs rasathanesi açık akşam etkinliği konusunda Kerem ile hemfikir değilim.\nMert: Selin ile kampüs rasathanesi açık akşam etkinliği konusunda aynı fikirde değilim.\nZeynep: Kampüs rasathanesi açık akşam etkinliği konusunda Mert ile aynı görüşü paylaşıyorum.\nDeniz: Kampüs rasathanesi açık akşam etkinliği konusunda Zeynep ile farklı düşünüyorum.",
+      "tr_distractor": "Kerem: Kampüs rasathanesi açık akşam etkinliği fikrine olumlu bakıyorum.\nSelin: Kampüs rasathanesi açık akşam etkinliği konusunda Kerem ile hemfikir değilim.\nMert: Selin ile kampüs rasathanesi açık akşam etkinliği konusunda aynı fikirde değilim.\nCan: Mert ile kampüs rasathanesi açık akşam etkinliği konusunda aynı fikirde değilim.\nZeynep: Kampüs rasathanesi açık akşam etkinliği konusunda Mert ile aynı görüşü paylaşıyorum.\nDeniz: Kampüs rasathanesi açık akşam etkinliği konusunda Zeynep ile farklı düşünüyorum.\nAli: Kampüs rasathanesi açık akşam etkinliği konusunda Can ile farklı görüşteyim."
+    },
+    {
+      "case_id": "final_033",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 7,
+      "topic_tr": "Ana Kütüphane sessiz okuma salonu",
+      "topic_en": "Main Library quiet reading room",
+      "query_user": "Burak",
+      "chain": [
+        {
+          "user": "Deniz",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Ali",
+          "rel": -1
+        },
+        {
+          "user": "Burak",
+          "target": "Mert",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Can",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Can",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        2,
+        0,
+        4,
+        3,
+        4
+      ],
+      "distractor_template_indices": [
+        0,
+        2
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 3,
+      "en_ordered": "Deniz: I do not support the Main Library quiet reading room.\nZeynep: I disagree with Deniz about the Main Library quiet reading room.\nAli: I am of a different opinion from Zeynep about the Main Library quiet reading room.\nMert: I think differently from Ali about the Main Library quiet reading room.\nBurak: I am of the same opinion as Mert about the Main Library quiet reading room.",
+      "tr_ordered": "Deniz: Ana Kütüphane sessiz okuma salonu fikrini desteklemiyorum.\nZeynep: Deniz ile Ana Kütüphane sessiz okuma salonu konusunda aynı fikirde değilim.\nAli: Ana Kütüphane sessiz okuma salonu konusunda Zeynep ile farklı görüşteyim.\nMert: Ana Kütüphane sessiz okuma salonu konusunda Ali ile farklı düşünüyorum.\nBurak: Ana Kütüphane sessiz okuma salonu konusunda Mert ile aynı düşüncedeyim.",
+      "tr_distractor": "Deniz: Ana Kütüphane sessiz okuma salonu fikrini desteklemiyorum.\nZeynep: Deniz ile Ana Kütüphane sessiz okuma salonu konusunda aynı fikirde değilim.\nCan: Zeynep ile Ana Kütüphane sessiz okuma salonu konusunda aynı fikirde değilim.\nAli: Ana Kütüphane sessiz okuma salonu konusunda Zeynep ile farklı görüşteyim.\nMert: Ana Kütüphane sessiz okuma salonu konusunda Ali ile farklı düşünüyorum.\nBurak: Ana Kütüphane sessiz okuma salonu konusunda Mert ile aynı düşüncedeyim.\nFurkan: Ana Kütüphane sessiz okuma salonu konusunda Can ile hemfikirim."
+    },
+    {
+      "case_id": "final_034",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 10,
+      "topic_tr": "kampüs geri dönüşüm istasyonlarının genişletilmesi",
+      "topic_en": "campus recycling station expansion",
+      "query_user": "Furkan",
+      "chain": [
+        {
+          "user": "Selin",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Ali",
+          "rel": -1
+        },
+        {
+          "user": "Ece",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Ece",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Kerem",
+          "target": "Can",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Kerem",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        2,
+        2,
+        2,
+        4,
+        3
+      ],
+      "distractor_template_indices": [
+        2,
+        2
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 4,
+      "en_ordered": "Selin: I do not support the campus recycling station expansion.\nAli: I am not in agreement with Selin on the campus recycling station expansion.\nCan: I am not in agreement with Ali on the campus recycling station expansion.\nEce: I am of a different opinion from Can about the campus recycling station expansion.\nFurkan: I think differently from Ece about the campus recycling station expansion.",
+      "tr_ordered": "Selin: Kampüs geri dönüşüm istasyonlarının genişletilmesi fikrini desteklemiyorum.\nAli: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Selin ile hemfikir değilim.\nCan: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Ali ile hemfikir değilim.\nEce: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Can ile farklı görüşteyim.\nFurkan: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Ece ile farklı düşünüyorum.",
+      "tr_distractor": "Selin: Kampüs geri dönüşüm istasyonlarının genişletilmesi fikrini desteklemiyorum.\nAli: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Selin ile hemfikir değilim.\nCan: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Ali ile hemfikir değilim.\nKerem: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Can ile hemfikirim.\nEce: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Can ile farklı görüşteyim.\nFurkan: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Ece ile farklı düşünüyorum.\nBurak: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Kerem ile hemfikir değilim."
+    },
+    {
+      "case_id": "final_035",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 13,
+      "topic_tr": "kampüs radyosu dinleme köşesi",
+      "topic_en": "campus radio listening corner",
+      "query_user": "Deniz",
+      "chain": [
+        {
+          "user": "Ali",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Mert",
+          "target": "Ali",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Deniz",
+          "target": "Kerem",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Zeynep",
+          "target": "Ali",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Zeynep",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        2,
+        4,
+        3,
+        2,
+        1
+      ],
+      "distractor_template_indices": [
+        0,
+        4
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 4,
+      "en_ordered": "Ali: I view the campus radio listening corner positively.\nMert: I am of a different opinion from Ali about the campus radio listening corner.\nCan: I think differently from Mert about the campus radio listening corner.\nKerem: I am not in agreement with Can on the campus radio listening corner.\nDeniz: I do not share Kerem's view on the campus radio listening corner.",
+      "tr_ordered": "Ali: Kampüs radyosu dinleme köşesi fikrine olumlu bakıyorum.\nMert: Kampüs radyosu dinleme köşesi konusunda Ali ile farklı görüşteyim.\nCan: Kampüs radyosu dinleme köşesi konusunda Mert ile farklı düşünüyorum.\nKerem: Kampüs radyosu dinleme köşesi konusunda Can ile hemfikir değilim.\nDeniz: Kerem ile kampüs radyosu dinleme köşesi konusunda aynı görüşü paylaşmıyorum.",
+      "tr_distractor": "Ali: Kampüs radyosu dinleme köşesi fikrine olumlu bakıyorum.\nZeynep: Ali ile kampüs radyosu dinleme köşesi konusunda aynı fikirdeyim.\nMert: Kampüs radyosu dinleme köşesi konusunda Ali ile farklı görüşteyim.\nCan: Kampüs radyosu dinleme köşesi konusunda Mert ile farklı düşünüyorum.\nKerem: Kampüs radyosu dinleme köşesi konusunda Can ile hemfikir değilim.\nDeniz: Kerem ile kampüs radyosu dinleme köşesi konusunda aynı görüşü paylaşmıyorum.\nEce: Kampüs radyosu dinleme köşesi konusunda Zeynep ile farklı görüşteyim."
+    },
+    {
+      "case_id": "final_036",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 0,
+      "topic_tr": "Kuzey Park bisiklet yolu",
+      "topic_en": "North Park bike lane",
+      "query_user": "Ali",
+      "chain": [
+        {
+          "user": "Zeynep",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Ece",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Ali",
+          "target": "Kerem",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Selin",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Can",
+          "target": "Selin",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        2,
+        1,
+        0,
+        4,
+        1
+      ],
+      "distractor_template_indices": [
+        0,
+        4
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 1,
+      "en_ordered": "Zeynep: I view the North Park bike lane positively.\nEce: I do not share Zeynep's view on the North Park bike lane.\nMert: I agree with Ece about the North Park bike lane.\nKerem: I am of the same opinion as Mert about the North Park bike lane.\nAli: I share Kerem's view on the North Park bike lane.",
+      "tr_ordered": "Zeynep: Kuzey Park bisiklet yolu fikrine olumlu bakıyorum.\nEce: Zeynep ile Kuzey Park bisiklet yolu konusunda aynı görüşü paylaşmıyorum.\nMert: Ece ile Kuzey Park bisiklet yolu konusunda aynı fikirdeyim.\nKerem: Kuzey Park bisiklet yolu konusunda Mert ile aynı düşüncedeyim.\nAli: Kuzey Park bisiklet yolu konusunda Kerem ile aynı görüşü paylaşıyorum.",
+      "tr_distractor": "Zeynep: Kuzey Park bisiklet yolu fikrine olumlu bakıyorum.\nEce: Zeynep ile Kuzey Park bisiklet yolu konusunda aynı görüşü paylaşmıyorum.\nMert: Ece ile Kuzey Park bisiklet yolu konusunda aynı fikirdeyim.\nSelin: Mert ile Kuzey Park bisiklet yolu konusunda aynı fikirdeyim.\nKerem: Kuzey Park bisiklet yolu konusunda Mert ile aynı düşüncedeyim.\nAli: Kuzey Park bisiklet yolu konusunda Kerem ile aynı görüşü paylaşıyorum.\nCan: Kuzey Park bisiklet yolu konusunda Selin ile farklı görüşteyim."
+    },
+    {
+      "case_id": "final_037",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 14,
+      "topic_tr": "kütüphane kitap iade kutusu",
+      "topic_en": "library book return drop box",
+      "query_user": "Selin",
+      "chain": [
+        {
+          "user": "Deniz",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Ali",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Burak",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Kerem",
+          "target": "Ali",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Kerem",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        1,
+        4,
+        2,
+        2,
+        3
+      ],
+      "distractor_template_indices": [
+        4,
+        4
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 1,
+      "en_ordered": "Deniz: I am against the library book return drop box.\nAli: I am of a different opinion from Deniz about the library book return drop box.\nMert: I am in agreement with Ali on the library book return drop box.\nBurak: I am in agreement with Mert on the library book return drop box.\nSelin: I think the same way as Burak about the library book return drop box.",
+      "tr_ordered": "Deniz: Kütüphane kitap iade kutusu fikrinin karşısındayım.\nAli: Kütüphane kitap iade kutusu konusunda Deniz ile farklı görüşteyim.\nMert: Kütüphane kitap iade kutusu konusunda Ali ile hemfikirim.\nBurak: Kütüphane kitap iade kutusu konusunda Mert ile hemfikirim.\nSelin: Kütüphane kitap iade kutusu konusunda Burak ile aynı şekilde düşünüyorum.",
+      "tr_distractor": "Deniz: Kütüphane kitap iade kutusu fikrinin karşısındayım.\nAli: Kütüphane kitap iade kutusu konusunda Deniz ile farklı görüşteyim.\nKerem: Kütüphane kitap iade kutusu konusunda Ali ile farklı görüşteyim.\nMert: Kütüphane kitap iade kutusu konusunda Ali ile hemfikirim.\nBurak: Kütüphane kitap iade kutusu konusunda Mert ile hemfikirim.\nSelin: Kütüphane kitap iade kutusu konusunda Burak ile aynı şekilde düşünüyorum.\nFurkan: Kütüphane kitap iade kutusu konusunda Kerem ile aynı düşüncedeyim."
+    },
+    {
+      "case_id": "final_038",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 19,
+      "topic_tr": "Güney Kampüs meyve ağacı dikimi",
+      "topic_en": "South Campus fruit tree planting",
+      "query_user": "Furkan",
+      "chain": [
+        {
+          "user": "Can",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Can",
+          "rel": 1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Selin",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Ece",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Ali",
+          "target": "Ece",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        1,
+        1,
+        2,
+        4,
+        2
+      ],
+      "distractor_template_indices": [
+        1,
+        1
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 2,
+      "en_ordered": "Can: I am against the South Campus fruit tree planting.\nKerem: I share Can's view on the South Campus fruit tree planting.\nZeynep: I am in agreement with Kerem on the South Campus fruit tree planting.\nSelin: I am of a different opinion from Zeynep about the South Campus fruit tree planting.\nFurkan: I am not in agreement with Selin on the South Campus fruit tree planting.",
+      "tr_ordered": "Can: Güney Kampüs meyve ağacı dikimi fikrinin karşısındayım.\nKerem: Güney Kampüs meyve ağacı dikimi konusunda Can ile aynı görüşü paylaşıyorum.\nZeynep: Güney Kampüs meyve ağacı dikimi konusunda Kerem ile hemfikirim.\nSelin: Güney Kampüs meyve ağacı dikimi konusunda Zeynep ile farklı görüşteyim.\nFurkan: Güney Kampüs meyve ağacı dikimi konusunda Selin ile hemfikir değilim.",
+      "tr_distractor": "Can: Güney Kampüs meyve ağacı dikimi fikrinin karşısındayım.\nKerem: Güney Kampüs meyve ağacı dikimi konusunda Can ile aynı görüşü paylaşıyorum.\nEce: Güney Kampüs meyve ağacı dikimi konusunda Kerem ile aynı görüşü paylaşıyorum.\nZeynep: Güney Kampüs meyve ağacı dikimi konusunda Kerem ile hemfikirim.\nSelin: Güney Kampüs meyve ağacı dikimi konusunda Zeynep ile farklı görüşteyim.\nFurkan: Güney Kampüs meyve ağacı dikimi konusunda Selin ile hemfikir değilim.\nAli: Ece ile Güney Kampüs meyve ağacı dikimi konusunda aynı görüşü paylaşmıyorum."
+    },
+    {
+      "case_id": "final_039",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 9,
+      "topic_tr": "öğrenci yemekhanesi kompost kutuları",
+      "topic_en": "student cafeteria compost bins",
+      "query_user": "Furkan",
+      "chain": [
+        {
+          "user": "Ali",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Can",
+          "target": "Ali",
+          "rel": 1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Can",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Deniz",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Ece",
+          "target": "Deniz",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Ece",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        4,
+        2,
+        4,
+        0,
+        3
+      ],
+      "distractor_template_indices": [
+        2,
+        1
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 2,
+      "en_ordered": "Ali: I approve of the student cafeteria compost bins.\nCan: I am in agreement with Ali on the student cafeteria compost bins.\nZeynep: I am of the same opinion as Can about the student cafeteria compost bins.\nDeniz: I disagree with Zeynep about the student cafeteria compost bins.\nFurkan: I think differently from Deniz about the student cafeteria compost bins.",
+      "tr_ordered": "Ali: Öğrenci yemekhanesi kompost kutuları fikrini onaylıyorum.\nCan: Öğrenci yemekhanesi kompost kutuları konusunda Ali ile hemfikirim.\nZeynep: Öğrenci yemekhanesi kompost kutuları konusunda Can ile aynı düşüncedeyim.\nDeniz: Zeynep ile öğrenci yemekhanesi kompost kutuları konusunda aynı fikirde değilim.\nFurkan: Öğrenci yemekhanesi kompost kutuları konusunda Deniz ile farklı düşünüyorum.",
+      "tr_distractor": "Ali: Öğrenci yemekhanesi kompost kutuları fikrini onaylıyorum.\nCan: Öğrenci yemekhanesi kompost kutuları konusunda Ali ile hemfikirim.\nZeynep: Öğrenci yemekhanesi kompost kutuları konusunda Can ile aynı düşüncedeyim.\nDeniz: Zeynep ile öğrenci yemekhanesi kompost kutuları konusunda aynı fikirde değilim.\nEce: Öğrenci yemekhanesi kompost kutuları konusunda Deniz ile hemfikirim.\nFurkan: Öğrenci yemekhanesi kompost kutuları konusunda Deniz ile farklı düşünüyorum.\nSelin: Öğrenci yemekhanesi kompost kutuları konusunda Ece ile aynı görüşü paylaşıyorum."
+    },
+    {
+      "case_id": "final_040",
+      "mode": "final",
+      "hop_depth": 4,
+      "topic_index": 3,
+      "topic_tr": "Merkez Kampüs topluluk bahçesi",
+      "topic_en": "Central Campus community garden",
+      "query_user": "Selin",
+      "chain": [
+        {
+          "user": "Zeynep",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Ali",
+          "target": "Zeynep",
+          "rel": 1
+        },
+        {
+          "user": "Mert",
+          "target": "Ali",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Kerem",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Furkan",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Can",
+          "target": "Furkan",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        1,
+        4,
+        1,
+        0,
+        3
+      ],
+      "distractor_template_indices": [
+        1,
+        1
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 3,
+      "en_ordered": "Zeynep: I am in favor of the Central Campus community garden.\nAli: I am of the same opinion as Zeynep about the Central Campus community garden.\nMert: I do not share Ali's view on the Central Campus community garden.\nKerem: I disagree with Mert about the Central Campus community garden.\nSelin: I think differently from Kerem about the Central Campus community garden.",
+      "tr_ordered": "Zeynep: Merkez Kampüs topluluk bahçesi fikrinin yanındayım.\nAli: Merkez Kampüs topluluk bahçesi konusunda Zeynep ile aynı düşüncedeyim.\nMert: Ali ile Merkez Kampüs topluluk bahçesi konusunda aynı görüşü paylaşmıyorum.\nKerem: Mert ile Merkez Kampüs topluluk bahçesi konusunda aynı fikirde değilim.\nSelin: Merkez Kampüs topluluk bahçesi konusunda Kerem ile farklı düşünüyorum.",
+      "tr_distractor": "Zeynep: Merkez Kampüs topluluk bahçesi fikrinin yanındayım.\nAli: Merkez Kampüs topluluk bahçesi konusunda Zeynep ile aynı düşüncedeyim.\nMert: Ali ile Merkez Kampüs topluluk bahçesi konusunda aynı görüşü paylaşmıyorum.\nKerem: Mert ile Merkez Kampüs topluluk bahçesi konusunda aynı fikirde değilim.\nFurkan: Merkez Kampüs topluluk bahçesi konusunda Kerem ile aynı görüşü paylaşıyorum.\nSelin: Merkez Kampüs topluluk bahçesi konusunda Kerem ile farklı düşünüyorum.\nCan: Merkez Kampüs topluluk bahçesi konusunda Furkan ile aynı görüşü paylaşıyorum."
+    },
+    {
+      "case_id": "final_041",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 12,
+      "topic_tr": "Merkez Meydan banklarının değiştirilmesi",
+      "topic_en": "Central Plaza bench replacement",
+      "query_user": "Ece",
+      "chain": [
+        {
+          "user": "Deniz",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Deniz",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Can",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Burak",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Zeynep",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Zeynep",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        2,
+        3,
+        4,
+        4,
+        3,
+        0
+      ],
+      "distractor_template_indices": [
+        0,
+        0
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 1,
+      "en_ordered": "Deniz: I do not support the Central Plaza bench replacement.\nMert: I think the same way as Deniz about the Central Plaza bench replacement.\nKerem: I am of a different opinion from Mert about the Central Plaza bench replacement.\nCan: I am of the same opinion as Kerem about the Central Plaza bench replacement.\nBurak: I think the same way as Can about the Central Plaza bench replacement.\nEce: I agree with Burak about the Central Plaza bench replacement.",
+      "tr_ordered": "Deniz: Merkez Meydan banklarının değiştirilmesi fikrini desteklemiyorum.\nMert: Merkez Meydan banklarının değiştirilmesi konusunda Deniz ile aynı şekilde düşünüyorum.\nKerem: Merkez Meydan banklarının değiştirilmesi konusunda Mert ile farklı görüşteyim.\nCan: Merkez Meydan banklarının değiştirilmesi konusunda Kerem ile aynı düşüncedeyim.\nBurak: Merkez Meydan banklarının değiştirilmesi konusunda Can ile aynı şekilde düşünüyorum.\nEce: Burak ile Merkez Meydan banklarının değiştirilmesi konusunda aynı fikirdeyim.",
+      "tr_distractor": "Deniz: Merkez Meydan banklarının değiştirilmesi fikrini desteklemiyorum.\nMert: Merkez Meydan banklarının değiştirilmesi konusunda Deniz ile aynı şekilde düşünüyorum.\nZeynep: Mert ile Merkez Meydan banklarının değiştirilmesi konusunda aynı fikirdeyim.\nKerem: Merkez Meydan banklarının değiştirilmesi konusunda Mert ile farklı görüşteyim.\nCan: Merkez Meydan banklarının değiştirilmesi konusunda Kerem ile aynı düşüncedeyim.\nBurak: Merkez Meydan banklarının değiştirilmesi konusunda Can ile aynı şekilde düşünüyorum.\nEce: Burak ile Merkez Meydan banklarının değiştirilmesi konusunda aynı fikirdeyim.\nSelin: Zeynep ile Merkez Meydan banklarının değiştirilmesi konusunda aynı fikirdeyim."
+    },
+    {
+      "case_id": "final_042",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 6,
+      "topic_tr": "kampüs üretim atölyesi ekipman fonu",
+      "topic_en": "campus makerspace equipment fund",
+      "query_user": "Deniz",
+      "chain": [
+        {
+          "user": "Furkan",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Furkan",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Can",
+          "rel": 1
+        },
+        {
+          "user": "Mert",
+          "target": "Burak",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Deniz",
+          "target": "Selin",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Kerem",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Kerem",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        2,
+        2,
+        3,
+        0,
+        3,
+        4
+      ],
+      "distractor_template_indices": [
+        2,
+        3
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 2,
+      "en_ordered": "Furkan: I do not support the campus makerspace equipment fund.\nCan: I am in agreement with Furkan on the campus makerspace equipment fund.\nBurak: I think the same way as Can about the campus makerspace equipment fund.\nMert: I agree with Burak about the campus makerspace equipment fund.\nSelin: I think differently from Mert about the campus makerspace equipment fund.\nDeniz: I am of a different opinion from Selin about the campus makerspace equipment fund.",
+      "tr_ordered": "Furkan: Kampüs üretim atölyesi ekipman fonu fikrini desteklemiyorum.\nCan: Kampüs üretim atölyesi ekipman fonu konusunda Furkan ile hemfikirim.\nBurak: Kampüs üretim atölyesi ekipman fonu konusunda Can ile aynı şekilde düşünüyorum.\nMert: Burak ile kampüs üretim atölyesi ekipman fonu konusunda aynı fikirdeyim.\nSelin: Kampüs üretim atölyesi ekipman fonu konusunda Mert ile farklı düşünüyorum.\nDeniz: Kampüs üretim atölyesi ekipman fonu konusunda Selin ile farklı görüşteyim.",
+      "tr_distractor": "Furkan: Kampüs üretim atölyesi ekipman fonu fikrini desteklemiyorum.\nCan: Kampüs üretim atölyesi ekipman fonu konusunda Furkan ile hemfikirim.\nBurak: Kampüs üretim atölyesi ekipman fonu konusunda Can ile aynı şekilde düşünüyorum.\nMert: Burak ile kampüs üretim atölyesi ekipman fonu konusunda aynı fikirdeyim.\nKerem: Kampüs üretim atölyesi ekipman fonu konusunda Mert ile hemfikirim.\nSelin: Kampüs üretim atölyesi ekipman fonu konusunda Mert ile farklı düşünüyorum.\nDeniz: Kampüs üretim atölyesi ekipman fonu konusunda Selin ile farklı görüşteyim.\nEce: Kampüs üretim atölyesi ekipman fonu konusunda Kerem ile farklı düşünüyorum."
+    },
+    {
+      "case_id": "final_043",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 1,
+      "topic_tr": "kütüphane gece çalışma saatlerinin uzatılması",
+      "topic_en": "library night study hours extension",
+      "query_user": "Mert",
+      "chain": [
+        {
+          "user": "Can",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Can",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Burak",
+          "rel": -1
+        },
+        {
+          "user": "Ece",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Ece",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Zeynep",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Deniz",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Deniz",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        2,
+        0,
+        3,
+        3,
+        2,
+        4
+      ],
+      "distractor_template_indices": [
+        2,
+        2
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 2,
+      "en_ordered": "Can: I view the library night study hours extension positively.\nBurak: I agree with Can about the library night study hours extension.\nKerem: I think differently from Burak about the library night study hours extension.\nEce: I think the same way as Kerem about the library night study hours extension.\nZeynep: I am not in agreement with Ece on the library night study hours extension.\nMert: I am of the same opinion as Zeynep about the library night study hours extension.",
+      "tr_ordered": "Can: Kütüphane gece çalışma saatlerinin uzatılması fikrine olumlu bakıyorum.\nBurak: Can ile kütüphane gece çalışma saatlerinin uzatılması konusunda aynı fikirdeyim.\nKerem: Kütüphane gece çalışma saatlerinin uzatılması konusunda Burak ile farklı düşünüyorum.\nEce: Kütüphane gece çalışma saatlerinin uzatılması konusunda Kerem ile aynı şekilde düşünüyorum.\nZeynep: Kütüphane gece çalışma saatlerinin uzatılması konusunda Ece ile hemfikir değilim.\nMert: Kütüphane gece çalışma saatlerinin uzatılması konusunda Zeynep ile aynı düşüncedeyim.",
+      "tr_distractor": "Can: Kütüphane gece çalışma saatlerinin uzatılması fikrine olumlu bakıyorum.\nBurak: Can ile kütüphane gece çalışma saatlerinin uzatılması konusunda aynı fikirdeyim.\nKerem: Kütüphane gece çalışma saatlerinin uzatılması konusunda Burak ile farklı düşünüyorum.\nEce: Kütüphane gece çalışma saatlerinin uzatılması konusunda Kerem ile aynı şekilde düşünüyorum.\nZeynep: Kütüphane gece çalışma saatlerinin uzatılması konusunda Ece ile hemfikir değilim.\nDeniz: Kütüphane gece çalışma saatlerinin uzatılması konusunda Zeynep ile hemfikir değilim.\nMert: Kütüphane gece çalışma saatlerinin uzatılması konusunda Zeynep ile aynı düşüncedeyim.\nFurkan: Kütüphane gece çalışma saatlerinin uzatılması konusunda Deniz ile hemfikirim."
+    },
+    {
+      "case_id": "final_044",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 8,
+      "topic_tr": "Batı Kampüs yürüyüş yolu aydınlatması",
+      "topic_en": "West Campus walking path lighting",
+      "query_user": "Deniz",
+      "chain": [
+        {
+          "user": "Ali",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Ali",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Burak",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Kerem",
+          "rel": -1
+        },
+        {
+          "user": "Ece",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Ece",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Selin",
+          "target": "Ali",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Selin",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        4,
+        0,
+        1,
+        2,
+        1,
+        0
+      ],
+      "distractor_template_indices": [
+        0,
+        1
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 3,
+      "en_ordered": "Ali: I approve of the West Campus walking path lighting.\nBurak: I disagree with Ali about the West Campus walking path lighting.\nKerem: I do not share Burak's view on the West Campus walking path lighting.\nMert: I am not in agreement with Kerem on the West Campus walking path lighting.\nEce: I share Mert's view on the West Campus walking path lighting.\nDeniz: I agree with Ece about the West Campus walking path lighting.",
+      "tr_ordered": "Ali: Batı Kampüs yürüyüş yolu aydınlatması fikrini onaylıyorum.\nBurak: Ali ile Batı Kampüs yürüyüş yolu aydınlatması konusunda aynı fikirde değilim.\nKerem: Burak ile Batı Kampüs yürüyüş yolu aydınlatması konusunda aynı görüşü paylaşmıyorum.\nMert: Batı Kampüs yürüyüş yolu aydınlatması konusunda Kerem ile hemfikir değilim.\nEce: Batı Kampüs yürüyüş yolu aydınlatması konusunda Mert ile aynı görüşü paylaşıyorum.\nDeniz: Ece ile Batı Kampüs yürüyüş yolu aydınlatması konusunda aynı fikirdeyim.",
+      "tr_distractor": "Ali: Batı Kampüs yürüyüş yolu aydınlatması fikrini onaylıyorum.\nSelin: Ali ile Batı Kampüs yürüyüş yolu aydınlatması konusunda aynı fikirde değilim.\nBurak: Ali ile Batı Kampüs yürüyüş yolu aydınlatması konusunda aynı fikirde değilim.\nKerem: Burak ile Batı Kampüs yürüyüş yolu aydınlatması konusunda aynı görüşü paylaşmıyorum.\nMert: Batı Kampüs yürüyüş yolu aydınlatması konusunda Kerem ile hemfikir değilim.\nEce: Batı Kampüs yürüyüş yolu aydınlatması konusunda Mert ile aynı görüşü paylaşıyorum.\nDeniz: Ece ile Batı Kampüs yürüyüş yolu aydınlatması konusunda aynı fikirdeyim.\nZeynep: Selin ile Batı Kampüs yürüyüş yolu aydınlatması konusunda aynı görüşü paylaşmıyorum."
+    },
+    {
+      "case_id": "final_045",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 14,
+      "topic_tr": "kütüphane kitap iade kutusu",
+      "topic_en": "library book return drop box",
+      "query_user": "Selin",
+      "chain": [
+        {
+          "user": "Zeynep",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Ece",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Ece",
+          "rel": 1
+        },
+        {
+          "user": "Mert",
+          "target": "Ali",
+          "rel": 1
+        },
+        {
+          "user": "Furkan",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Furkan",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Kerem",
+          "target": "Furkan",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Kerem",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        1,
+        2,
+        3,
+        1,
+        3,
+        1
+      ],
+      "distractor_template_indices": [
+        3,
+        0
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 3,
+      "en_ordered": "Zeynep: I am against the library book return drop box.\nEce: I am not in agreement with Zeynep on the library book return drop box.\nAli: I think the same way as Ece about the library book return drop box.\nMert: I share Ali's view on the library book return drop box.\nFurkan: I think differently from Mert about the library book return drop box.\nSelin: I do not share Furkan's view on the library book return drop box.",
+      "tr_ordered": "Zeynep: Kütüphane kitap iade kutusu fikrinin karşısındayım.\nEce: Kütüphane kitap iade kutusu konusunda Zeynep ile hemfikir değilim.\nAli: Kütüphane kitap iade kutusu konusunda Ece ile aynı şekilde düşünüyorum.\nMert: Kütüphane kitap iade kutusu konusunda Ali ile aynı görüşü paylaşıyorum.\nFurkan: Kütüphane kitap iade kutusu konusunda Mert ile farklı düşünüyorum.\nSelin: Furkan ile kütüphane kitap iade kutusu konusunda aynı görüşü paylaşmıyorum.",
+      "tr_distractor": "Zeynep: Kütüphane kitap iade kutusu fikrinin karşısındayım.\nEce: Kütüphane kitap iade kutusu konusunda Zeynep ile hemfikir değilim.\nAli: Kütüphane kitap iade kutusu konusunda Ece ile aynı şekilde düşünüyorum.\nMert: Kütüphane kitap iade kutusu konusunda Ali ile aynı görüşü paylaşıyorum.\nFurkan: Kütüphane kitap iade kutusu konusunda Mert ile farklı düşünüyorum.\nKerem: Kütüphane kitap iade kutusu konusunda Furkan ile farklı düşünüyorum.\nSelin: Furkan ile kütüphane kitap iade kutusu konusunda aynı görüşü paylaşmıyorum.\nCan: Kerem ile kütüphane kitap iade kutusu konusunda aynı fikirde değilim."
+    },
+    {
+      "case_id": "final_046",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 3,
+      "topic_tr": "Merkez Kampüs topluluk bahçesi",
+      "topic_en": "Central Campus community garden",
+      "query_user": "Ali",
+      "chain": [
+        {
+          "user": "Mert",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Deniz",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Burak",
+          "target": "Zeynep",
+          "rel": 1
+        },
+        {
+          "user": "Ali",
+          "target": "Burak",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Selin",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Selin",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        3,
+        1,
+        3,
+        0,
+        4,
+        3
+      ],
+      "distractor_template_indices": [
+        1,
+        4
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 4,
+      "en_ordered": "Mert: I view the Central Campus community garden negatively.\nDeniz: I do not share Mert's view on the Central Campus community garden.\nCan: I think differently from Deniz about the Central Campus community garden.\nZeynep: I disagree with Can about the Central Campus community garden.\nBurak: I am of the same opinion as Zeynep about the Central Campus community garden.\nAli: I think differently from Burak about the Central Campus community garden.",
+      "tr_ordered": "Mert: Merkez Kampüs topluluk bahçesi fikrine olumsuz bakıyorum.\nDeniz: Mert ile Merkez Kampüs topluluk bahçesi konusunda aynı görüşü paylaşmıyorum.\nCan: Merkez Kampüs topluluk bahçesi konusunda Deniz ile farklı düşünüyorum.\nZeynep: Can ile Merkez Kampüs topluluk bahçesi konusunda aynı fikirde değilim.\nBurak: Merkez Kampüs topluluk bahçesi konusunda Zeynep ile aynı düşüncedeyim.\nAli: Merkez Kampüs topluluk bahçesi konusunda Burak ile farklı düşünüyorum.",
+      "tr_distractor": "Mert: Merkez Kampüs topluluk bahçesi fikrine olumsuz bakıyorum.\nDeniz: Mert ile Merkez Kampüs topluluk bahçesi konusunda aynı görüşü paylaşmıyorum.\nSelin: Deniz ile Merkez Kampüs topluluk bahçesi konusunda aynı görüşü paylaşmıyorum.\nCan: Merkez Kampüs topluluk bahçesi konusunda Deniz ile farklı düşünüyorum.\nZeynep: Can ile Merkez Kampüs topluluk bahçesi konusunda aynı fikirde değilim.\nBurak: Merkez Kampüs topluluk bahçesi konusunda Zeynep ile aynı düşüncedeyim.\nAli: Merkez Kampüs topluluk bahçesi konusunda Burak ile farklı düşünüyorum.\nKerem: Merkez Kampüs topluluk bahçesi konusunda Selin ile farklı görüşteyim."
+    },
+    {
+      "case_id": "final_047",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 13,
+      "topic_tr": "kampüs radyosu dinleme köşesi",
+      "topic_en": "campus radio listening corner",
+      "query_user": "Zeynep",
+      "chain": [
+        {
+          "user": "Furkan",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Furkan",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Ece",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Kerem",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Ali",
+          "target": "Ece",
+          "rel": -1
+        },
+        {
+          "user": "Burak",
+          "target": "Ali",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        4,
+        2,
+        1,
+        4,
+        0,
+        4
+      ],
+      "distractor_template_indices": [
+        3,
+        0
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 4,
+      "en_ordered": "Furkan: I approve of the campus radio listening corner.\nEce: I am not in agreement with Furkan on the campus radio listening corner.\nSelin: I do not share Ece's view on the campus radio listening corner.\nMert: I am of a different opinion from Selin about the campus radio listening corner.\nKerem: I disagree with Mert about the campus radio listening corner.\nZeynep: I am of the same opinion as Kerem about the campus radio listening corner.",
+      "tr_ordered": "Furkan: Kampüs radyosu dinleme köşesi fikrini onaylıyorum.\nEce: Kampüs radyosu dinleme köşesi konusunda Furkan ile hemfikir değilim.\nSelin: Ece ile kampüs radyosu dinleme köşesi konusunda aynı görüşü paylaşmıyorum.\nMert: Kampüs radyosu dinleme köşesi konusunda Selin ile farklı görüşteyim.\nKerem: Mert ile kampüs radyosu dinleme köşesi konusunda aynı fikirde değilim.\nZeynep: Kampüs radyosu dinleme köşesi konusunda Kerem ile aynı düşüncedeyim.",
+      "tr_distractor": "Furkan: Kampüs radyosu dinleme köşesi fikrini onaylıyorum.\nEce: Kampüs radyosu dinleme köşesi konusunda Furkan ile hemfikir değilim.\nAli: Kampüs radyosu dinleme köşesi konusunda Ece ile farklı düşünüyorum.\nSelin: Ece ile kampüs radyosu dinleme köşesi konusunda aynı görüşü paylaşmıyorum.\nMert: Kampüs radyosu dinleme köşesi konusunda Selin ile farklı görüşteyim.\nKerem: Mert ile kampüs radyosu dinleme köşesi konusunda aynı fikirde değilim.\nZeynep: Kampüs radyosu dinleme köşesi konusunda Kerem ile aynı düşüncedeyim.\nBurak: Ali ile kampüs radyosu dinleme köşesi konusunda aynı fikirde değilim."
+    },
+    {
+      "case_id": "final_048",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 5,
+      "topic_tr": "Güney Kapı bisiklet park alanı",
+      "topic_en": "South Gate bicycle parking area",
+      "query_user": "Furkan",
+      "chain": [
+        {
+          "user": "Burak",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Burak",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Ali",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Kerem",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Mert",
+          "target": "Ali",
+          "rel": -1
+        },
+        {
+          "user": "Ece",
+          "target": "Mert",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        2,
+        1,
+        0,
+        1,
+        4,
+        0
+      ],
+      "distractor_template_indices": [
+        2,
+        3
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 5,
+      "en_ordered": "Burak: I view the South Gate bicycle parking area positively.\nSelin: I do not share Burak's view on the South Gate bicycle parking area.\nZeynep: I disagree with Selin about the South Gate bicycle parking area.\nAli: I do not share Zeynep's view on the South Gate bicycle parking area.\nKerem: I am of a different opinion from Ali about the South Gate bicycle parking area.\nFurkan: I disagree with Kerem about the South Gate bicycle parking area.",
+      "tr_ordered": "Burak: Güney Kapı bisiklet park alanı fikrine olumlu bakıyorum.\nSelin: Burak ile Güney Kapı bisiklet park alanı konusunda aynı görüşü paylaşmıyorum.\nZeynep: Selin ile Güney Kapı bisiklet park alanı konusunda aynı fikirde değilim.\nAli: Zeynep ile Güney Kapı bisiklet park alanı konusunda aynı görüşü paylaşmıyorum.\nKerem: Güney Kapı bisiklet park alanı konusunda Ali ile farklı görüşteyim.\nFurkan: Kerem ile Güney Kapı bisiklet park alanı konusunda aynı fikirde değilim.",
+      "tr_distractor": "Burak: Güney Kapı bisiklet park alanı fikrine olumlu bakıyorum.\nSelin: Burak ile Güney Kapı bisiklet park alanı konusunda aynı görüşü paylaşmıyorum.\nZeynep: Selin ile Güney Kapı bisiklet park alanı konusunda aynı fikirde değilim.\nAli: Zeynep ile Güney Kapı bisiklet park alanı konusunda aynı görüşü paylaşmıyorum.\nMert: Güney Kapı bisiklet park alanı konusunda Ali ile hemfikir değilim.\nKerem: Güney Kapı bisiklet park alanı konusunda Ali ile farklı görüşteyim.\nFurkan: Kerem ile Güney Kapı bisiklet park alanı konusunda aynı fikirde değilim.\nEce: Güney Kapı bisiklet park alanı konusunda Mert ile aynı şekilde düşünüyorum."
+    },
+    {
+      "case_id": "final_049",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 0,
+      "topic_tr": "Kuzey Park bisiklet yolu",
+      "topic_en": "North Park bike lane",
+      "query_user": "Mert",
+      "chain": [
+        {
+          "user": "Zeynep",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Deniz",
+          "target": "Ali",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Furkan",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Selin",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Kerem",
+          "target": "Furkan",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Kerem",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        2,
+        1,
+        0,
+        2,
+        4,
+        0
+      ],
+      "distractor_template_indices": [
+        0,
+        4
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 5,
+      "en_ordered": "Zeynep: I do not support the North Park bike lane.\nAli: I do not share Zeynep's view on the North Park bike lane.\nDeniz: I disagree with Ali about the North Park bike lane.\nFurkan: I am not in agreement with Deniz on the North Park bike lane.\nSelin: I am of a different opinion from Furkan about the North Park bike lane.\nMert: I disagree with Selin about the North Park bike lane.",
+      "tr_ordered": "Zeynep: Kuzey Park bisiklet yolu fikrini desteklemiyorum.\nAli: Zeynep ile Kuzey Park bisiklet yolu konusunda aynı görüşü paylaşmıyorum.\nDeniz: Ali ile Kuzey Park bisiklet yolu konusunda aynı fikirde değilim.\nFurkan: Kuzey Park bisiklet yolu konusunda Deniz ile hemfikir değilim.\nSelin: Kuzey Park bisiklet yolu konusunda Furkan ile farklı görüşteyim.\nMert: Selin ile Kuzey Park bisiklet yolu konusunda aynı fikirde değilim.",
+      "tr_distractor": "Zeynep: Kuzey Park bisiklet yolu fikrini desteklemiyorum.\nAli: Zeynep ile Kuzey Park bisiklet yolu konusunda aynı görüşü paylaşmıyorum.\nDeniz: Ali ile Kuzey Park bisiklet yolu konusunda aynı fikirde değilim.\nFurkan: Kuzey Park bisiklet yolu konusunda Deniz ile hemfikir değilim.\nKerem: Furkan ile Kuzey Park bisiklet yolu konusunda aynı fikirdeyim.\nSelin: Kuzey Park bisiklet yolu konusunda Furkan ile farklı görüşteyim.\nMert: Selin ile Kuzey Park bisiklet yolu konusunda aynı fikirde değilim.\nBurak: Kuzey Park bisiklet yolu konusunda Kerem ile farklı görüşteyim."
+    },
+    {
+      "case_id": "final_050",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 4,
+      "topic_tr": "öğrenci salonu su dolum istasyonu",
+      "topic_en": "student lounge water refill station",
+      "query_user": "Ece",
+      "chain": [
+        {
+          "user": "Can",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Can",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Deniz",
+          "rel": 1
+        },
+        {
+          "user": "Ali",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Ali",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Kerem",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Kerem",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        1,
+        0,
+        0,
+        3,
+        3,
+        4
+      ],
+      "distractor_template_indices": [
+        4,
+        1
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 1,
+      "en_ordered": "Can: I am in favor of the student lounge water refill station.\nZeynep: I agree with Can about the student lounge water refill station.\nDeniz: I disagree with Zeynep about the student lounge water refill station.\nMert: I think the same way as Deniz about the student lounge water refill station.\nAli: I think the same way as Mert about the student lounge water refill station.\nEce: I am of the same opinion as Ali about the student lounge water refill station.",
+      "tr_ordered": "Can: Öğrenci salonu su dolum istasyonu fikrinin yanındayım.\nZeynep: Can ile öğrenci salonu su dolum istasyonu konusunda aynı fikirdeyim.\nDeniz: Zeynep ile öğrenci salonu su dolum istasyonu konusunda aynı fikirde değilim.\nMert: Öğrenci salonu su dolum istasyonu konusunda Deniz ile aynı şekilde düşünüyorum.\nAli: Öğrenci salonu su dolum istasyonu konusunda Mert ile aynı şekilde düşünüyorum.\nEce: Öğrenci salonu su dolum istasyonu konusunda Ali ile aynı düşüncedeyim.",
+      "tr_distractor": "Can: Öğrenci salonu su dolum istasyonu fikrinin yanındayım.\nKerem: Öğrenci salonu su dolum istasyonu konusunda Can ile farklı görüşteyim.\nZeynep: Can ile öğrenci salonu su dolum istasyonu konusunda aynı fikirdeyim.\nDeniz: Zeynep ile öğrenci salonu su dolum istasyonu konusunda aynı fikirde değilim.\nMert: Öğrenci salonu su dolum istasyonu konusunda Deniz ile aynı şekilde düşünüyorum.\nAli: Öğrenci salonu su dolum istasyonu konusunda Mert ile aynı şekilde düşünüyorum.\nEce: Öğrenci salonu su dolum istasyonu konusunda Ali ile aynı düşüncedeyim.\nFurkan: Kerem ile öğrenci salonu su dolum istasyonu konusunda aynı görüşü paylaşmıyorum."
+    },
+    {
+      "case_id": "final_051",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 15,
+      "topic_tr": "Doğu Bloğu çalışma odası rezervasyon panosu",
+      "topic_en": "East Hall study room booking board",
+      "query_user": "Selin",
+      "chain": [
+        {
+          "user": "Can",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Deniz",
+          "target": "Can",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Ece",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Ece",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Burak",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Mert",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Mert",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        0,
+        2,
+        0,
+        1,
+        4,
+        4
+      ],
+      "distractor_template_indices": [
+        1,
+        2
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 1,
+      "en_ordered": "Can: I oppose the East Hall study room booking board.\nDeniz: I am in agreement with Can on the East Hall study room booking board.\nKerem: I disagree with Deniz about the East Hall study room booking board.\nEce: I share Kerem's view on the East Hall study room booking board.\nBurak: I am of the same opinion as Ece about the East Hall study room booking board.\nSelin: I am of the same opinion as Burak about the East Hall study room booking board.",
+      "tr_ordered": "Can: Doğu Bloğu çalışma odası rezervasyon panosu fikrine karşıyım.\nDeniz: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Can ile hemfikirim.\nKerem: Deniz ile Doğu Bloğu çalışma odası rezervasyon panosu konusunda aynı fikirde değilim.\nEce: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Kerem ile aynı görüşü paylaşıyorum.\nBurak: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Ece ile aynı düşüncedeyim.\nSelin: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Burak ile aynı düşüncedeyim.",
+      "tr_distractor": "Can: Doğu Bloğu çalışma odası rezervasyon panosu fikrine karşıyım.\nDeniz: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Can ile hemfikirim.\nMert: Deniz ile Doğu Bloğu çalışma odası rezervasyon panosu konusunda aynı görüşü paylaşmıyorum.\nKerem: Deniz ile Doğu Bloğu çalışma odası rezervasyon panosu konusunda aynı fikirde değilim.\nEce: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Kerem ile aynı görüşü paylaşıyorum.\nBurak: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Ece ile aynı düşüncedeyim.\nSelin: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Burak ile aynı düşüncedeyim.\nFurkan: Doğu Bloğu çalışma odası rezervasyon panosu konusunda Mert ile hemfikir değilim."
+    },
+    {
+      "case_id": "final_052",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 11,
+      "topic_tr": "Kuzey Yurdu çamaşırhane yenilemesi",
+      "topic_en": "North Dorm laundry room renovation",
+      "query_user": "Deniz",
+      "chain": [
+        {
+          "user": "Can",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Burak",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Burak",
+          "rel": 1
+        },
+        {
+          "user": "Ali",
+          "target": "Zeynep",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Ali",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Furkan",
+          "target": "Mert",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Furkan",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        4,
+        2,
+        0,
+        4,
+        0,
+        2
+      ],
+      "distractor_template_indices": [
+        3,
+        1
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 2,
+      "en_ordered": "Can: I disapprove of the North Dorm laundry room renovation.\nMert: I am not in agreement with Can on the North Dorm laundry room renovation.\nBurak: I disagree with Mert about the North Dorm laundry room renovation.\nZeynep: I am of the same opinion as Burak about the North Dorm laundry room renovation.\nAli: I agree with Zeynep about the North Dorm laundry room renovation.\nDeniz: I am in agreement with Ali on the North Dorm laundry room renovation.",
+      "tr_ordered": "Can: Kuzey Yurdu çamaşırhane yenilemesi fikrini onaylamıyorum.\nMert: Kuzey Yurdu çamaşırhane yenilemesi konusunda Can ile hemfikir değilim.\nBurak: Mert ile Kuzey Yurdu çamaşırhane yenilemesi konusunda aynı fikirde değilim.\nZeynep: Kuzey Yurdu çamaşırhane yenilemesi konusunda Burak ile aynı düşüncedeyim.\nAli: Zeynep ile Kuzey Yurdu çamaşırhane yenilemesi konusunda aynı fikirdeyim.\nDeniz: Kuzey Yurdu çamaşırhane yenilemesi konusunda Ali ile hemfikirim.",
+      "tr_distractor": "Can: Kuzey Yurdu çamaşırhane yenilemesi fikrini onaylamıyorum.\nMert: Kuzey Yurdu çamaşırhane yenilemesi konusunda Can ile hemfikir değilim.\nFurkan: Kuzey Yurdu çamaşırhane yenilemesi konusunda Mert ile aynı şekilde düşünüyorum.\nBurak: Mert ile Kuzey Yurdu çamaşırhane yenilemesi konusunda aynı fikirde değilim.\nZeynep: Kuzey Yurdu çamaşırhane yenilemesi konusunda Burak ile aynı düşüncedeyim.\nAli: Zeynep ile Kuzey Yurdu çamaşırhane yenilemesi konusunda aynı fikirdeyim.\nDeniz: Kuzey Yurdu çamaşırhane yenilemesi konusunda Ali ile hemfikirim.\nKerem: Kuzey Yurdu çamaşırhane yenilemesi konusunda Furkan ile aynı görüşü paylaşıyorum."
+    },
+    {
+      "case_id": "final_053",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 10,
+      "topic_tr": "kampüs geri dönüşüm istasyonlarının genişletilmesi",
+      "topic_en": "campus recycling station expansion",
+      "query_user": "Ali",
+      "chain": [
+        {
+          "user": "Ece",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Can",
+          "target": "Ece",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Mert",
+          "target": "Furkan",
+          "rel": 1
+        },
+        {
+          "user": "Ali",
+          "target": "Mert",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Selin",
+          "target": "Ece",
+          "rel": -1
+        },
+        {
+          "user": "Burak",
+          "target": "Selin",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        1,
+        3,
+        1,
+        4,
+        4,
+        3
+      ],
+      "distractor_template_indices": [
+        1,
+        0
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 2,
+      "en_ordered": "Ece: I am in favor of the campus recycling station expansion.\nCan: I think the same way as Ece about the campus recycling station expansion.\nKerem: I do not share Can's view on the campus recycling station expansion.\nFurkan: I am of the same opinion as Kerem about the campus recycling station expansion.\nMert: I am of the same opinion as Furkan about the campus recycling station expansion.\nAli: I think differently from Mert about the campus recycling station expansion.",
+      "tr_ordered": "Ece: Kampüs geri dönüşüm istasyonlarının genişletilmesi fikrinin yanındayım.\nCan: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Ece ile aynı şekilde düşünüyorum.\nKerem: Can ile kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda aynı görüşü paylaşmıyorum.\nFurkan: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Kerem ile aynı düşüncedeyim.\nMert: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Furkan ile aynı düşüncedeyim.\nAli: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Mert ile farklı düşünüyorum.",
+      "tr_distractor": "Ece: Kampüs geri dönüşüm istasyonlarının genişletilmesi fikrinin yanındayım.\nSelin: Ece ile kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda aynı görüşü paylaşmıyorum.\nCan: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Ece ile aynı şekilde düşünüyorum.\nKerem: Can ile kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda aynı görüşü paylaşmıyorum.\nFurkan: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Kerem ile aynı düşüncedeyim.\nMert: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Furkan ile aynı düşüncedeyim.\nAli: Kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda Mert ile farklı düşünüyorum.\nBurak: Selin ile kampüs geri dönüşüm istasyonlarının genişletilmesi konusunda aynı fikirdeyim."
+    },
+    {
+      "case_id": "final_054",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 19,
+      "topic_tr": "Güney Kampüs meyve ağacı dikimi",
+      "topic_en": "South Campus fruit tree planting",
+      "query_user": "Can",
+      "chain": [
+        {
+          "user": "Kerem",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Burak",
+          "target": "Ece",
+          "rel": -1
+        },
+        {
+          "user": "Deniz",
+          "target": "Burak",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Deniz",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Ali",
+          "target": "Ece",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Ali",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        0,
+        3,
+        4,
+        0,
+        0,
+        1
+      ],
+      "distractor_template_indices": [
+        0,
+        3
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 3,
+      "en_ordered": "Kerem: I support the South Campus fruit tree planting.\nZeynep: I think the same way as Kerem about the South Campus fruit tree planting.\nEce: I am of a different opinion from Zeynep about the South Campus fruit tree planting.\nBurak: I disagree with Ece about the South Campus fruit tree planting.\nDeniz: I disagree with Burak about the South Campus fruit tree planting.\nCan: I share Deniz's view on the South Campus fruit tree planting.",
+      "tr_ordered": "Kerem: Güney Kampüs meyve ağacı dikimi fikrini destekliyorum.\nZeynep: Güney Kampüs meyve ağacı dikimi konusunda Kerem ile aynı şekilde düşünüyorum.\nEce: Güney Kampüs meyve ağacı dikimi konusunda Zeynep ile farklı görüşteyim.\nBurak: Ece ile Güney Kampüs meyve ağacı dikimi konusunda aynı fikirde değilim.\nDeniz: Burak ile Güney Kampüs meyve ağacı dikimi konusunda aynı fikirde değilim.\nCan: Güney Kampüs meyve ağacı dikimi konusunda Deniz ile aynı görüşü paylaşıyorum.",
+      "tr_distractor": "Kerem: Güney Kampüs meyve ağacı dikimi fikrini destekliyorum.\nZeynep: Güney Kampüs meyve ağacı dikimi konusunda Kerem ile aynı şekilde düşünüyorum.\nEce: Güney Kampüs meyve ağacı dikimi konusunda Zeynep ile farklı görüşteyim.\nAli: Ece ile Güney Kampüs meyve ağacı dikimi konusunda aynı fikirdeyim.\nBurak: Ece ile Güney Kampüs meyve ağacı dikimi konusunda aynı fikirde değilim.\nDeniz: Burak ile Güney Kampüs meyve ağacı dikimi konusunda aynı fikirde değilim.\nCan: Güney Kampüs meyve ağacı dikimi konusunda Deniz ile aynı görüşü paylaşıyorum.\nSelin: Güney Kampüs meyve ağacı dikimi konusunda Ali ile farklı düşünüyorum."
+    },
+    {
+      "case_id": "final_055",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 7,
+      "topic_tr": "Ana Kütüphane sessiz okuma salonu",
+      "topic_en": "Main Library quiet reading room",
+      "query_user": "Selin",
+      "chain": [
+        {
+          "user": "Ece",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Ece",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Furkan",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Can",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Deniz",
+          "target": "Mert",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Deniz",
+          "rel": 1
+        }
+      ],
+      "template_indices": [
+        2,
+        1,
+        0,
+        4,
+        4,
+        0
+      ],
+      "distractor_template_indices": [
+        2,
+        3
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 3,
+      "en_ordered": "Ece: I do not support the Main Library quiet reading room.\nMert: I do not share Ece's view on the Main Library quiet reading room.\nZeynep: I disagree with Mert about the Main Library quiet reading room.\nFurkan: I am of a different opinion from Zeynep about the Main Library quiet reading room.\nCan: I am of the same opinion as Furkan about the Main Library quiet reading room.\nSelin: I agree with Can about the Main Library quiet reading room.",
+      "tr_ordered": "Ece: Ana Kütüphane sessiz okuma salonu fikrini desteklemiyorum.\nMert: Ece ile Ana Kütüphane sessiz okuma salonu konusunda aynı görüşü paylaşmıyorum.\nZeynep: Mert ile Ana Kütüphane sessiz okuma salonu konusunda aynı fikirde değilim.\nFurkan: Ana Kütüphane sessiz okuma salonu konusunda Zeynep ile farklı görüşteyim.\nCan: Ana Kütüphane sessiz okuma salonu konusunda Furkan ile aynı düşüncedeyim.\nSelin: Can ile Ana Kütüphane sessiz okuma salonu konusunda aynı fikirdeyim.",
+      "tr_distractor": "Ece: Ana Kütüphane sessiz okuma salonu fikrini desteklemiyorum.\nMert: Ece ile Ana Kütüphane sessiz okuma salonu konusunda aynı görüşü paylaşmıyorum.\nDeniz: Ana Kütüphane sessiz okuma salonu konusunda Mert ile hemfikir değilim.\nZeynep: Mert ile Ana Kütüphane sessiz okuma salonu konusunda aynı fikirde değilim.\nFurkan: Ana Kütüphane sessiz okuma salonu konusunda Zeynep ile farklı görüşteyim.\nCan: Ana Kütüphane sessiz okuma salonu konusunda Furkan ile aynı düşüncedeyim.\nSelin: Can ile Ana Kütüphane sessiz okuma salonu konusunda aynı fikirdeyim.\nKerem: Ana Kütüphane sessiz okuma salonu konusunda Deniz ile aynı şekilde düşünüyorum."
+    },
+    {
+      "case_id": "final_056",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 16,
+      "topic_tr": "kampüs rasathanesi açık akşam etkinliği",
+      "topic_en": "campus observatory open evening",
+      "query_user": "Burak",
+      "chain": [
+        {
+          "user": "Deniz",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Can",
+          "target": "Furkan",
+          "rel": -1
+        },
+        {
+          "user": "Selin",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Burak",
+          "target": "Ali",
+          "rel": 1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Kerem",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Kerem",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        1,
+        4,
+        4,
+        2,
+        4,
+        4
+      ],
+      "distractor_template_indices": [
+        2,
+        3
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 4,
+      "en_ordered": "Deniz: I am against the campus observatory open evening.\nFurkan: I am of a different opinion from Deniz about the campus observatory open evening.\nCan: I am of a different opinion from Furkan about the campus observatory open evening.\nSelin: I am not in agreement with Can on the campus observatory open evening.\nAli: I am of a different opinion from Selin about the campus observatory open evening.\nBurak: I am of the same opinion as Ali about the campus observatory open evening.",
+      "tr_ordered": "Deniz: Kampüs rasathanesi açık akşam etkinliği fikrinin karşısındayım.\nFurkan: Kampüs rasathanesi açık akşam etkinliği konusunda Deniz ile farklı görüşteyim.\nCan: Kampüs rasathanesi açık akşam etkinliği konusunda Furkan ile farklı görüşteyim.\nSelin: Kampüs rasathanesi açık akşam etkinliği konusunda Can ile hemfikir değilim.\nAli: Kampüs rasathanesi açık akşam etkinliği konusunda Selin ile farklı görüşteyim.\nBurak: Kampüs rasathanesi açık akşam etkinliği konusunda Ali ile aynı düşüncedeyim.",
+      "tr_distractor": "Deniz: Kampüs rasathanesi açık akşam etkinliği fikrinin karşısındayım.\nFurkan: Kampüs rasathanesi açık akşam etkinliği konusunda Deniz ile farklı görüşteyim.\nCan: Kampüs rasathanesi açık akşam etkinliği konusunda Furkan ile farklı görüşteyim.\nSelin: Kampüs rasathanesi açık akşam etkinliği konusunda Can ile hemfikir değilim.\nKerem: Kampüs rasathanesi açık akşam etkinliği konusunda Selin ile hemfikir değilim.\nAli: Kampüs rasathanesi açık akşam etkinliği konusunda Selin ile farklı görüşteyim.\nBurak: Kampüs rasathanesi açık akşam etkinliği konusunda Ali ile aynı düşüncedeyim.\nZeynep: Kampüs rasathanesi açık akşam etkinliği konusunda Kerem ile farklı düşünüyorum."
+    },
+    {
+      "case_id": "final_057",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 9,
+      "topic_tr": "öğrenci yemekhanesi kompost kutuları",
+      "topic_en": "student cafeteria compost bins",
+      "query_user": "Mert",
+      "chain": [
+        {
+          "user": "Deniz",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Can",
+          "target": "Deniz",
+          "rel": 1
+        },
+        {
+          "user": "Ece",
+          "target": "Can",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Ece",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Ali",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Furkan",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Burak",
+          "target": "Deniz",
+          "rel": 1
+        },
+        {
+          "user": "Kerem",
+          "target": "Burak",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        3,
+        3,
+        3,
+        0,
+        4,
+        2
+      ],
+      "distractor_template_indices": [
+        4,
+        2
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 4,
+      "en_ordered": "Deniz: I stand behind the student cafeteria compost bins.\nCan: I think the same way as Deniz about the student cafeteria compost bins.\nEce: I think differently from Can about the student cafeteria compost bins.\nAli: I disagree with Ece about the student cafeteria compost bins.\nFurkan: I am of a different opinion from Ali about the student cafeteria compost bins.\nMert: I am not in agreement with Furkan on the student cafeteria compost bins.",
+      "tr_ordered": "Deniz: Öğrenci yemekhanesi kompost kutuları fikrinin arkasındayım.\nCan: Öğrenci yemekhanesi kompost kutuları konusunda Deniz ile aynı şekilde düşünüyorum.\nEce: Öğrenci yemekhanesi kompost kutuları konusunda Can ile farklı düşünüyorum.\nAli: Ece ile öğrenci yemekhanesi kompost kutuları konusunda aynı fikirde değilim.\nFurkan: Öğrenci yemekhanesi kompost kutuları konusunda Ali ile farklı görüşteyim.\nMert: Öğrenci yemekhanesi kompost kutuları konusunda Furkan ile hemfikir değilim.",
+      "tr_distractor": "Deniz: Öğrenci yemekhanesi kompost kutuları fikrinin arkasındayım.\nBurak: Öğrenci yemekhanesi kompost kutuları konusunda Deniz ile aynı düşüncedeyim.\nCan: Öğrenci yemekhanesi kompost kutuları konusunda Deniz ile aynı şekilde düşünüyorum.\nEce: Öğrenci yemekhanesi kompost kutuları konusunda Can ile farklı düşünüyorum.\nAli: Ece ile öğrenci yemekhanesi kompost kutuları konusunda aynı fikirde değilim.\nFurkan: Öğrenci yemekhanesi kompost kutuları konusunda Ali ile farklı görüşteyim.\nMert: Öğrenci yemekhanesi kompost kutuları konusunda Furkan ile hemfikir değilim.\nKerem: Öğrenci yemekhanesi kompost kutuları konusunda Burak ile hemfikir değilim."
+    },
+    {
+      "case_id": "final_058",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 18,
+      "topic_tr": "Batı Kütüphanesi gazete arşivi odası",
+      "topic_en": "West Library newspaper archive room",
+      "query_user": "Mert",
+      "chain": [
+        {
+          "user": "Selin",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Selin",
+          "rel": -1
+        },
+        {
+          "user": "Ece",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Ece",
+          "rel": -1
+        },
+        {
+          "user": "Furkan",
+          "target": "Kerem",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Furkan",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Can",
+          "target": "Furkan",
+          "rel": -1
+        },
+        {
+          "user": "Burak",
+          "target": "Can",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        4,
+        3,
+        3,
+        4,
+        2,
+        1
+      ],
+      "distractor_template_indices": [
+        2,
+        0
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 5,
+      "en_ordered": "Selin: I approve of the West Library newspaper archive room.\nDeniz: I think differently from Selin about the West Library newspaper archive room.\nEce: I think differently from Deniz about the West Library newspaper archive room.\nKerem: I am of a different opinion from Ece about the West Library newspaper archive room.\nFurkan: I am not in agreement with Kerem on the West Library newspaper archive room.\nMert: I do not share Furkan's view on the West Library newspaper archive room.",
+      "tr_ordered": "Selin: Batı Kütüphanesi gazete arşivi odası fikrini onaylıyorum.\nDeniz: Batı Kütüphanesi gazete arşivi odası konusunda Selin ile farklı düşünüyorum.\nEce: Batı Kütüphanesi gazete arşivi odası konusunda Deniz ile farklı düşünüyorum.\nKerem: Batı Kütüphanesi gazete arşivi odası konusunda Ece ile farklı görüşteyim.\nFurkan: Batı Kütüphanesi gazete arşivi odası konusunda Kerem ile hemfikir değilim.\nMert: Furkan ile Batı Kütüphanesi gazete arşivi odası konusunda aynı görüşü paylaşmıyorum.",
+      "tr_distractor": "Selin: Batı Kütüphanesi gazete arşivi odası fikrini onaylıyorum.\nDeniz: Batı Kütüphanesi gazete arşivi odası konusunda Selin ile farklı düşünüyorum.\nEce: Batı Kütüphanesi gazete arşivi odası konusunda Deniz ile farklı düşünüyorum.\nKerem: Batı Kütüphanesi gazete arşivi odası konusunda Ece ile farklı görüşteyim.\nFurkan: Batı Kütüphanesi gazete arşivi odası konusunda Kerem ile hemfikir değilim.\nCan: Batı Kütüphanesi gazete arşivi odası konusunda Furkan ile hemfikir değilim.\nMert: Furkan ile Batı Kütüphanesi gazete arşivi odası konusunda aynı görüşü paylaşmıyorum.\nBurak: Can ile Batı Kütüphanesi gazete arşivi odası konusunda aynı fikirde değilim."
+    },
+    {
+      "case_id": "final_059",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 17,
+      "topic_tr": "öğrenci merkezi masa tenisi masaları",
+      "topic_en": "student center table tennis tables",
+      "query_user": "Ece",
+      "chain": [
+        {
+          "user": "Burak",
+          "target": "TOPIC",
+          "rel": -1
+        },
+        {
+          "user": "Deniz",
+          "target": "Burak",
+          "rel": -1
+        },
+        {
+          "user": "Zeynep",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Kerem",
+          "target": "Zeynep",
+          "rel": -1
+        },
+        {
+          "user": "Mert",
+          "target": "Kerem",
+          "rel": -1
+        },
+        {
+          "user": "Ece",
+          "target": "Mert",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Furkan",
+          "target": "Deniz",
+          "rel": 1
+        },
+        {
+          "user": "Selin",
+          "target": "Furkan",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        2,
+        0,
+        4,
+        0,
+        0,
+        0
+      ],
+      "distractor_template_indices": [
+        0,
+        3
+      ],
+      "ground_truth_sign": 1,
+      "ground_truth_tr": "DESTEK",
+      "ground_truth_en": "FAVOR",
+      "negation_count": 5,
+      "en_ordered": "Burak: I do not support the student center table tennis tables.\nDeniz: I disagree with Burak about the student center table tennis tables.\nZeynep: I am of a different opinion from Deniz about the student center table tennis tables.\nKerem: I disagree with Zeynep about the student center table tennis tables.\nMert: I disagree with Kerem about the student center table tennis tables.\nEce: I disagree with Mert about the student center table tennis tables.",
+      "tr_ordered": "Burak: Öğrenci merkezi masa tenisi masaları fikrini desteklemiyorum.\nDeniz: Burak ile öğrenci merkezi masa tenisi masaları konusunda aynı fikirde değilim.\nZeynep: Öğrenci merkezi masa tenisi masaları konusunda Deniz ile farklı görüşteyim.\nKerem: Zeynep ile öğrenci merkezi masa tenisi masaları konusunda aynı fikirde değilim.\nMert: Kerem ile öğrenci merkezi masa tenisi masaları konusunda aynı fikirde değilim.\nEce: Mert ile öğrenci merkezi masa tenisi masaları konusunda aynı fikirde değilim.",
+      "tr_distractor": "Burak: Öğrenci merkezi masa tenisi masaları fikrini desteklemiyorum.\nDeniz: Burak ile öğrenci merkezi masa tenisi masaları konusunda aynı fikirde değilim.\nFurkan: Deniz ile öğrenci merkezi masa tenisi masaları konusunda aynı fikirdeyim.\nZeynep: Öğrenci merkezi masa tenisi masaları konusunda Deniz ile farklı görüşteyim.\nKerem: Zeynep ile öğrenci merkezi masa tenisi masaları konusunda aynı fikirde değilim.\nMert: Kerem ile öğrenci merkezi masa tenisi masaları konusunda aynı fikirde değilim.\nEce: Mert ile öğrenci merkezi masa tenisi masaları konusunda aynı fikirde değilim.\nSelin: Öğrenci merkezi masa tenisi masaları konusunda Furkan ile farklı düşünüyorum."
+    },
+    {
+      "case_id": "final_060",
+      "mode": "final",
+      "hop_depth": 5,
+      "topic_index": 2,
+      "topic_tr": "Doğu Kampüs servis güzergâhı",
+      "topic_en": "East Campus shuttle route",
+      "query_user": "Can",
+      "chain": [
+        {
+          "user": "Kerem",
+          "target": "TOPIC",
+          "rel": 1
+        },
+        {
+          "user": "Furkan",
+          "target": "Kerem",
+          "rel": 1
+        },
+        {
+          "user": "Burak",
+          "target": "Furkan",
+          "rel": 1
+        },
+        {
+          "user": "Deniz",
+          "target": "Burak",
+          "rel": 1
+        },
+        {
+          "user": "Mert",
+          "target": "Deniz",
+          "rel": 1
+        },
+        {
+          "user": "Can",
+          "target": "Mert",
+          "rel": -1
+        }
+      ],
+      "distractors": [
+        {
+          "user": "Ece",
+          "target": "Deniz",
+          "rel": -1
+        },
+        {
+          "user": "Ali",
+          "target": "Ece",
+          "rel": -1
+        }
+      ],
+      "template_indices": [
+        3,
+        3,
+        0,
+        0,
+        1,
+        4
+      ],
+      "distractor_template_indices": [
+        4,
+        1
+      ],
+      "ground_truth_sign": -1,
+      "ground_truth_tr": "KARŞI",
+      "ground_truth_en": "AGAINST",
+      "negation_count": 1,
+      "en_ordered": "Kerem: I stand behind the East Campus shuttle route.\nFurkan: I think the same way as Kerem about the East Campus shuttle route.\nBurak: I agree with Furkan about the East Campus shuttle route.\nDeniz: I agree with Burak about the East Campus shuttle route.\nMert: I share Deniz's view on the East Campus shuttle route.\nCan: I am of a different opinion from Mert about the East Campus shuttle route.",
+      "tr_ordered": "Kerem: Doğu Kampüs servis güzergâhı fikrinin arkasındayım.\nFurkan: Doğu Kampüs servis güzergâhı konusunda Kerem ile aynı şekilde düşünüyorum.\nBurak: Furkan ile Doğu Kampüs servis güzergâhı konusunda aynı fikirdeyim.\nDeniz: Burak ile Doğu Kampüs servis güzergâhı konusunda aynı fikirdeyim.\nMert: Doğu Kampüs servis güzergâhı konusunda Deniz ile aynı görüşü paylaşıyorum.\nCan: Doğu Kampüs servis güzergâhı konusunda Mert ile farklı görüşteyim.",
+      "tr_distractor": "Kerem: Doğu Kampüs servis güzergâhı fikrinin arkasındayım.\nFurkan: Doğu Kampüs servis güzergâhı konusunda Kerem ile aynı şekilde düşünüyorum.\nBurak: Furkan ile Doğu Kampüs servis güzergâhı konusunda aynı fikirdeyim.\nDeniz: Burak ile Doğu Kampüs servis güzergâhı konusunda aynı fikirdeyim.\nEce: Doğu Kampüs servis güzergâhı konusunda Deniz ile farklı görüşteyim.\nMert: Doğu Kampüs servis güzergâhı konusunda Deniz ile aynı görüşü paylaşıyorum.\nCan: Doğu Kampüs servis güzergâhı konusunda Mert ile farklı görüşteyim.\nAli: Ece ile Doğu Kampüs servis güzergâhı konusunda aynı görüşü paylaşmıyorum."
+    }
+  ]
+}
