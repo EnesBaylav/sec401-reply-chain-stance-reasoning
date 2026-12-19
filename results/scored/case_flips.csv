@@ -1,0 +1,195 @@
+model_key,pair_id,case_id,direction,from_condition,from_pred_label,from_is_valid,from_is_correct,from_error_reason,from_raw_output,to_condition,to_pred_label,to_is_valid,to_is_correct,to_error_reason,to_raw_output,from_ground_truth,to_ground_truth,hops,negation_count
+qwen25_7b,EN-Ordered->TR-Ordered,final_002,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,3,2
+qwen25_7b,EN-Ordered->TR-Ordered,final_004,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,3,3
+qwen25_7b,EN-Ordered->TR-Ordered,final_007,I->C,EN-Ordered,AGAINST,True,False,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,FAVOR,DESTEK,3,1
+qwen25_7b,EN-Ordered->TR-Ordered,final_008,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,3,2
+qwen25_7b,EN-Ordered->TR-Ordered,final_014,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,3,2
+qwen25_7b,EN-Ordered->TR-Ordered,final_025,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,4,3
+qwen25_7b,EN-Ordered->TR-Ordered,final_026,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,4,4
+qwen25_7b,EN-Ordered->TR-Ordered,final_027,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,4,4
+qwen25_7b,EN-Ordered->TR-Ordered,final_028,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,False,,CEVAP: DESTEK,AGAINST,KARŞI,4,1
+qwen25_7b,EN-Ordered->TR-Ordered,final_029,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,4,1
+qwen25_7b,EN-Ordered->TR-Ordered,final_037,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,4,1
+qwen25_7b,EN-Ordered->TR-Ordered,final_039,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,4,2
+qwen25_7b,EN-Ordered->TR-Ordered,final_040,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,4,3
+qwen25_7b,EN-Ordered->TR-Ordered,final_047,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,5,4
+qwen25_7b,EN-Ordered->TR-Ordered,final_048,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,5,5
+qwen25_7b,EN-Ordered->TR-Ordered,final_050,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,False,,CEVAP: DESTEK,AGAINST,KARŞI,5,1
+qwen25_7b,EN-Ordered->TR-Ordered,final_054,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,5,3
+qwen25_7b,EN-Ordered->TR-Ordered,final_055,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,5,3
+qwen25_7b,EN-Ordered->TR-Ordered,final_056,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,False,,CEVAP: DESTEK,AGAINST,KARŞI,5,4
+qwen25_7b,TR-Ordered->TR-Distractor,final_037,I->C,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,TR-Distractor,DESTEK,True,True,,CEVAP: DESTEK,DESTEK,DESTEK,4,1
+qwen25_7b,TR-Ordered->TR-Distractor,final_043,I->C,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,TR-Distractor,DESTEK,True,True,,CEVAP: DESTEK,DESTEK,DESTEK,5,2
+qwen25_7b,TR-Ordered->TR-Distractor,final_054,C->I,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,TR-Distractor,DESTEK,True,False,,CEVAP: DESTEK,KARŞI,KARŞI,5,3
+trendyol_7b,EN-Ordered->TR-Ordered,final_001,I->C,EN-Ordered,,False,False,missing_label,ANSAYIN: FAVOR,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,FAVOR,DESTEK,3,1
+trendyol_7b,EN-Ordered->TR-Ordered,final_003,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,3,2
+trendyol_7b,EN-Ordered->TR-Ordered,final_004,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,3,3
+trendyol_7b,EN-Ordered->TR-Ordered,final_008,I->C,EN-Ordered,,False,False,missing_label,ANSAYIN: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,3,2
+trendyol_7b,EN-Ordered->TR-Ordered,final_009,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,3,2
+trendyol_7b,EN-Ordered->TR-Ordered,final_010,I->C,EN-Ordered,,False,False,missing_label,ANSAYIN: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,3,3
+trendyol_7b,EN-Ordered->TR-Ordered,final_011,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,3,3
+trendyol_7b,EN-Ordered->TR-Ordered,final_012,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,3,1
+trendyol_7b,EN-Ordered->TR-Ordered,final_017,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,3,3
+trendyol_7b,EN-Ordered->TR-Ordered,final_018,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,3,1
+trendyol_7b,EN-Ordered->TR-Ordered,final_022,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,4,2
+trendyol_7b,EN-Ordered->TR-Ordered,final_024,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,Selin: Karşı,AGAINST,KARŞI,4,3
+trendyol_7b,EN-Ordered->TR-Ordered,final_025,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,4,3
+trendyol_7b,EN-Ordered->TR-Ordered,final_026,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,4,4
+trendyol_7b,EN-Ordered->TR-Ordered,final_029,I->C,EN-Ordered,,False,False,missing_label,ANSAYIN: FAVOR,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,FAVOR,DESTEK,4,1
+trendyol_7b,EN-Ordered->TR-Ordered,final_030,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,4,2
+trendyol_7b,EN-Ordered->TR-Ordered,final_031,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,4,2
+trendyol_7b,EN-Ordered->TR-Ordered,final_032,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,4,3
+trendyol_7b,EN-Ordered->TR-Ordered,final_033,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,4,3
+trendyol_7b,EN-Ordered->TR-Ordered,final_035,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,4,4
+trendyol_7b,EN-Ordered->TR-Ordered,final_036,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,4,1
+trendyol_7b,EN-Ordered->TR-Ordered,final_037,I->C,EN-Ordered,,False,False,missing_label,ANSAY: FAVOR,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,FAVOR,DESTEK,4,1
+trendyol_7b,EN-Ordered->TR-Ordered,final_040,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,4,3
+trendyol_7b,EN-Ordered->TR-Ordered,final_041,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,5,1
+trendyol_7b,EN-Ordered->TR-Ordered,final_042,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,5,2
+trendyol_7b,EN-Ordered->TR-Ordered,final_043,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,5,2
+trendyol_7b,EN-Ordered->TR-Ordered,final_044,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,5,3
+trendyol_7b,EN-Ordered->TR-Ordered,final_046,I->C,EN-Ordered,,False,False,missing_label,ANSAYIN: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,5,4
+trendyol_7b,EN-Ordered->TR-Ordered,final_047,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,,False,False,missing_label,"Zeynep kullanıcısının ""kampüs radyosu dinleme köşesi"" konusuna yönelik nihai tutumu: KARŞI.",FAVOR,DESTEK,5,4
+trendyol_7b,EN-Ordered->TR-Ordered,final_049,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,5,5
+trendyol_7b,EN-Ordered->TR-Ordered,final_050,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,5,1
+trendyol_7b,EN-Ordered->TR-Ordered,final_051,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,5,1
+trendyol_7b,EN-Ordered->TR-Ordered,final_052,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,5,2
+trendyol_7b,EN-Ordered->TR-Ordered,final_054,I->C,EN-Ordered,,False,False,missing_label,ANSAYIN: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,5,3
+trendyol_7b,EN-Ordered->TR-Ordered,final_056,I->C,EN-Ordered,,False,False,missing_label,ANSAYIN: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,5,4
+trendyol_7b,EN-Ordered->TR-Ordered,final_057,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,5,4
+trendyol_7b,EN-Ordered->TR-Ordered,final_058,I->C,EN-Ordered,,False,False,missing_label,ANSAYIN: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,5,5
+trendyol_7b,EN-Ordered->TR-Ordered,final_060,I->C,EN-Ordered,,False,False,missing_label,ANSAYIN: AİT,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,5,1
+trendyol_7b,TR-Ordered->TR-Distractor,final_001,C->I,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,False,,CEVAP: KARŞI,DESTEK,DESTEK,3,1
+trendyol_7b,TR-Ordered->TR-Distractor,final_007,C->I,TR-Ordered,DESTEK,True,True,,"Kerem'in ""Kuzey Yurdu çamaşırhane yenilemesi"" konusuna yönelik nihai tutumu, Can ve Deniz ile aynı görüşü paylaştığı için `CEVAP: DESTEK` şeklindedir.",TR-Distractor,,False,False,missing_label,Kerem: Kuzey Yurdu çamaşırhane yenilemesi konusunda Deniz ile aynı görüşü paylaşıyorum.,DESTEK,DESTEK,3,1
+trendyol_7b,TR-Ordered->TR-Distractor,final_012,C->I,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,TR-Distractor,DESTEK,True,False,,CEVAP: DESTEK,KARŞI,KARŞI,3,1
+trendyol_7b,TR-Ordered->TR-Distractor,final_037,C->I,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,False,,CEVAP: KARŞI,DESTEK,DESTEK,4,1
+trendyol_7b,TR-Ordered->TR-Distractor,final_040,C->I,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,TR-Distractor,DESTEK,True,False,,"Selin kullanıcısının ""Merkez Kampüs topluluk bahçesi"" konusuna yönelik nihai tutumu, Kerem ile aynı görüşü paylaştığı için `CEVAP: DESTEK` şeklindedir.",KARŞI,KARŞI,4,3
+trendyol_7b,TR-Ordered->TR-Distractor,final_048,I->C,TR-Ordered,,False,False,missing_label,"Furkan kullanıcısının ""Güney Kapı bisiklet park alanı"" konusuna yönelik nihai tutumu KARŞI'dır.",TR-Distractor,KARŞI,True,True,,CEVAP: KARŞI,KARŞI,KARŞI,5,5
+trendyol_7b,TR-Ordered->TR-Distractor,final_055,C->I,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,False,,CEVAP: KARŞI,DESTEK,DESTEK,5,3
+qwen3_4b,EN-Ordered->TR-Ordered,final_002,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Burak: Karşı  
+Selin: Burak ile aynı düşüncede → Karşı  
+Mert: Selin ile hemfikir değil → Selin'in tutumu tersi → Destek  
+Kerem: Mert ile farklı görüşteyim → Mert'in tutumu tersi →",AGAINST,KARŞI,3,2
+qwen3_4b,EN-Ordered->TR-Ordered,final_003,I->C,EN-Ordered,AGAINST,True,False,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,True,,"Mert: Destek  
+Selin: Mert ile farklı → Karşı  
+Zeynep: Selin ile aynı → Karşı  
+Burak: Zeynep ile farklı → Destek  
+CEVAP: DESTEK",FAVOR,DESTEK,3,2
+qwen3_4b,EN-Ordered->TR-Ordered,final_005,I->C,EN-Ordered,AGAINST,True,False,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,True,,"Selin: Karşı  
+Mert: Selin ile farklı → Mert: Destek  
+Burak: Mert ile farklı → Burak: Karşı  
+Furkan: Burak ile farklı → Furkan: Destek  
+CEVAP: DESTEK",FAVOR,DESTEK,3,3
+qwen3_4b,EN-Ordered->TR-Ordered,final_006,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,Kerem: Onaylıyorum → Zeynep: Kerem ile hemfikirim → Burak: Zeynep ile hemfikirim → Ece: Burak ile aynı görüşü paylaşmıyorum → Burak'ın tutumu Kerem ve Zeynep'in,AGAINST,KARŞI,3,1
+qwen3_4b,EN-Ordered->TR-Ordered,final_008,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Selin: Karşı  
+Can: Selin ile hemfikirim → Can: Karşı  
+Deniz: Can ile hemfikir değilim → Deniz: Destek  
+Mert: Deniz ile aynı fikirde değilim → Mert: Karşı  
+
+CEVAP: K",AGAINST,KARŞI,3,2
+qwen3_4b,EN-Ordered->TR-Ordered,final_014,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Ece: Karşı  
+Zeynep: Ece ile hemfikirim → Karşı  
+Deniz: Zeynep ile aynı fikirde değilim → Zeynep'in tutumunu tersi → Destek  
+Kerem: Deniz ile farklı düşünüyorum",AGAINST,KARŞI,3,2
+qwen3_4b,EN-Ordered->TR-Ordered,final_018,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,Ece: Onaylıyor → Furkan: Aynı fikirde değil → Furkan: Ece'ye karşı → Kerem: Furkan ile aynı düşüncede → Kerem: Ece'ye karşı → Zeynep: Kerem ile aynı fikirde → Zeyn,AGAINST,KARŞI,3,1
+qwen3_4b,EN-Ordered->TR-Ordered,final_020,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,False,,CEVAP: DESTEK,AGAINST,KARŞI,3,2
+qwen3_4b,EN-Ordered->TR-Ordered,final_022,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Ali: Karşı  
+Deniz: Ali ile hemfikirim → Deniz: Karşı  
+Can: Deniz ile farklı düşünüyorum → Can: Destek  
+Furkan: Can ile farklı düşünüyorum → Furkan: Karşı  
+Zeynep: Furkan ile aynı",AGAINST,KARŞI,4,2
+qwen3_4b,EN-Ordered->TR-Ordered,final_024,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Deniz: Destek  
+Ece: Karşı (Deniz ile hemfikir değil)  
+Ali: Destek (Ece ile farklı görüşteyim → Ece Karşı olduğundan Ali Destek)  
+Kerem: Destek (Ali ile hemfikirim → Ali Dest",AGAINST,KARŞI,4,3
+qwen3_4b,EN-Ordered->TR-Ordered,final_026,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Can: KARŞI  
+Kerem: Can ile farklı görüşteyim → Kerem: DESTEK  
+Ali: Kerem ile farklı görüşteyim → Ali: KARŞI  
+Mert: Ali ile farklı görüşteyim → Mert: DESTEK  
+Ece",AGAINST,KARŞI,4,4
+qwen3_4b,EN-Ordered->TR-Ordered,final_030,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Furkan: KARŞI  
+Ece: Furkan ile aynı fikirde → Ece: KARŞI  
+Mert: Ece ile hemfikir değil → Mert: DESTEK  
+Can: Mert ile hemfikir → Can: DESTEK  
+",AGAINST,KARŞI,4,2
+qwen3_4b,EN-Ordered->TR-Ordered,final_032,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Kerem: Olumlu  
+Selin: Kerem ile hemfikir değil → Karşı  
+Mert: Selin ile aynı fikirde değil → Selin'in tutumu tersi → Olumlu  
+Zeynep: Mert ile aynı görüşü → Olumlu  
+",AGAINST,KARŞI,4,3
+qwen3_4b,EN-Ordered->TR-Ordered,final_036,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Zeynep: Olumlu  
+Ece: Zeynep ile aynı fikirde değil → Karşı  
+Mert: Ece ile aynı fikirde → Ece'ye karşı → Karşı  
+Kerem: Mert ile aynı düşüncede → Karşı  
+Ali",AGAINST,KARŞI,4,1
+qwen3_4b,EN-Ordered->TR-Ordered,final_042,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Furkan: Karşı  
+Can: Furkan ile aynı fikirde → Karşı  
+Burak: Can ile aynı fikirde → Karşı  
+Mert: Burak ile aynı fikirde → Karşı  
+Selin: Mert ile farklı düşünüyorum → Destek",AGAINST,KARŞI,5,2
+qwen3_4b,EN-Ordered->TR-Ordered,final_044,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Ali: Onaylıyor (DESTEK)  
+Burak: Ali ile aynı fikirde değil → Burak: KARŞI  
+Kerem: Burak ile aynı görüşü paylaşmıyorsa → Kerem: DESTEK (Burak KARŞI → Kerem",AGAINST,KARŞI,5,3
+qwen3_4b,EN-Ordered->TR-Ordered,final_046,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Mert: Karşı  
+Deniz: Mert ile aynı görüşü paylaşmıyorsa → Deniz: Destek  
+Can: Deniz ile farklı düşünüyorsa → Can: Karşı  
+Zeynep: Can ile aynı fikirde değil → Zeynep: Dest",AGAINST,KARŞI,5,4
+qwen3_4b,EN-Ordered->TR-Ordered,final_047,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,,False,False,missing_label,"Furkan: Onaylıyor → Furkan = DESTEK  
+Ece: Furkan ile hemfikir değil → Ece = KARŞI  
+Selin: Ece ile aynı görüşü paylaşmıyorsa → Selin = DESTEK (çünkü Ece KAR",FAVOR,DESTEK,5,4
+qwen3_4b,EN-Ordered->TR-Ordered,final_052,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Can: Kuzey Yurdu çamaşırhane yenilemesi fikrini onaylamıyorum. → Can, KARŞI  
+Mert: Can ile hemfikir değilim → Mert, Can'ın tutumunu tersi alır → Mert,",AGAINST,KARŞI,5,2
+qwen3_4b,EN-Ordered->TR-Ordered,final_056,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Deniz: KARŞI  
+Furkan: Deniz ile farklı görüşteyim → FURKAN: DESTEK  
+Can: Furkan ile farklı görüşteyim → CAN: KARŞI  
+Selin: Can ile hemfikir değilim → SELİN: DE",AGAINST,KARŞI,5,4
+qwen3_4b,EN-Ordered->TR-Ordered,final_060,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,,False,False,missing_label,"Kerem: Destek  
+Furkan: Kerem ile aynı → Destek  
+Burak: Furkan ile aynı → Destek  
+Deniz: Burak ile aynı → Destek  
+Mert: Deniz ile aynı → Destek  
+Can: Mert ile farklı → Karşı  
+CEV",AGAINST,KARŞI,5,1
+qwen3_4b,TR-Ordered->TR-Distractor,final_003,C->I,TR-Ordered,DESTEK,True,True,,"Mert: Destek  
+Selin: Mert ile farklı → Karşı  
+Zeynep: Selin ile aynı → Karşı  
+Burak: Zeynep ile farklı → Destek  
+CEVAP: DESTEK",TR-Distractor,,False,False,missing_label,"Mert: Destek  
+Selin: Karşı (Mert ile farklı)  
+Can: Karşı (Selin ile aynı görüşü paylaşmıyorum → Selin'in Karşı olduğu için Can da Karşı)  
+Zeynep: Destek (Selin ile aynı → Selin Karşı olduğ",DESTEK,DESTEK,3,2
+qwen3_4b,TR-Ordered->TR-Distractor,final_005,C->I,TR-Ordered,DESTEK,True,True,,"Selin: Karşı  
+Mert: Selin ile farklı → Mert: Destek  
+Burak: Mert ile farklı → Burak: Karşı  
+Furkan: Burak ile farklı → Furkan: Destek  
+CEVAP: DESTEK",TR-Distractor,,False,False,missing_label,"Selin: Karşı  
+Can: Selin ile aynı fikirdeyim → Can: Karşı  
+Mert: Selin ile farklı düşünüyorum → Mert: Destek  
+Burak: Mert ile aynı görüşü paylaşmıyorum → Burak: Karşı (çünkü M",DESTEK,DESTEK,3,3
+qwen3_4b,TR-Ordered->TR-Distractor,final_007,I->C,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,TR-Distractor,DESTEK,True,True,,CEVAP: DESTEK,DESTEK,DESTEK,3,1
+qwen3_4b,TR-Ordered->TR-Distractor,final_012,C->I,TR-Ordered,KARŞI,True,True,,"Selin: Destek  
+Ece: Karşı (Selin ile farklı)  
+Mert: Ece ile aynı → Karşı  
+Burak: Mert ile aynı fikirde → Karşı  
+
+CEVAP: KARŞI",TR-Distractor,,False,False,missing_label,"Selin: Destek  
+Can: Selin ile aynı görüşü paylaşıyorum → Destek  
+Ece: Selin ile farklı görüşteyim → Karşı  
+Mert: Ece ile aynı düşüncedeyim → Karşı  
+Burak: Mert ile hemfikirim",KARŞI,KARŞI,3,1
+qwen3_4b,TR-Ordered->TR-Distractor,final_029,I->C,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,TR-Distractor,DESTEK,True,True,,CEVAP: DESTEK,DESTEK,DESTEK,4,1
+qwen3_4b,TR-Ordered->TR-Distractor,final_038,C->I,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,TR-Distractor,,False,False,missing_label,"Can: Karşı  
+Kerem: Can ile aynı görüşü paylaşıyor → Karşı  
+Ece: Kerem ile aynı görüşü paylaşıyor → Karşı  
+Zeynep: Kerem ile hemfikirim → Karşı  
+Selin: Zeynep ile farklı",KARŞI,KARŞI,4,2
+qwen3_4b,TR-Ordered->TR-Distractor,final_040,I->C,TR-Ordered,,False,False,missing_label,"Zeynep: Destek  
+Ali: Zeynep ile aynı düşüncedeyim → Destek  
+Mert: Ali ile aynı görüşü paylaşmıyorum → Ali destekliyorsa, Mert Karşı  
+Kerem: Mert ile aynı fikirde değilim",TR-Distractor,KARŞI,True,True,,CEVAP: KARŞI,KARŞI,KARŞI,4,3
+qwen3_4b,TR-Ordered->TR-Distractor,final_052,I->C,TR-Ordered,,False,False,missing_label,"Can: Kuzey Yurdu çamaşırhane yenilemesi fikrini onaylamıyorum. → Can, KARŞI  
+Mert: Can ile hemfikir değilim → Mert, Can'ın tutumunu tersi alır → Mert,",TR-Distractor,KARŞI,True,True,,CEVAP: KARŞI,KARŞI,KARŞI,5,2
+qwen3_4b,TR-Ordered->TR-Distractor,final_056,I->C,TR-Ordered,,False,False,missing_label,"Deniz: KARŞI  
+Furkan: Deniz ile farklı görüşteyim → FURKAN: DESTEK  
+Can: Furkan ile farklı görüşteyim → CAN: KARŞI  
+Selin: Can ile hemfikir değilim → SELİN: DE",TR-Distractor,KARŞI,True,True,,CEVAP: KARŞI,KARŞI,KARŞI,5,4

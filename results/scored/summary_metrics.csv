@@ -1,0 +1,10 @@
+model_key,condition,total,valid,invalid,correct,accuracy_pct,majority_baseline_pct,valid_only_accuracy_pct,pred_positive_count,pred_negative_count,mean_output_tokens,truncated_count,mean_latency_sec
+qwen25_7b,EN-Ordered,60,60,0,29,48.3333,50.0,48.3333,15,45,6.0,0,1.4167
+qwen25_7b,TR-Ordered,60,60,0,28,46.6667,50.0,46.6667,4,56,8.9333,0,2.1622
+qwen25_7b,TR-Distractor,60,60,0,29,48.3333,50.0,48.3333,7,53,8.8833,0,2.2065
+trendyol_7b,EN-Ordered,60,40,20,19,31.6667,50.0,47.5,32,8,6.45,0,1.4853
+trendyol_7b,TR-Ordered,60,50,10,27,45.0,50.0,54.0,7,43,14.0833,0,3.1304
+trendyol_7b,TR-Distractor,60,48,12,22,36.6667,50.0,45.8333,5,43,16.3833,1,3.6646
+qwen3_4b,EN-Ordered,60,49,11,24,40.0,50.0,48.9796,3,46,6.1167,0,1.7393
+qwen3_4b,TR-Ordered,60,14,46,7,11.6667,50.0,50.0,3,11,53.3667,46,13.1459
+qwen3_4b,TR-Distractor,60,12,48,8,13.3333,50.0,66.6667,2,10,52.9667,48,13.0832

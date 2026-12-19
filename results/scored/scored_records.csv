@@ -1,0 +1,852 @@
+model_key,model_id,case_id,condition,prompt_mode,quantization,lang,hops,negation_count,ground_truth,raw_output,input_tokens,output_tokens,max_new_tokens,latency_sec,timestamp_utc,pred_label,is_valid,is_correct,error_reason,is_missing
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_001,EN-Ordered,direct,8bit,en,3,1,FAVOR,ANSWER: AGAINST,314,6,64,5.067517470000894,2026-12-19T15:01:33Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_001,TR-Ordered,direct,8bit,tr,3,1,DESTEK,CEVAP: KARŞI,501,9,64,2.3781344700000773,2026-12-19T15:01:35Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_001,TR-Distractor,direct,8bit,tr,3,1,DESTEK,CEVAP: KARŞI,551,9,64,2.045228371000121,2026-12-19T15:01:37Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_002,EN-Ordered,direct,8bit,en,3,2,AGAINST,ANSWER: FAVOR,311,6,64,1.2478448720003144,2026-12-19T15:01:38Z,FAVOR,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_002,TR-Ordered,direct,8bit,tr,3,2,KARŞI,CEVAP: KARŞI,513,9,64,2.0308392429997184,2026-12-19T15:01:40Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_002,TR-Distractor,direct,8bit,tr,3,2,KARŞI,CEVAP: KARŞI,568,9,64,2.1163563830004932,2026-12-19T15:01:43Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_003,EN-Ordered,direct,8bit,en,3,2,FAVOR,ANSWER: AGAINST,316,6,64,1.2645615649998945,2026-12-19T15:01:44Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_003,TR-Ordered,direct,8bit,tr,3,2,DESTEK,CEVAP: KARŞI,502,9,64,2.2138893609999286,2026-12-19T15:01:46Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_003,TR-Distractor,direct,8bit,tr,3,2,DESTEK,CEVAP: KARŞI,551,9,64,2.4794021590005286,2026-12-19T15:01:48Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_004,EN-Ordered,direct,8bit,en,3,3,AGAINST,ANSWER: FAVOR,314,6,64,1.5491140650001398,2026-12-19T15:01:50Z,FAVOR,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_004,TR-Ordered,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,535,9,64,2.1299149489996125,2026-12-19T15:01:52Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_004,TR-Distractor,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,595,9,64,2.130047255000136,2026-12-19T15:01:54Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_005,EN-Ordered,direct,8bit,en,3,3,FAVOR,ANSWER: AGAINST,306,6,64,1.2506400510001185,2026-12-19T15:01:56Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_005,TR-Ordered,direct,8bit,tr,3,3,DESTEK,CEVAP: KARŞI,520,9,64,2.0522060819994294,2026-12-19T15:01:58Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_005,TR-Distractor,direct,8bit,tr,3,3,DESTEK,CEVAP: KARŞI,576,9,64,2.068141831000503,2026-12-19T15:02:00Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_006,EN-Ordered,direct,8bit,en,3,1,AGAINST,ANSWER: AGAINST,317,6,64,1.5058009590002257,2026-12-19T15:02:01Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_006,TR-Ordered,direct,8bit,tr,3,1,KARŞI,CEVAP: KARŞI,519,9,64,2.389209535000191,2026-12-19T15:02:04Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_006,TR-Distractor,direct,8bit,tr,3,1,KARŞI,CEVAP: KARŞI,576,9,64,2.1246020359994873,2026-12-19T15:02:06Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_007,EN-Ordered,direct,8bit,en,3,1,FAVOR,ANSWER: AGAINST,306,6,64,1.2695023639998908,2026-12-19T15:02:07Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_007,TR-Ordered,direct,8bit,tr,3,1,DESTEK,CEVAP: DESTEK,542,8,64,1.8479583299995284,2026-12-19T15:02:09Z,DESTEK,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_007,TR-Distractor,direct,8bit,tr,3,1,DESTEK,CEVAP: DESTEK,605,8,64,1.8966701159997683,2026-12-19T15:02:11Z,DESTEK,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_008,EN-Ordered,direct,8bit,en,3,2,AGAINST,ANSWER: FAVOR,307,6,64,1.2640321660001064,2026-12-19T15:02:12Z,FAVOR,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_008,TR-Ordered,direct,8bit,tr,3,2,KARŞI,CEVAP: KARŞI,513,9,64,2.0361127180003677,2026-12-19T15:02:14Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_008,TR-Distractor,direct,8bit,tr,3,2,KARŞI,CEVAP: KARŞI,566,9,64,2.4961702069995226,2026-12-19T15:02:17Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_009,EN-Ordered,direct,8bit,en,3,2,FAVOR,ANSWER: AGAINST,317,6,64,1.4690061259998402,2026-12-19T15:02:18Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_009,TR-Ordered,direct,8bit,tr,3,2,DESTEK,CEVAP: KARŞI,531,9,64,2.156113801999709,2026-12-19T15:02:20Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_009,TR-Distractor,direct,8bit,tr,3,2,DESTEK,CEVAP: KARŞI,589,9,64,2.078918840999904,2026-12-19T15:02:22Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_010,EN-Ordered,direct,8bit,en,3,3,AGAINST,ANSWER: AGAINST,308,6,64,1.2390951040006257,2026-12-19T15:02:24Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_010,TR-Ordered,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,521,9,64,2.042606118000549,2026-12-19T15:02:26Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_010,TR-Distractor,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,584,9,64,2.0804731429998355,2026-12-19T15:02:28Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_011,EN-Ordered,direct,8bit,en,3,3,FAVOR,ANSWER: AGAINST,317,6,64,1.308097252999687,2026-12-19T15:02:29Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_011,TR-Ordered,direct,8bit,tr,3,3,DESTEK,CEVAP: KARŞI,533,9,64,2.3949285379994762,2026-12-19T15:02:31Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_011,TR-Distractor,direct,8bit,tr,3,3,DESTEK,CEVAP: KARŞI,590,9,64,2.443694577000315,2026-12-19T15:02:34Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_012,EN-Ordered,direct,8bit,en,3,1,AGAINST,ANSWER: AGAINST,308,6,64,1.2628897360000337,2026-12-19T15:02:35Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_012,TR-Ordered,direct,8bit,tr,3,1,KARŞI,CEVAP: KARŞI,510,9,64,2.0019708179997906,2026-12-19T15:02:37Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_012,TR-Distractor,direct,8bit,tr,3,1,KARŞI,CEVAP: KARŞI,567,9,64,2.0875485949991344,2026-12-19T15:02:39Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_013,EN-Ordered,direct,8bit,en,3,1,FAVOR,ANSWER: AGAINST,310,6,64,1.2235092129994882,2026-12-19T15:02:41Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_013,TR-Ordered,direct,8bit,tr,3,1,DESTEK,CEVAP: KARŞI,524,9,64,1.9990595870003744,2026-12-19T15:02:43Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_013,TR-Distractor,direct,8bit,tr,3,1,DESTEK,CEVAP: KARŞI,583,9,64,2.358968974000163,2026-12-19T15:02:45Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_014,EN-Ordered,direct,8bit,en,3,2,AGAINST,ANSWER: FAVOR,318,6,64,1.604591289000382,2026-12-19T15:02:47Z,FAVOR,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_014,TR-Ordered,direct,8bit,tr,3,2,KARŞI,CEVAP: KARŞI,526,9,64,2.411641900000177,2026-12-19T15:02:49Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_014,TR-Distractor,direct,8bit,tr,3,2,KARŞI,CEVAP: KARŞI,581,9,64,2.0773138139993534,2026-12-19T15:02:51Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_015,EN-Ordered,direct,8bit,en,3,2,FAVOR,ANSWER: AGAINST,312,6,64,1.2378234679999878,2026-12-19T15:02:52Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_015,TR-Ordered,direct,8bit,tr,3,2,DESTEK,CEVAP: KARŞI,511,9,64,1.9826179840001714,2026-12-19T15:02:54Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_015,TR-Distractor,direct,8bit,tr,3,2,DESTEK,CEVAP: KARŞI,560,9,64,2.065291827000692,2026-12-19T15:02:56Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_016,EN-Ordered,direct,8bit,en,3,3,AGAINST,ANSWER: AGAINST,314,6,64,1.2459094440000626,2026-12-19T15:02:58Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_016,TR-Ordered,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,512,9,64,2.2707587900004,2026-12-19T15:03:00Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_016,TR-Distractor,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,566,9,64,2.408311219999632,2026-12-19T15:03:02Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_017,EN-Ordered,direct,8bit,en,3,3,FAVOR,ANSWER: AGAINST,318,6,64,1.341303858000174,2026-12-19T15:03:04Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_017,TR-Ordered,direct,8bit,tr,3,3,DESTEK,CEVAP: KARŞI,524,9,64,2.0412528059996475,2026-12-19T15:03:06Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_017,TR-Distractor,direct,8bit,tr,3,3,DESTEK,CEVAP: KARŞI,579,9,64,2.1137869120002506,2026-12-19T15:03:08Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_018,EN-Ordered,direct,8bit,en,3,1,AGAINST,ANSWER: AGAINST,318,6,64,1.2425790910001524,2026-12-19T15:03:09Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_018,TR-Ordered,direct,8bit,tr,3,1,KARŞI,CEVAP: KARŞI,515,9,64,1.993642311000258,2026-12-19T15:03:11Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_018,TR-Distractor,direct,8bit,tr,3,1,KARŞI,CEVAP: KARŞI,568,9,64,2.160521448000509,2026-12-19T15:03:13Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_019,EN-Ordered,direct,8bit,en,3,1,FAVOR,ANSWER: AGAINST,308,6,64,1.4969800070002748,2026-12-19T15:03:15Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_019,TR-Ordered,direct,8bit,tr,3,1,DESTEK,CEVAP: KARŞI,540,9,64,2.505086644000585,2026-12-19T15:03:17Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_019,TR-Distractor,direct,8bit,tr,3,1,DESTEK,CEVAP: KARŞI,601,9,64,2.113938526000311,2026-12-19T15:03:19Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_020,EN-Ordered,direct,8bit,en,3,2,AGAINST,ANSWER: AGAINST,312,6,64,1.2667383110001538,2026-12-19T15:03:21Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_020,TR-Ordered,direct,8bit,tr,3,2,KARŞI,CEVAP: KARŞI,519,9,64,2.0473227550000956,2026-12-19T15:03:23Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_020,TR-Distractor,direct,8bit,tr,3,2,KARŞI,CEVAP: KARŞI,578,9,64,2.0774388910003836,2026-12-19T15:03:25Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_021,EN-Ordered,direct,8bit,en,4,1,FAVOR,ANSWER: AGAINST,328,6,64,1.2742248609993112,2026-12-19T15:03:26Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_021,TR-Ordered,direct,8bit,tr,4,1,DESTEK,CEVAP: KARŞI,537,9,64,2.228711167000256,2026-12-19T15:03:28Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_021,TR-Distractor,direct,8bit,tr,4,1,DESTEK,CEVAP: KARŞI,594,9,64,2.470246897999459,2026-12-19T15:03:31Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_022,EN-Ordered,direct,8bit,en,4,2,AGAINST,ANSWER: AGAINST,331,6,64,1.6467219209998802,2026-12-19T15:03:32Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_022,TR-Ordered,direct,8bit,tr,4,2,KARŞI,CEVAP: KARŞI,558,9,64,2.0391071680005552,2026-12-19T15:03:35Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_022,TR-Distractor,direct,8bit,tr,4,2,KARŞI,CEVAP: KARŞI,620,9,64,2.103588294000474,2026-12-19T15:03:37Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_023,EN-Ordered,direct,8bit,en,4,2,FAVOR,ANSWER: AGAINST,332,6,64,1.347699984999963,2026-12-19T15:03:38Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_023,TR-Ordered,direct,8bit,tr,4,2,DESTEK,CEVAP: KARŞI,573,9,64,2.0482950850000634,2026-12-19T15:03:40Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_023,TR-Distractor,direct,8bit,tr,4,2,DESTEK,CEVAP: KARŞI,637,9,64,2.2409500240000853,2026-12-19T15:03:42Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_024,EN-Ordered,direct,8bit,en,4,3,AGAINST,ANSWER: AGAINST,339,6,64,1.6004729940004836,2026-12-19T15:03:44Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_024,TR-Ordered,direct,8bit,tr,4,3,KARŞI,CEVAP: KARŞI,551,9,64,2.498926716999449,2026-12-19T15:03:46Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_024,TR-Distractor,direct,8bit,tr,4,3,KARŞI,CEVAP: KARŞI,613,9,64,2.1553300340001442,2026-12-19T15:03:49Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_025,EN-Ordered,direct,8bit,en,4,3,FAVOR,ANSWER: FAVOR,337,6,64,1.2636324099994454,2026-12-19T15:03:50Z,FAVOR,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_025,TR-Ordered,direct,8bit,tr,4,3,DESTEK,CEVAP: KARŞI,559,9,64,2.0361564690001615,2026-12-19T15:03:52Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_025,TR-Distractor,direct,8bit,tr,4,3,DESTEK,CEVAP: KARŞI,618,9,64,2.093068253000638,2026-12-19T15:03:54Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_026,EN-Ordered,direct,8bit,en,4,4,AGAINST,ANSWER: FAVOR,333,6,64,1.2725870659996872,2026-12-19T15:03:55Z,FAVOR,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_026,TR-Ordered,direct,8bit,tr,4,4,KARŞI,CEVAP: KARŞI,554,9,64,2.1283521619998282,2026-12-19T15:03:57Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_026,TR-Distractor,direct,8bit,tr,4,4,KARŞI,CEVAP: KARŞI,615,9,64,2.47857611299969,2026-12-19T15:04:00Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_027,EN-Ordered,direct,8bit,en,4,4,FAVOR,ANSWER: FAVOR,327,6,64,1.4991488559999198,2026-12-19T15:04:01Z,FAVOR,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_027,TR-Ordered,direct,8bit,tr,4,4,DESTEK,CEVAP: KARŞI,542,9,64,2.102634071000466,2026-12-19T15:04:04Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_027,TR-Distractor,direct,8bit,tr,4,4,DESTEK,CEVAP: KARŞI,599,9,64,2.064302830000088,2026-12-19T15:04:06Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_028,EN-Ordered,direct,8bit,en,4,1,AGAINST,ANSWER: AGAINST,339,6,64,1.2388630589994136,2026-12-19T15:04:07Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_028,TR-Ordered,direct,8bit,tr,4,1,KARŞI,CEVAP: DESTEK,553,8,64,1.8814912520001599,2026-12-19T15:04:09Z,DESTEK,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_028,TR-Distractor,direct,8bit,tr,4,1,KARŞI,CEVAP: DESTEK,604,8,64,1.91373182299958,2026-12-19T15:04:11Z,DESTEK,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_029,EN-Ordered,direct,8bit,en,4,1,FAVOR,ANSWER: FAVOR,335,6,64,1.3117469389999314,2026-12-19T15:04:12Z,FAVOR,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_029,TR-Ordered,direct,8bit,tr,4,1,DESTEK,CEVAP: KARŞI,553,9,64,2.443437981999523,2026-12-19T15:04:14Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_029,TR-Distractor,direct,8bit,tr,4,1,DESTEK,CEVAP: KARŞI,607,9,64,2.5831659529994795,2026-12-19T15:04:17Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_030,EN-Ordered,direct,8bit,en,4,2,AGAINST,ANSWER: AGAINST,330,6,64,1.2525277559998358,2026-12-19T15:04:18Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_030,TR-Ordered,direct,8bit,tr,4,2,KARŞI,CEVAP: KARŞI,543,9,64,2.0507320939996134,2026-12-19T15:04:20Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_030,TR-Distractor,direct,8bit,tr,4,2,KARŞI,CEVAP: KARŞI,601,9,64,2.147211256000446,2026-12-19T15:04:23Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_031,EN-Ordered,direct,8bit,en,4,2,FAVOR,ANSWER: AGAINST,325,6,64,1.3015924400006043,2026-12-19T15:04:24Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_031,TR-Ordered,direct,8bit,tr,4,2,DESTEK,CEVAP: KARŞI,528,9,64,2.0341376389997095,2026-12-19T15:04:26Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_031,TR-Distractor,direct,8bit,tr,4,2,DESTEK,CEVAP: KARŞI,576,9,64,2.4589017250000325,2026-12-19T15:04:28Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_032,EN-Ordered,direct,8bit,en,4,3,AGAINST,ANSWER: AGAINST,332,6,64,1.5037293830000635,2026-12-19T15:04:30Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_032,TR-Ordered,direct,8bit,tr,4,3,KARŞI,CEVAP: KARŞI,542,9,64,2.295668050999666,2026-12-19T15:04:32Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_032,TR-Distractor,direct,8bit,tr,4,3,KARŞI,CEVAP: KARŞI,592,9,64,2.131080183999984,2026-12-19T15:04:34Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_033,EN-Ordered,direct,8bit,en,4,3,FAVOR,ANSWER: AGAINST,333,6,64,1.283594627999264,2026-12-19T15:04:36Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_033,TR-Ordered,direct,8bit,tr,4,3,DESTEK,CEVAP: KARŞI,548,9,64,2.096322293000412,2026-12-19T15:04:38Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_033,TR-Distractor,direct,8bit,tr,4,3,DESTEK,CEVAP: KARŞI,604,9,64,2.089008026000556,2026-12-19T15:04:40Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_034,EN-Ordered,direct,8bit,en,4,4,AGAINST,ANSWER: AGAINST,324,6,64,1.3069686660001025,2026-12-19T15:04:41Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_034,TR-Ordered,direct,8bit,tr,4,4,KARŞI,CEVAP: KARŞI,565,9,64,2.413587322999774,2026-12-19T15:04:44Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_034,TR-Distractor,direct,8bit,tr,4,4,KARŞI,CEVAP: KARŞI,625,9,64,2.4999355689997174,2026-12-19T15:04:46Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_035,EN-Ordered,direct,8bit,en,4,4,FAVOR,ANSWER: AGAINST,323,6,64,1.2823681780000697,2026-12-19T15:04:47Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_035,TR-Ordered,direct,8bit,tr,4,4,DESTEK,CEVAP: KARŞI,544,9,64,2.0268982240004334,2026-12-19T15:04:49Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_035,TR-Distractor,direct,8bit,tr,4,4,DESTEK,CEVAP: KARŞI,604,9,64,2.088754395000251,2026-12-19T15:04:51Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_036,EN-Ordered,direct,8bit,en,4,1,AGAINST,ANSWER: AGAINST,325,6,64,1.276559050999822,2026-12-19T15:04:53Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_036,TR-Ordered,direct,8bit,tr,4,1,KARŞI,CEVAP: KARŞI,531,9,64,2.039995527999963,2026-12-19T15:04:55Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_036,TR-Distractor,direct,8bit,tr,4,1,KARŞI,CEVAP: KARŞI,580,9,64,2.3354982519995247,2026-12-19T15:04:57Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_037,EN-Ordered,direct,8bit,en,4,1,FAVOR,ANSWER: FAVOR,330,6,64,1.518164144000366,2026-12-19T15:04:59Z,FAVOR,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_037,TR-Ordered,direct,8bit,tr,4,1,DESTEK,CEVAP: KARŞI,532,9,64,2.37315011300052,2026-12-19T15:05:01Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_037,TR-Distractor,direct,8bit,tr,4,1,DESTEK,CEVAP: DESTEK,586,8,64,1.9043799499995657,2026-12-19T15:05:03Z,DESTEK,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_038,EN-Ordered,direct,8bit,en,4,2,AGAINST,ANSWER: AGAINST,335,6,64,1.2839643219995196,2026-12-19T15:05:04Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_038,TR-Ordered,direct,8bit,tr,4,2,KARŞI,CEVAP: KARŞI,543,9,64,2.0564846349998334,2026-12-19T15:05:06Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_038,TR-Distractor,direct,8bit,tr,4,2,KARŞI,CEVAP: KARŞI,598,9,64,2.102719178999905,2026-12-19T15:05:08Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_039,EN-Ordered,direct,8bit,en,4,2,FAVOR,ANSWER: FAVOR,322,6,64,1.2546381620004468,2026-12-19T15:05:10Z,FAVOR,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_039,TR-Ordered,direct,8bit,tr,4,2,DESTEK,CEVAP: KARŞI,553,9,64,2.3777313119999235,2026-12-19T15:05:12Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_039,TR-Distractor,direct,8bit,tr,4,2,DESTEK,CEVAP: KARŞI,613,9,64,2.6607902920004562,2026-12-19T15:05:15Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_040,EN-Ordered,direct,8bit,en,4,3,AGAINST,ANSWER: FAVOR,327,6,64,1.397168382000018,2026-12-19T15:05:16Z,FAVOR,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_040,TR-Ordered,direct,8bit,tr,4,3,KARŞI,CEVAP: KARŞI,549,9,64,2.079687245000059,2026-12-19T15:05:18Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_040,TR-Distractor,direct,8bit,tr,4,3,KARŞI,CEVAP: KARŞI,609,9,64,2.0912290750002285,2026-12-19T15:05:20Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_041,EN-Ordered,direct,8bit,en,5,1,FAVOR,ANSWER: AGAINST,343,6,64,1.2650161769997794,2026-12-19T15:05:22Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_041,TR-Ordered,direct,8bit,tr,5,1,DESTEK,CEVAP: KARŞI,566,9,64,2.083078955000019,2026-12-19T15:05:24Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_041,TR-Distractor,direct,8bit,tr,5,1,DESTEK,CEVAP: KARŞI,626,9,64,2.2780882529996234,2026-12-19T15:05:26Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_042,EN-Ordered,direct,8bit,en,5,2,AGAINST,ANSWER: AGAINST,348,6,64,1.5443620209998699,2026-12-19T15:05:28Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_042,TR-Ordered,direct,8bit,tr,5,2,KARŞI,CEVAP: KARŞI,574,9,64,2.485705338000116,2026-12-19T15:05:30Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_042,TR-Distractor,direct,8bit,tr,5,2,KARŞI,CEVAP: KARŞI,628,9,64,2.1384143159993982,2026-12-19T15:05:32Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_043,EN-Ordered,direct,8bit,en,5,2,FAVOR,ANSWER: AGAINST,351,6,64,1.265393003999634,2026-12-19T15:05:34Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_043,TR-Ordered,direct,8bit,tr,5,2,DESTEK,CEVAP: KARŞI,593,9,64,2.0949548419994244,2026-12-19T15:05:36Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_043,TR-Distractor,direct,8bit,tr,5,2,DESTEK,CEVAP: DESTEK,654,8,64,2.0300631039999644,2026-12-19T15:05:38Z,DESTEK,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_044,EN-Ordered,direct,8bit,en,5,3,AGAINST,ANSWER: AGAINST,343,6,64,1.290140512999642,2026-12-19T15:05:39Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_044,TR-Ordered,direct,8bit,tr,5,3,KARŞI,CEVAP: KARŞI,594,9,64,2.3811156789997767,2026-12-19T15:05:41Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_044,TR-Distractor,direct,8bit,tr,5,3,KARŞI,CEVAP: KARŞI,656,9,64,2.6169660410005235,2026-12-19T15:05:44Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_045,EN-Ordered,direct,8bit,en,5,3,FAVOR,ANSWER: AGAINST,351,6,64,1.434488851000424,2026-12-19T15:05:45Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_045,TR-Ordered,direct,8bit,tr,5,3,DESTEK,CEVAP: KARŞI,570,9,64,2.0684407210001154,2026-12-19T15:05:47Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_045,TR-Distractor,direct,8bit,tr,5,3,DESTEK,CEVAP: KARŞI,624,9,64,2.140207661000204,2026-12-19T15:05:50Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_046,EN-Ordered,direct,8bit,en,5,4,AGAINST,ANSWER: AGAINST,338,6,64,1.241531933999795,2026-12-19T15:05:51Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_046,TR-Ordered,direct,8bit,tr,5,4,KARŞI,CEVAP: KARŞI,573,9,64,2.0677785970001423,2026-12-19T15:05:53Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_046,TR-Distractor,direct,8bit,tr,5,4,KARŞI,CEVAP: KARŞI,629,9,64,2.220090056999652,2026-12-19T15:05:55Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_047,EN-Ordered,direct,8bit,en,5,4,FAVOR,ANSWER: FAVOR,350,6,64,1.6356020769999304,2026-12-19T15:05:57Z,FAVOR,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_047,TR-Ordered,direct,8bit,tr,5,4,DESTEK,CEVAP: KARŞI,585,9,64,2.452638219000619,2026-12-19T15:05:59Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_047,TR-Distractor,direct,8bit,tr,5,4,DESTEK,CEVAP: KARŞI,640,9,64,2.1759673270007625,2026-12-19T15:06:01Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_048,EN-Ordered,direct,8bit,en,5,5,AGAINST,ANSWER: FAVOR,351,6,64,1.2823080230000414,2026-12-19T15:06:03Z,FAVOR,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_048,TR-Ordered,direct,8bit,tr,5,5,KARŞI,CEVAP: KARŞI,556,9,64,2.0568891960001565,2026-12-19T15:06:05Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_048,TR-Distractor,direct,8bit,tr,5,5,KARŞI,CEVAP: KARŞI,605,9,64,2.0988507470001423,2026-12-19T15:06:07Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_049,EN-Ordered,direct,8bit,en,5,5,FAVOR,ANSWER: AGAINST,343,6,64,1.2455379630000607,2026-12-19T15:06:08Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_049,TR-Ordered,direct,8bit,tr,5,5,DESTEK,CEVAP: KARŞI,555,9,64,2.247003538000172,2026-12-19T15:06:10Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_049,TR-Distractor,direct,8bit,tr,5,5,DESTEK,CEVAP: KARŞI,606,9,64,2.4909379999999146,2026-12-19T15:06:13Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_050,EN-Ordered,direct,8bit,en,5,1,AGAINST,ANSWER: AGAINST,349,6,64,1.5669549690001077,2026-12-19T15:06:15Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_050,TR-Ordered,direct,8bit,tr,5,1,KARŞI,CEVAP: DESTEK,574,8,64,1.9249803510001584,2026-12-19T15:06:16Z,DESTEK,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_050,TR-Distractor,direct,8bit,tr,5,1,KARŞI,CEVAP: DESTEK,629,8,64,1.9310602220002693,2026-12-19T15:06:18Z,DESTEK,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_051,EN-Ordered,direct,8bit,en,5,1,FAVOR,ANSWER: AGAINST,354,6,64,1.3179186890001802,2026-12-19T15:06:20Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_051,TR-Ordered,direct,8bit,tr,5,1,DESTEK,CEVAP: KARŞI,581,9,64,2.087231667999731,2026-12-19T15:06:22Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_051,TR-Distractor,direct,8bit,tr,5,1,DESTEK,CEVAP: KARŞI,640,9,64,2.1267213110004377,2026-12-19T15:06:24Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_052,EN-Ordered,direct,8bit,en,5,2,AGAINST,ANSWER: AGAINST,347,6,64,1.5209753959998125,2026-12-19T15:06:26Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_052,TR-Ordered,direct,8bit,tr,5,2,KARŞI,CEVAP: KARŞI,606,9,64,2.439724128999842,2026-12-19T15:06:28Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_052,TR-Distractor,direct,8bit,tr,5,2,KARŞI,CEVAP: KARŞI,674,9,64,2.2493434930001968,2026-12-19T15:06:30Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_053,EN-Ordered,direct,8bit,en,5,2,FAVOR,ANSWER: AGAINST,345,6,64,1.2508722169995963,2026-12-19T15:06:31Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_053,TR-Ordered,direct,8bit,tr,5,2,DESTEK,CEVAP: KARŞI,598,9,64,2.0870322900000247,2026-12-19T15:06:34Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_053,TR-Distractor,direct,8bit,tr,5,2,DESTEK,CEVAP: KARŞI,663,9,64,2.229754633000084,2026-12-19T15:06:36Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_054,EN-Ordered,direct,8bit,en,5,3,AGAINST,ANSWER: FAVOR,347,6,64,1.2938493840001684,2026-12-19T15:06:37Z,FAVOR,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_054,TR-Ordered,direct,8bit,tr,5,3,KARŞI,CEVAP: KARŞI,574,9,64,2.2284574700006488,2026-12-19T15:06:39Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_054,TR-Distractor,direct,8bit,tr,5,3,KARŞI,CEVAP: DESTEK,626,8,64,2.2667316389997723,2026-12-19T15:06:42Z,DESTEK,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_055,EN-Ordered,direct,8bit,en,5,3,FAVOR,ANSWER: FAVOR,352,6,64,1.5865194070001962,2026-12-19T15:06:43Z,FAVOR,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_055,TR-Ordered,direct,8bit,tr,5,3,DESTEK,CEVAP: KARŞI,579,9,64,2.098784159000388,2026-12-19T15:06:45Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_055,TR-Distractor,direct,8bit,tr,5,3,DESTEK,CEVAP: KARŞI,636,9,64,2.1205982829997083,2026-12-19T15:06:47Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_056,EN-Ordered,direct,8bit,en,5,4,AGAINST,ANSWER: AGAINST,354,6,64,1.332397574999959,2026-12-19T15:06:49Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_056,TR-Ordered,direct,8bit,tr,5,4,KARŞI,CEVAP: DESTEK,554,8,64,1.8792172049998044,2026-12-19T15:06:51Z,DESTEK,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_056,TR-Distractor,direct,8bit,tr,5,4,KARŞI,CEVAP: DESTEK,608,8,64,1.934825445999195,2026-12-19T15:06:53Z,DESTEK,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_057,EN-Ordered,direct,8bit,en,5,4,FAVOR,ANSWER: AGAINST,337,6,64,1.4200622549997206,2026-12-19T15:06:54Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_057,TR-Ordered,direct,8bit,tr,5,4,DESTEK,CEVAP: KARŞI,580,9,64,2.448809597000036,2026-12-19T15:06:57Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_057,TR-Distractor,direct,8bit,tr,5,4,DESTEK,CEVAP: KARŞI,641,9,64,2.469670141000279,2026-12-19T15:06:59Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_058,EN-Ordered,direct,8bit,en,5,5,AGAINST,ANSWER: AGAINST,351,6,64,1.2618069989994183,2026-12-19T15:07:00Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_058,TR-Ordered,direct,8bit,tr,5,5,KARŞI,CEVAP: KARŞI,590,9,64,2.1259015690002343,2026-12-19T15:07:02Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_058,TR-Distractor,direct,8bit,tr,5,5,KARŞI,CEVAP: KARŞI,649,9,64,2.177678191999803,2026-12-19T15:07:05Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_059,EN-Ordered,direct,8bit,en,5,5,FAVOR,ANSWER: AGAINST,347,6,64,1.2596791579999262,2026-12-19T15:07:06Z,AGAINST,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_059,TR-Ordered,direct,8bit,tr,5,5,DESTEK,CEVAP: KARŞI,575,9,64,2.0661993619996792,2026-12-19T15:07:08Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_059,TR-Distractor,direct,8bit,tr,5,5,DESTEK,CEVAP: KARŞI,631,9,64,2.540070795000247,2026-12-19T15:07:10Z,KARŞI,True,False,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_060,EN-Ordered,direct,8bit,en,5,1,AGAINST,ANSWER: AGAINST,337,6,64,1.5132952630001455,2026-12-19T15:07:12Z,AGAINST,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_060,TR-Ordered,direct,8bit,tr,5,1,KARŞI,CEVAP: KARŞI,571,9,64,2.2329266080005254,2026-12-19T15:07:14Z,KARŞI,True,True,,False
+qwen25_7b,Qwen/Qwen2.5-7B-Instruct,final_060,TR-Distractor,direct,8bit,tr,5,1,KARŞI,CEVAP: KARŞI,623,9,64,2.1170971449992066,2026-12-19T15:07:16Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_001,EN-Ordered,direct,8bit,en,3,1,FAVOR,ANSAYIN: FAVOR,314,7,64,5.853269649999675,2026-12-19T15:09:06Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_001,TR-Ordered,direct,8bit,tr,3,1,DESTEK,CEVAP: DESTEK,501,8,64,1.829537390999576,2026-12-19T15:09:08Z,DESTEK,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_001,TR-Distractor,direct,8bit,tr,3,1,DESTEK,CEVAP: KARŞI,551,9,64,2.0454784899993683,2026-12-19T15:09:10Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_002,EN-Ordered,direct,8bit,en,3,2,AGAINST,ANSAYIN: FAVOR,311,7,64,1.4120410850000553,2026-12-19T15:09:12Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_002,TR-Ordered,direct,8bit,tr,3,2,KARŞI,Kerem: Doğu Kampüs servis güzergâhı konusunda Mert ile farklı görüşteyim.,513,28,64,5.5007867439999245,2026-12-19T15:09:17Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_002,TR-Distractor,direct,8bit,tr,3,2,KARŞI,Kerem: Doğu Kampüs servis güzergâhı konusunda Mert ile farklı görüşteyim.,568,28,64,5.90387977499995,2026-12-19T15:09:23Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_003,EN-Ordered,direct,8bit,en,3,2,FAVOR,ANSWER: FAVOR,316,6,64,1.2595441619996564,2026-12-19T15:09:24Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_003,TR-Ordered,direct,8bit,tr,3,2,DESTEK,CEVAP: KARŞI,502,9,64,1.976555868000105,2026-12-19T15:09:26Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_003,TR-Distractor,direct,8bit,tr,3,2,DESTEK,CEVAP: KARŞI,551,9,64,2.077407536999999,2026-12-19T15:09:28Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_004,EN-Ordered,direct,8bit,en,3,3,AGAINST,ANSWER: FAVOR,314,6,64,1.2329087669995715,2026-12-19T15:09:30Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_004,TR-Ordered,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,535,9,64,2.4564634019998266,2026-12-19T15:09:32Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_004,TR-Distractor,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,595,9,64,2.488525308000135,2026-12-19T15:09:35Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_005,EN-Ordered,direct,8bit,en,3,3,FAVOR,ANSAYIN: FAVOR,306,7,64,1.560894318999999,2026-12-19T15:09:36Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_005,TR-Ordered,direct,8bit,tr,3,3,DESTEK,CEVAP: KARŞI,520,9,64,2.0582662489996437,2026-12-19T15:09:38Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_005,TR-Distractor,direct,8bit,tr,3,3,DESTEK,CEVAP: KARŞI,576,9,64,2.0845094469996184,2026-12-19T15:09:40Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_006,EN-Ordered,direct,8bit,en,3,1,AGAINST,ANSWER: AGAINST,317,7,64,1.4235230289996252,2026-12-19T15:09:42Z,AGAINST,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_006,TR-Ordered,direct,8bit,tr,3,1,KARŞI,CEVAP: KARŞI,519,9,64,2.0901221129997793,2026-12-19T15:09:44Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_006,TR-Distractor,direct,8bit,tr,3,1,KARŞI,CEVAP: KARŞI,576,9,64,2.307388995999645,2026-12-19T15:09:46Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_007,EN-Ordered,direct,8bit,en,3,1,FAVOR,ANSWER: FAVOR,306,6,64,1.5063945980000426,2026-12-19T15:09:48Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_007,TR-Ordered,direct,8bit,tr,3,1,DESTEK,"Kerem'in ""Kuzey Yurdu çamaşırhane yenilemesi"" konusuna yönelik nihai tutumu, Can ve Deniz ile aynı görüşü paylaştığı için `CEVAP: DESTEK` şeklindedir.",542,60,64,11.402505413999279,2026-12-19T15:09:59Z,DESTEK,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_007,TR-Distractor,direct,8bit,tr,3,1,DESTEK,Kerem: Kuzey Yurdu çamaşırhane yenilemesi konusunda Deniz ile aynı görüşü paylaşıyorum.,605,36,64,7.862113013999988,2026-12-19T15:10:07Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_008,EN-Ordered,direct,8bit,en,3,2,AGAINST,ANSAYIN: FAVOR,307,7,64,1.446730490999471,2026-12-19T15:10:09Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_008,TR-Ordered,direct,8bit,tr,3,2,KARŞI,CEVAP: KARŞI,513,9,64,2.008904854999855,2026-12-19T15:10:11Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_008,TR-Distractor,direct,8bit,tr,3,2,KARŞI,CEVAP: KARŞI,566,9,64,2.02750782000021,2026-12-19T15:10:13Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_009,EN-Ordered,direct,8bit,en,3,2,FAVOR,ANSWER: FAVOR,317,6,64,1.20963544299957,2026-12-19T15:10:14Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_009,TR-Ordered,direct,8bit,tr,3,2,DESTEK,CEVAP: KARŞI,531,9,64,2.398463186000299,2026-12-19T15:10:16Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_009,TR-Distractor,direct,8bit,tr,3,2,DESTEK,CEVAP: KARŞI,589,9,64,2.471880254000098,2026-12-19T15:10:19Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_010,EN-Ordered,direct,8bit,en,3,3,AGAINST,ANSAYIN: FAVOR,308,7,64,1.5403565309998157,2026-12-19T15:10:20Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_010,TR-Ordered,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,521,9,64,2.0409061840000504,2026-12-19T15:10:22Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_010,TR-Distractor,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,584,9,64,2.077631088999624,2026-12-19T15:10:24Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_011,EN-Ordered,direct,8bit,en,3,3,FAVOR,ANSWER: FAVOR,317,6,64,1.3181950759999381,2026-12-19T15:10:26Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_011,TR-Ordered,direct,8bit,tr,3,3,DESTEK,CEVAP: KARŞI,533,9,64,2.0354596990000573,2026-12-19T15:10:28Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_011,TR-Distractor,direct,8bit,tr,3,3,DESTEK,"Zeynep kullanıcısının ""Batı Kampüs yürüyüş yolu aydınlatması"" konusuna yönelik nihai tutumu `KARŞI` şeklindedir.",590,45,64,9.543971658000373,2026-12-19T15:10:37Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_012,EN-Ordered,direct,8bit,en,3,1,AGAINST,ANSWER: FAVOR,308,6,64,1.2417330730004323,2026-12-19T15:10:39Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_012,TR-Ordered,direct,8bit,tr,3,1,KARŞI,CEVAP: KARŞI,510,9,64,1.9956379700006437,2026-12-19T15:10:41Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_012,TR-Distractor,direct,8bit,tr,3,1,KARŞI,CEVAP: DESTEK,567,8,64,1.896376003000114,2026-12-19T15:10:42Z,DESTEK,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_013,EN-Ordered,direct,8bit,en,3,1,FAVOR,ANSAYIN: FAVOR,310,7,64,1.5339958109998406,2026-12-19T15:10:44Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_013,TR-Ordered,direct,8bit,tr,3,1,DESTEK,CEVAP: KARŞI,524,9,64,2.3864987590004603,2026-12-19T15:10:46Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_013,TR-Distractor,direct,8bit,tr,3,1,DESTEK,CEVAP: KARŞI,583,9,64,2.533295313999588,2026-12-19T15:10:49Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_014,EN-Ordered,direct,8bit,en,3,2,AGAINST,ANSAYIN: FAVOR,318,7,64,1.4254083169998921,2026-12-19T15:10:50Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_014,TR-Ordered,direct,8bit,tr,3,2,KARŞI,"Kerem'in ""Doğu Bloğu çalışma odası rezervasyon panosu"" konusuna yönelik nihai tutumu, Deniz ile aynı fikirde olmadığı için ""KARŞI""dır.",526,49,64,9.163996331000817,2026-12-19T15:11:00Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_014,TR-Distractor,direct,8bit,tr,3,2,KARŞI,"Kerem'in ""Doğu Bloğu çalışma odası rezervasyon panosu"" konusuna yönelik nihai tutumu, Deniz ile aynı fikirde olmadığı için ""KARŞI""dır.",581,49,64,9.716448543999832,2026-12-19T15:11:09Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_015,EN-Ordered,direct,8bit,en,3,2,FAVOR,ANSWER: AGAINST,312,7,64,1.4259974139995393,2026-12-19T15:11:11Z,AGAINST,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_015,TR-Ordered,direct,8bit,tr,3,2,DESTEK,"Kerem'in ""kütüphane kitap iade kutusu"" konusuna yönelik nihai tutumu KARŞI'dır.",511,34,64,7.342871400999684,2026-12-19T15:11:18Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_015,TR-Distractor,direct,8bit,tr,3,2,DESTEK,"Kerem kullanıcısının ""kütüphane kitap iade kutusu"" konusuna yönelik nihai tutumu `KARŞI` şeklindedir.",560,41,64,7.5817980310002895,2026-12-19T15:11:26Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_016,EN-Ordered,direct,8bit,en,3,3,AGAINST,ANSWER: AGAINST,314,7,64,1.4875505609998072,2026-12-19T15:11:27Z,AGAINST,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_016,TR-Ordered,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,512,9,64,2.393145237999306,2026-12-19T15:11:30Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_016,TR-Distractor,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,566,9,64,2.5318583349999244,2026-12-19T15:11:32Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_017,EN-Ordered,direct,8bit,en,3,3,FAVOR,ANSWER: FAVOR,318,6,64,1.246983517999979,2026-12-19T15:11:33Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_017,TR-Ordered,direct,8bit,tr,3,3,DESTEK,CEVAP: KARŞI,524,9,64,2.0348720350002623,2026-12-19T15:11:35Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_017,TR-Distractor,direct,8bit,tr,3,3,DESTEK,CEVAP: KARŞI,579,9,64,2.095334966000337,2026-12-19T15:11:37Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_018,EN-Ordered,direct,8bit,en,3,1,AGAINST,ANSWER: FAVOR,318,6,64,1.2435651850000795,2026-12-19T15:11:39Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_018,TR-Ordered,direct,8bit,tr,3,1,KARŞI,CEVAP: KARŞI,515,9,64,2.064638570999705,2026-12-19T15:11:41Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_018,TR-Distractor,direct,8bit,tr,3,1,KARŞI,CEVAP: KARŞI,568,9,64,2.3356064279996644,2026-12-19T15:11:43Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_019,EN-Ordered,direct,8bit,en,3,1,FAVOR,ANSAYIN: FAVOR,308,7,64,1.822328505999394,2026-12-19T15:11:45Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_019,TR-Ordered,direct,8bit,tr,3,1,DESTEK,CEVAP: KARŞI,540,9,64,2.3913974990000497,2026-12-19T15:11:47Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_019,TR-Distractor,direct,8bit,tr,3,1,DESTEK,CEVAP: KARŞI,601,9,64,2.0872524180003893,2026-12-19T15:11:49Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_020,EN-Ordered,direct,8bit,en,3,2,AGAINST,ANSAYIN: FAVOR,312,7,64,1.45171424199998,2026-12-19T15:11:51Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_020,TR-Ordered,direct,8bit,tr,3,2,KARŞI,CEVAP: DESTEK,519,8,64,1.888633137999932,2026-12-19T15:11:53Z,DESTEK,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_020,TR-Distractor,direct,8bit,tr,3,2,KARŞI,CEVAP: DESTEK,578,8,64,1.9079098080001131,2026-12-19T15:11:55Z,DESTEK,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_021,EN-Ordered,direct,8bit,en,4,1,FAVOR,ANSWER: AGAINST,328,7,64,1.522433830999944,2026-12-19T15:11:56Z,AGAINST,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_021,TR-Ordered,direct,8bit,tr,4,1,DESTEK,CEVAP: KARŞI,537,9,64,2.4050174230005723,2026-12-19T15:11:59Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_021,TR-Distractor,direct,8bit,tr,4,1,DESTEK,CEVAP: KARŞI,594,9,64,2.470463526000458,2026-12-19T15:12:01Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_022,EN-Ordered,direct,8bit,en,4,2,AGAINST,ANSWER: FAVOR,331,6,64,1.3256862079997518,2026-12-19T15:12:03Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_022,TR-Ordered,direct,8bit,tr,4,2,KARŞI,CEVAP: KARŞI,558,9,64,2.0415459580008246,2026-12-19T15:12:05Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_022,TR-Distractor,direct,8bit,tr,4,2,KARŞI,CEVAP: KARŞI,620,9,64,2.142555741999786,2026-12-19T15:12:07Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_023,EN-Ordered,direct,8bit,en,4,2,FAVOR,ANSWER: AGAINST,332,7,64,1.444208296999932,2026-12-19T15:12:08Z,AGAINST,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_023,TR-Ordered,direct,8bit,tr,4,2,DESTEK,CEVAP: KARŞI,573,9,64,2.0872185300004276,2026-12-19T15:12:10Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_023,TR-Distractor,direct,8bit,tr,4,2,DESTEK,"Zeynep kullanıcısının ""Kuzey Yurdu çamaşırhane yenilemesi"" konusuna yönelik nihai tutumu KARŞI'dır.",637,43,64,9.124597218999952,2026-12-19T15:12:19Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_024,EN-Ordered,direct,8bit,en,4,3,AGAINST,ANSWER: AGAINST,339,7,64,1.423986709000019,2026-12-19T15:12:21Z,AGAINST,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_024,TR-Ordered,direct,8bit,tr,4,3,KARŞI,Selin: Karşı,551,6,64,1.5242594759993153,2026-12-19T15:12:22Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_024,TR-Distractor,direct,8bit,tr,4,3,KARŞI,"Selin kullanıcısının ""Doğu Bloğu çalışma odası rezervasyon panosu"" konusuna yönelik nihai tutumu, ""KARŞI"" şeklindedir.",613,44,64,9.122963034999884,2026-12-19T15:12:32Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_025,EN-Ordered,direct,8bit,en,4,3,FAVOR,ANSWER: FAVOR,337,6,64,1.2577724980001221,2026-12-19T15:12:33Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_025,TR-Ordered,direct,8bit,tr,4,3,DESTEK,CEVAP: KARŞI,559,9,64,2.053835918999539,2026-12-19T15:12:35Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_025,TR-Distractor,direct,8bit,tr,4,3,DESTEK,CEVAP: KARŞI,618,9,64,2.130408902000454,2026-12-19T15:12:37Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_026,EN-Ordered,direct,8bit,en,4,4,AGAINST,ANSWER: FAVOR,333,6,64,1.2719547419992523,2026-12-19T15:12:38Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_026,TR-Ordered,direct,8bit,tr,4,4,KARŞI,CEVAP: KARŞI,554,9,64,2.0616455930003212,2026-12-19T15:12:40Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_026,TR-Distractor,direct,8bit,tr,4,4,KARŞI,CEVAP: KARŞI,615,9,64,2.5276625340002283,2026-12-19T15:12:43Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_027,EN-Ordered,direct,8bit,en,4,4,FAVOR,ANSAYIN: FAVOR,327,7,64,1.8171680389996254,2026-12-19T15:12:45Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_027,TR-Ordered,direct,8bit,tr,4,4,DESTEK,CEVAP: KARŞI,542,9,64,2.130585554999925,2026-12-19T15:12:47Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_027,TR-Distractor,direct,8bit,tr,4,4,DESTEK,CEVAP: KARŞI,599,9,64,2.1181747780001388,2026-12-19T15:12:49Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_028,EN-Ordered,direct,8bit,en,4,1,AGAINST,ANSWER: FAVOR,339,6,64,1.2843671029995676,2026-12-19T15:12:50Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_028,TR-Ordered,direct,8bit,tr,4,1,KARŞI,CEVAP: DESTEK,553,8,64,1.927602673000365,2026-12-19T15:12:52Z,DESTEK,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_028,TR-Distractor,direct,8bit,tr,4,1,KARŞI,CEVAP: DESTEK,604,8,64,1.9778706189999866,2026-12-19T15:12:54Z,DESTEK,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_029,EN-Ordered,direct,8bit,en,4,1,FAVOR,ANSAYIN: FAVOR,335,7,64,1.612580342000001,2026-12-19T15:12:56Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_029,TR-Ordered,direct,8bit,tr,4,1,DESTEK,CEVAP: DESTEK,553,8,64,2.2976205710001523,2026-12-19T15:12:58Z,DESTEK,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_029,TR-Distractor,direct,8bit,tr,4,1,DESTEK,CEVAP: DESTEK,607,8,64,2.2272707840002113,2026-12-19T15:13:00Z,DESTEK,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_030,EN-Ordered,direct,8bit,en,4,2,AGAINST,ANSWER: FAVOR,330,6,64,1.292478502999984,2026-12-19T15:13:02Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_030,TR-Ordered,direct,8bit,tr,4,2,KARŞI,CEVAP: KARŞI,543,9,64,2.0787947529997837,2026-12-19T15:13:04Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_030,TR-Distractor,direct,8bit,tr,4,2,KARŞI,CEVAP: KARŞI,601,9,64,2.123100606000662,2026-12-19T15:13:06Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_031,EN-Ordered,direct,8bit,en,4,2,FAVOR,ANSWER: FAVOR,325,6,64,1.293510745000276,2026-12-19T15:13:07Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_031,TR-Ordered,direct,8bit,tr,4,2,DESTEK,CEVAP: KARŞI,528,9,64,2.0259966719995646,2026-12-19T15:13:09Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_031,TR-Distractor,direct,8bit,tr,4,2,DESTEK,CEVAP: KARŞI,576,9,64,2.4536202819999744,2026-12-19T15:13:12Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_032,EN-Ordered,direct,8bit,en,4,3,AGAINST,ANSWER: FAVOR,332,6,64,1.5062217129998317,2026-12-19T15:13:13Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_032,TR-Ordered,direct,8bit,tr,4,3,KARŞI,CEVAP: KARŞI,542,9,64,2.247942838000199,2026-12-19T15:13:15Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_032,TR-Distractor,direct,8bit,tr,4,3,KARŞI,CEVAP: KARŞI,592,9,64,2.149202726999647,2026-12-19T15:13:18Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_033,EN-Ordered,direct,8bit,en,4,3,FAVOR,ANSWER: FAVOR,333,6,64,1.2963979750002181,2026-12-19T15:13:19Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_033,TR-Ordered,direct,8bit,tr,4,3,DESTEK,CEVAP: KARŞI,548,9,64,2.050638147999962,2026-12-19T15:13:21Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_033,TR-Distractor,direct,8bit,tr,4,3,DESTEK,CEVAP: KARŞI,604,9,64,2.0926829090003594,2026-12-19T15:13:23Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_034,EN-Ordered,direct,8bit,en,4,4,AGAINST,ANSWER: FAVOR,324,6,64,1.2694224950000716,2026-12-19T15:13:24Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_034,TR-Ordered,direct,8bit,tr,4,4,KARŞI,"Furkan'ın ""kampüs geri dönüşüm istasyonlarının genişletilmesi"" konusuna yönelik nihai tutumu, Ece ile aynı fikirde olduğu için ""KARŞI""dır.",565,52,64,10.499868279999646,2026-12-19T15:13:35Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_034,TR-Distractor,direct,8bit,tr,4,4,KARŞI,"Furkan'ın ""kampüs geri dönüşüm istasyonlarının genişletilmesi"" konusuna yönelik nihai tutumu, ""KARŞI"" şeklindedir.",625,45,64,9.54056720600056,2026-12-19T15:13:44Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_035,EN-Ordered,direct,8bit,en,4,4,FAVOR,ANSWER: FAVOR,323,6,64,1.245269076999648,2026-12-19T15:13:46Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_035,TR-Ordered,direct,8bit,tr,4,4,DESTEK,CEVAP: KARŞI,544,9,64,2.0394463130005533,2026-12-19T15:13:48Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_035,TR-Distractor,direct,8bit,tr,4,4,DESTEK,CEVAP: KARŞI,604,9,64,2.1192117120008334,2026-12-19T15:13:50Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_036,EN-Ordered,direct,8bit,en,4,1,AGAINST,ANSWER: FAVOR,325,6,64,1.290307534999556,2026-12-19T15:13:51Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_036,TR-Ordered,direct,8bit,tr,4,1,KARŞI,CEVAP: KARŞI,531,9,64,2.083367680000265,2026-12-19T15:13:53Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_036,TR-Distractor,direct,8bit,tr,4,1,KARŞI,CEVAP: KARŞI,580,9,64,2.6116603249993204,2026-12-19T15:13:56Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_037,EN-Ordered,direct,8bit,en,4,1,FAVOR,ANSAY: FAVOR,330,6,64,1.4841728929995952,2026-12-19T15:13:57Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_037,TR-Ordered,direct,8bit,tr,4,1,DESTEK,CEVAP: DESTEK,532,8,64,2.0259647020002376,2026-12-19T15:13:59Z,DESTEK,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_037,TR-Distractor,direct,8bit,tr,4,1,DESTEK,CEVAP: KARŞI,586,9,64,2.1001410939998095,2026-12-19T15:14:01Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_038,EN-Ordered,direct,8bit,en,4,2,AGAINST,ANSWER: FAVOR,335,6,64,1.2867656750004244,2026-12-19T15:14:03Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_038,TR-Ordered,direct,8bit,tr,4,2,KARŞI,"Furkan kullanıcısının ""Güney Kampüs meyve ağacı dikimi"" konusuna yönelik nihai tutumu `KARŞI` şeklindedir.",543,42,64,8.495554226999957,2026-12-19T15:14:11Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_038,TR-Distractor,direct,8bit,tr,4,2,KARŞI,"Furkan kullanıcısının ""Güney Kampüs meyve ağacı dikimi"" konusuna yönelik nihai tutumu `KARŞI` şeklindedir.",598,42,64,8.18944953099981,2026-12-19T15:14:19Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_039,EN-Ordered,direct,8bit,en,4,2,FAVOR,ANSWER: AGAINST,322,7,64,1.4428983019997759,2026-12-19T15:14:21Z,AGAINST,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_039,TR-Ordered,direct,8bit,tr,4,2,DESTEK,"Furkan'ın ""öğrenci yemekhanesi kompost kutuları"" konusuna yönelik nihai tutumu `KARŞI`.",553,36,64,7.752712719999181,2026-12-19T15:14:29Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_039,TR-Distractor,direct,8bit,tr,4,2,DESTEK,"Furkan kullanıcısının ""öğrenci yemekhanesi kompost kutuları"" konusuna yönelik nihai tutumu `KARŞI` şeklindedir.",613,43,64,8.077357911000036,2026-12-19T15:14:37Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_040,EN-Ordered,direct,8bit,en,4,3,AGAINST,ANSWER: FAVOR,327,6,64,1.4665326089998416,2026-12-19T15:14:38Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_040,TR-Ordered,direct,8bit,tr,4,3,KARŞI,CEVAP: KARŞI,549,9,64,2.4806200979992354,2026-12-19T15:14:41Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_040,TR-Distractor,direct,8bit,tr,4,3,KARŞI,"Selin kullanıcısının ""Merkez Kampüs topluluk bahçesi"" konusuna yönelik nihai tutumu, Kerem ile aynı görüşü paylaştığı için `CEVAP: DESTEK` şeklindedir.",609,56,64,10.54020827199929,2026-12-19T15:14:51Z,DESTEK,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_041,EN-Ordered,direct,8bit,en,5,1,FAVOR,ANSWER: FAVOR,343,6,64,1.4560120609994556,2026-12-19T15:14:53Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_041,TR-Ordered,direct,8bit,tr,5,1,DESTEK,CEVAP: KARŞI,566,9,64,2.577328454999588,2026-12-19T15:14:55Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_041,TR-Distractor,direct,8bit,tr,5,1,DESTEK,CEVAP: KARŞI,626,9,64,2.3818952840001657,2026-12-19T15:14:58Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_042,EN-Ordered,direct,8bit,en,5,2,AGAINST,ANSWER: FAVOR,348,6,64,1.2520595249998223,2026-12-19T15:14:59Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_042,TR-Ordered,direct,8bit,tr,5,2,KARŞI,CEVAP: KARŞI,574,9,64,2.119530467000004,2026-12-19T15:15:01Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_042,TR-Distractor,direct,8bit,tr,5,2,KARŞI,CEVAP: KARŞI,628,9,64,2.111496284000168,2026-12-19T15:15:03Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_043,EN-Ordered,direct,8bit,en,5,2,FAVOR,ANSWER: FAVOR,351,6,64,1.2767748339992977,2026-12-19T15:15:05Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_043,TR-Ordered,direct,8bit,tr,5,2,DESTEK,CEVAP: KARŞI,593,9,64,2.0810391739996703,2026-12-19T15:15:07Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_043,TR-Distractor,direct,8bit,tr,5,2,DESTEK,CEVAP: KARŞI,654,9,64,2.5461393830000816,2026-12-19T15:15:09Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_044,EN-Ordered,direct,8bit,en,5,3,AGAINST,ANSWER: FAVOR,343,6,64,1.482012974999634,2026-12-19T15:15:11Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_044,TR-Ordered,direct,8bit,tr,5,3,KARŞI,CEVAP: KARŞI,594,9,64,2.1736640369999805,2026-12-19T15:15:13Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_044,TR-Distractor,direct,8bit,tr,5,3,KARŞI,CEVAP: KARŞI,656,9,64,2.2109616719999394,2026-12-19T15:15:15Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_045,EN-Ordered,direct,8bit,en,5,3,FAVOR,ANSAY: FAVOR,351,6,64,1.2647298629999568,2026-12-19T15:15:16Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_045,TR-Ordered,direct,8bit,tr,5,3,DESTEK,Selin: Kütüphane kitap iade kutusu konusunda Furkan ile aynı görüşü paylaşmıyorum.,570,28,64,5.491877186000238,2026-12-19T15:15:22Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_045,TR-Distractor,direct,8bit,tr,5,3,DESTEK,Selin: Kütüphane kitap iade kutusu konusunda Furkan ile aynı görüşü paylaşmıyorum.,624,28,64,6.612512401000458,2026-12-19T15:15:29Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_046,EN-Ordered,direct,8bit,en,5,4,AGAINST,ANSAYIN: FAVOR,338,7,64,1.4970697469998413,2026-12-19T15:15:30Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_046,TR-Ordered,direct,8bit,tr,5,4,KARŞI,CEVAP: KARŞI,573,9,64,2.043228671000179,2026-12-19T15:15:32Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_046,TR-Distractor,direct,8bit,tr,5,4,KARŞI,CEVAP: KARŞI,629,9,64,2.1177583910002795,2026-12-19T15:15:34Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_047,EN-Ordered,direct,8bit,en,5,4,FAVOR,ANSWER: FAVOR,350,6,64,1.266626345000077,2026-12-19T15:15:35Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_047,TR-Ordered,direct,8bit,tr,5,4,DESTEK,"Zeynep kullanıcısının ""kampüs radyosu dinleme köşesi"" konusuna yönelik nihai tutumu: KARŞI.",585,39,64,8.336350442000366,2026-12-19T15:15:44Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_047,TR-Distractor,direct,8bit,tr,5,4,DESTEK,CEVAP: KARŞI,640,9,64,2.1482506379998085,2026-12-19T15:15:46Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_048,EN-Ordered,direct,8bit,en,5,5,AGAINST,ANSAYIN: FAVOR,351,7,64,1.4495899140001711,2026-12-19T15:15:47Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_048,TR-Ordered,direct,8bit,tr,5,5,KARŞI,"Furkan kullanıcısının ""Güney Kapı bisiklet park alanı"" konusuna yönelik nihai tutumu KARŞI'dır.",556,36,64,7.6224299539999265,2026-12-19T15:15:55Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_048,TR-Distractor,direct,8bit,tr,5,5,KARŞI,CEVAP: KARŞI,605,9,64,2.140767310999763,2026-12-19T15:15:57Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_049,EN-Ordered,direct,8bit,en,5,5,FAVOR,ANSWER: FAVOR,343,6,64,1.2464601279998533,2026-12-19T15:15:58Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_049,TR-Ordered,direct,8bit,tr,5,5,DESTEK,CEVAP: KARŞI,555,9,64,2.074591779000002,2026-12-19T15:16:01Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_049,TR-Distractor,direct,8bit,tr,5,5,DESTEK,CEVAP: KARŞI,606,9,64,2.1170152280001275,2026-12-19T15:16:03Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_050,EN-Ordered,direct,8bit,en,5,1,AGAINST,ANSWER: FAVOR,349,6,64,1.2751905629993416,2026-12-19T15:16:04Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_050,TR-Ordered,direct,8bit,tr,5,1,KARŞI,CEVAP: KARŞI,574,9,64,2.183416773999852,2026-12-19T15:16:06Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_050,TR-Distractor,direct,8bit,tr,5,1,KARŞI,CEVAP: KARŞI,629,9,64,2.52086761999999,2026-12-19T15:16:09Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_051,EN-Ordered,direct,8bit,en,5,1,FAVOR,ANSWER: FAVOR,354,6,64,1.5774820030001138,2026-12-19T15:16:10Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_051,TR-Ordered,direct,8bit,tr,5,1,DESTEK,CEVAP: KARŞI,581,9,64,2.1226093950008362,2026-12-19T15:16:12Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_051,TR-Distractor,direct,8bit,tr,5,1,DESTEK,"Selin kullanıcısının ""Doğu Bloğu çalışma odası rezervasyon panosu"" konusuna yönelik nihai tutumu, ""Doğu Bloğu çalışma odası rezervasyon panosu"" konusunda Mert ile aynı düşüncede olduğu için ""KARŞ",640,64,64,12.869990809000228,2026-12-19T15:16:25Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_052,EN-Ordered,direct,8bit,en,5,2,AGAINST,ANSWER: FAVOR,347,6,64,1.2667389059997731,2026-12-19T15:16:27Z,FAVOR,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_052,TR-Ordered,direct,8bit,tr,5,2,KARŞI,CEVAP: KARŞI,606,9,64,2.1316689670002233,2026-12-19T15:16:29Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_052,TR-Distractor,direct,8bit,tr,5,2,KARŞI,CEVAP: KARŞI,674,9,64,2.262551699999676,2026-12-19T15:16:31Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_053,EN-Ordered,direct,8bit,en,5,2,FAVOR,ANSWER: AGAINST,345,7,64,1.4518314950000786,2026-12-19T15:16:32Z,AGAINST,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_053,TR-Ordered,direct,8bit,tr,5,2,DESTEK,CEVAP: KARŞI,598,9,64,2.0913657279998006,2026-12-19T15:16:35Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_053,TR-Distractor,direct,8bit,tr,5,2,DESTEK,CEVAP: KARŞI,663,9,64,2.7822719690002486,2026-12-19T15:16:37Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_054,EN-Ordered,direct,8bit,en,5,3,AGAINST,ANSAYIN: FAVOR,347,7,64,1.8783101140006693,2026-12-19T15:16:39Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_054,TR-Ordered,direct,8bit,tr,5,3,KARŞI,CEVAP: KARŞI,574,9,64,2.1299196090003534,2026-12-19T15:16:41Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_054,TR-Distractor,direct,8bit,tr,5,3,KARŞI,CEVAP: KARŞI,626,9,64,2.102031024999633,2026-12-19T15:16:43Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_055,EN-Ordered,direct,8bit,en,5,3,FAVOR,ANSWER: FAVOR,352,6,64,1.2654508510004234,2026-12-19T15:16:45Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_055,TR-Ordered,direct,8bit,tr,5,3,DESTEK,CEVAP: DESTEK,579,8,64,1.9024181940003473,2026-12-19T15:16:47Z,DESTEK,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_055,TR-Distractor,direct,8bit,tr,5,3,DESTEK,CEVAP: KARŞI,636,9,64,2.211535618000198,2026-12-19T15:16:49Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_056,EN-Ordered,direct,8bit,en,5,4,AGAINST,ANSAYIN: FAVOR,354,7,64,1.6267213730006915,2026-12-19T15:16:51Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_056,TR-Ordered,direct,8bit,tr,5,4,KARŞI,CEVAP: KARŞI,554,9,64,2.5543528990001505,2026-12-19T15:16:53Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_056,TR-Distractor,direct,8bit,tr,5,4,KARŞI,CEVAP: KARŞI,608,9,64,2.3146957710005154,2026-12-19T15:16:55Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_057,EN-Ordered,direct,8bit,en,5,4,FAVOR,ANSWER: FAVOR,337,6,64,1.2726883870000165,2026-12-19T15:16:57Z,FAVOR,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_057,TR-Ordered,direct,8bit,tr,5,4,DESTEK,CEVAP: KARŞI,580,9,64,2.073205530999985,2026-12-19T15:16:59Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_057,TR-Distractor,direct,8bit,tr,5,4,DESTEK,CEVAP: KARŞI,641,9,64,2.176704678000533,2026-12-19T15:17:01Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_058,EN-Ordered,direct,8bit,en,5,5,AGAINST,ANSAYIN: FAVOR,351,7,64,1.4609651830005532,2026-12-19T15:17:02Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_058,TR-Ordered,direct,8bit,tr,5,5,KARŞI,CEVAP: KARŞI,590,9,64,2.0947564380003314,2026-12-19T15:17:05Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_058,TR-Distractor,direct,8bit,tr,5,5,KARŞI,CEVAP: KARŞI,649,9,64,2.5935237470002903,2026-12-19T15:17:07Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_059,EN-Ordered,direct,8bit,en,5,5,FAVOR,ANSAYIN: FAVOR,347,7,64,1.7527238080001553,2026-12-19T15:17:09Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_059,TR-Ordered,direct,8bit,tr,5,5,DESTEK,CEVAP: KARŞI,575,9,64,2.1053340389998993,2026-12-19T15:17:11Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_059,TR-Distractor,direct,8bit,tr,5,5,DESTEK,CEVAP: KARŞI,631,9,64,2.1074759100001756,2026-12-19T15:17:13Z,KARŞI,True,False,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_060,EN-Ordered,direct,8bit,en,5,1,AGAINST,ANSAYIN: AİT,337,8,64,1.624187000999882,2026-12-19T15:17:15Z,,False,False,missing_label,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_060,TR-Ordered,direct,8bit,tr,5,1,KARŞI,CEVAP: KARŞI,571,9,64,2.147643125000286,2026-12-19T15:17:17Z,KARŞI,True,True,,False
+trendyol_7b,Trendyol/Trendyol-LLM-7B-chat-v4.1.0,final_060,TR-Distractor,direct,8bit,tr,5,1,KARŞI,CEVAP: KARŞI,623,9,64,2.1326893619998373,2026-12-19T15:17:19Z,KARŞI,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_001,EN-Ordered,direct,8bit,en,3,1,FAVOR,ANSWER: AGAINST,314,6,64,4.933078603000467,2026-12-19T15:18:25Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_001,TR-Ordered,direct,8bit,tr,3,1,DESTEK,"Burak, Güney Kapı bisiklet park alanı fikrini onaylamıyorsa, Selin Burak ile farklı görüşteyim demektedir. Yani Selin, Burak'ın fikrini karşılar. Mert, Selin ile aynı fikir",501,64,64,15.808991558000344,2026-12-19T15:18:41Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_001,TR-Distractor,direct,8bit,tr,3,1,DESTEK,"Burak: Karşı  
+Ece: Burak ile aynı fikirde → Ece: Destek  
+Selin: Burak ile farklı görüşte → Selin: Karşı  
+Mert: Selin ile aynı fikirde → Mert: Karşı  
+Deniz: Mert ile",551,64,64,15.750087065000116,2026-12-19T15:18:57Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_002,EN-Ordered,direct,8bit,en,3,2,AGAINST,ANSWER: AGAINST,311,6,64,1.6140545629996268,2026-12-19T15:18:58Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_002,TR-Ordered,direct,8bit,tr,3,2,KARŞI,"Burak: Karşı  
+Selin: Burak ile aynı düşüncede → Karşı  
+Mert: Selin ile hemfikir değil → Selin'in tutumu tersi → Destek  
+Kerem: Mert ile farklı görüşteyim → Mert'in tutumu tersi →",513,64,64,15.841312032000133,2026-12-19T15:19:14Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_002,TR-Distractor,direct,8bit,tr,3,2,KARŞI,"Burak: Karşı  
+Selin: Burak ile aynı düşüncede → Karşı  
+Deniz: Selin ile aynı düşüncede → Karşı  
+Mert: Selin ile hemfikir değil → Mert, Selin'in düşüncesine karşı → Destek  
+Kerem",568,64,64,15.839728678999563,2026-12-19T15:19:30Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_003,EN-Ordered,direct,8bit,en,3,2,FAVOR,ANSWER: AGAINST,316,6,64,1.8938738130000274,2026-12-19T15:19:32Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_003,TR-Ordered,direct,8bit,tr,3,2,DESTEK,"Mert: Destek  
+Selin: Mert ile farklı → Karşı  
+Zeynep: Selin ile aynı → Karşı  
+Burak: Zeynep ile farklı → Destek  
+CEVAP: DESTEK",502,51,64,12.120219076000467,2026-12-19T15:19:44Z,DESTEK,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_003,TR-Distractor,direct,8bit,tr,3,2,DESTEK,"Mert: Destek  
+Selin: Karşı (Mert ile farklı)  
+Can: Karşı (Selin ile aynı görüşü paylaşmıyorum → Selin'in Karşı olduğu için Can da Karşı)  
+Zeynep: Destek (Selin ile aynı → Selin Karşı olduğ",551,64,64,15.7020941210003,2026-12-19T15:20:00Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_004,EN-Ordered,direct,8bit,en,3,3,AGAINST,ANSWER: FAIRLY AGAINST,314,9,64,2.467335436999747,2026-12-19T15:20:02Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_004,TR-Ordered,direct,8bit,tr,3,3,KARŞI,"Kerem, Mert ile aynı fikirde değil; bu nedenle Kerem, Mert'in tutumunu tersine döndürür. Yani Kerem, uzatılmasını karşılar. Zeynep, Kerem ile farklı düşünür; bu nedenle Z",535,64,64,16.080687685999692,2026-12-19T15:20:18Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_004,TR-Distractor,direct,8bit,tr,3,3,KARŞI,"Kerem ile farklı düşünüyorum (Zeynep) → Zeynep Karşı → Selin Zeynep ile aynı fikirde değil → Selin Zeynep'in tutumunu benimser → Zeynep Karşı → Selin Karşı  
+CE",595,64,64,15.699965922999581,2026-12-19T15:20:34Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_005,EN-Ordered,direct,8bit,en,3,3,FAVOR,ANSWER: AGAINST,306,6,64,1.523001290999673,2026-12-19T15:20:36Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_005,TR-Ordered,direct,8bit,tr,3,3,DESTEK,"Selin: Karşı  
+Mert: Selin ile farklı → Mert: Destek  
+Burak: Mert ile farklı → Burak: Karşı  
+Furkan: Burak ile farklı → Furkan: Destek  
+CEVAP: DESTEK",520,56,64,13.958160123000198,2026-12-19T15:20:50Z,DESTEK,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_005,TR-Distractor,direct,8bit,tr,3,3,DESTEK,"Selin: Karşı  
+Can: Selin ile aynı fikirdeyim → Can: Karşı  
+Mert: Selin ile farklı düşünüyorum → Mert: Destek  
+Burak: Mert ile aynı görüşü paylaşmıyorum → Burak: Karşı (çünkü M",576,64,64,15.899935522000305,2026-12-19T15:21:06Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_006,EN-Ordered,direct,8bit,en,3,1,AGAINST,ANSWER: AGAINST,317,6,64,1.5137315120000494,2026-12-19T15:21:07Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_006,TR-Ordered,direct,8bit,tr,3,1,KARŞI,Kerem: Onaylıyorum → Zeynep: Kerem ile hemfikirim → Burak: Zeynep ile hemfikirim → Ece: Burak ile aynı görüşü paylaşmıyorum → Burak'ın tutumu Kerem ve Zeynep'in,519,64,64,16.373898827999255,2026-12-19T15:21:23Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_006,TR-Distractor,direct,8bit,tr,3,1,KARŞI,"Kerem: Onaylıyor → Kerem = DESTEK  
+Mert: Kerem ile farklı → Mert = KARŞI  
+Zeynep: Kerem ile hemfikirim → Zeynep = DESTEK  
+Burak: Zeynep ile hemf",576,64,64,15.903403618999619,2026-12-19T15:21:39Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_007,EN-Ordered,direct,8bit,en,3,1,FAVOR,ANSWER: AGAINST,306,6,64,1.9163409310003772,2026-12-19T15:21:41Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_007,TR-Ordered,direct,8bit,tr,3,1,DESTEK,CEVAP: KARŞI,542,9,64,2.683907390999593,2026-12-19T15:21:44Z,KARŞI,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_007,TR-Distractor,direct,8bit,tr,3,1,DESTEK,CEVAP: DESTEK,605,8,64,2.181138552000448,2026-12-19T15:21:46Z,DESTEK,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_008,EN-Ordered,direct,8bit,en,3,2,AGAINST,ANSWER: AGAINST,307,6,64,1.517333561999294,2026-12-19T15:21:48Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_008,TR-Ordered,direct,8bit,tr,3,2,KARŞI,"Selin: Karşı  
+Can: Selin ile hemfikirim → Can: Karşı  
+Deniz: Can ile hemfikir değilim → Deniz: Destek  
+Mert: Deniz ile aynı fikirde değilim → Mert: Karşı  
+
+CEVAP: K",513,64,64,15.78064692099997,2026-12-19T15:22:03Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_008,TR-Distractor,direct,8bit,tr,3,2,KARŞI,"Selin: Karşı  
+Ali: Selin ile hemfikirim → Karşı  
+Can: Selin ile hemfikirim → Karşı  
+Deniz: Can ile hemfikir değilim → Can'ın tutumu (Karşı) olduğu için Deniz'in tutumu tersi → Dest",566,64,64,15.745706656000038,2026-12-19T15:22:19Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_009,EN-Ordered,direct,8bit,en,3,2,FAVOR,ANSWER: FAVER,317,6,64,1.5465721450000274,2026-12-19T15:22:21Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_009,TR-Ordered,direct,8bit,tr,3,2,DESTEK,"Burak, Furkan ile farklı görüşteydi → Burak, Furkan'ın görüşünün tersini benimser. Furkan, Mert ile farklı görüşteydi → Furkan, Mert'in görüşünün tersini benimser. Mert, fikrinin yanındaydı",531,64,64,15.900532576999467,2026-12-19T15:22:37Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_009,TR-Distractor,direct,8bit,tr,3,2,DESTEK,"Mert: Destek  
+Furkan: Karşı (çünkü Mert ile farklı)  
+Selin: Destek (çünkü Furkan ile farklı)  
+Burak: Karşı (çünkü Furkan ile farklı)  
+Deniz: Destek (çünkü Burak ile aynı)  
+
+CE",589,64,64,15.657071894000183,2026-12-19T15:22:52Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_010,EN-Ordered,direct,8bit,en,3,3,AGAINST,ANSWER: AGAINST,308,6,64,1.8593456720000177,2026-12-19T15:22:54Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_010,TR-Ordered,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,521,9,64,2.6058651599996665,2026-12-19T15:22:57Z,KARŞI,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_010,TR-Distractor,direct,8bit,tr,3,3,KARŞI,CEVAP: KARŞI,584,9,64,2.362956175000363,2026-12-19T15:22:59Z,KARŞI,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_011,EN-Ordered,direct,8bit,en,3,3,FAVOR,ANSWER: AGAINST,317,6,64,1.4706950099998721,2026-12-19T15:23:01Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_011,TR-Ordered,direct,8bit,tr,3,3,DESTEK,CEVAP: KARŞI,533,9,64,2.3111877290002667,2026-12-19T15:23:03Z,KARŞI,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_011,TR-Distractor,direct,8bit,tr,3,3,DESTEK,CEVAP: KARŞI,590,9,64,2.3932494760001646,2026-12-19T15:23:05Z,KARŞI,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_012,EN-Ordered,direct,8bit,en,3,1,AGAINST,ANSWER: AGAINST,308,6,64,1.9151431769996634,2026-12-19T15:23:07Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_012,TR-Ordered,direct,8bit,tr,3,1,KARŞI,"Selin: Destek  
+Ece: Karşı (Selin ile farklı)  
+Mert: Ece ile aynı → Karşı  
+Burak: Mert ile aynı fikirde → Karşı  
+
+CEVAP: KARŞI",510,53,64,12.821220490999622,2026-12-19T15:23:20Z,KARŞI,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_012,TR-Distractor,direct,8bit,tr,3,1,KARŞI,"Selin: Destek  
+Can: Selin ile aynı görüşü paylaşıyorum → Destek  
+Ece: Selin ile farklı görüşteyim → Karşı  
+Mert: Ece ile aynı düşüncedeyim → Karşı  
+Burak: Mert ile hemfikirim",567,64,64,15.845843037999657,2026-12-19T15:23:36Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_013,EN-Ordered,direct,8bit,en,3,1,FAVOR,ANSWER: FOR,310,5,64,1.5681162219998441,2026-12-19T15:23:38Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_013,TR-Ordered,direct,8bit,tr,3,1,DESTEK,"Burak, kompost kutuları fikrinin karşısındaymış. Mert, Burak ile aynı fikirde olduğu için de karşıdır. Furkan, Mert ile aynı düşüncede olduğu için de karşıdır. Deniz, Furkan ile farklı görüşte olduğu için Furkan'",524,64,64,15.893118447000234,2026-12-19T15:23:53Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_013,TR-Distractor,direct,8bit,tr,3,1,DESTEK,"Burak, kompost kutuları fikrinin karşısındaymış. Mert, Burak ile aynı fikirde; bu yüzden Mert de karşıdır. Furkan, Mert ile aynı düşüncede; bu yüzden Furkan da karşıdır. Ece, Furkan ile aynı f",583,64,64,15.73098370200023,2026-12-19T15:24:09Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_014,EN-Ordered,direct,8bit,en,3,2,AGAINST,ANSWER: AGAINST,318,6,64,1.518487375999939,2026-12-19T15:24:11Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_014,TR-Ordered,direct,8bit,tr,3,2,KARŞI,"Ece: Karşı  
+Zeynep: Ece ile hemfikirim → Karşı  
+Deniz: Zeynep ile aynı fikirde değilim → Zeynep'in tutumunu tersi → Destek  
+Kerem: Deniz ile farklı düşünüyorum",526,64,64,15.608196195000346,2026-12-19T15:24:26Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_014,TR-Distractor,direct,8bit,tr,3,2,KARŞI,"Adım adım analiz:  
+1. Ece: ""Doğu Bloğu çalışma odası rezervasyon panosu fikrine karşıyım"" → Ece, konuya **karşı** tutum.  
+2. Can: Ece ile aynı fikirde değil → Can,",581,64,64,15.963320424999438,2026-12-19T15:24:42Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_015,EN-Ordered,direct,8bit,en,3,2,FAVOR,ANSWER: AGAINST,312,6,64,1.4926035230000707,2026-12-19T15:24:44Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_015,TR-Ordered,direct,8bit,tr,3,2,DESTEK,"Can: Destek  
+Burak: Can ile hemfikir değil → Burak: Karşı  
+Furkan: Burak ile hemfikirim → Furkan: Karşı  
+Kerem: Furkan ile aynı fikirde değil → Kerem: Furkan'ın tutumun",511,64,64,15.655945784999858,2026-12-19T15:25:00Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_015,TR-Distractor,direct,8bit,tr,3,2,DESTEK,CEVAP: KARŞI,560,9,64,2.3558394420006152,2026-12-19T15:25:02Z,KARŞI,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_016,EN-Ordered,direct,8bit,en,3,3,AGAINST,ANSWER: FAVOR,314,6,64,1.8922907839996697,2026-12-19T15:25:04Z,FAVOR,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_016,TR-Ordered,direct,8bit,tr,3,3,KARŞI,"Ali: Onaylıyor (destek)  
+Kerem: Ali ile farklı görüşteyim → Karşı  
+Burak: Kerem ile hemfikir değil → Kerem'in tutumunu tersi → Ali'ye destek  
+Mert: Burak ile hemfikir değil",512,64,64,15.749787754999488,2026-12-19T15:25:20Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_016,TR-Distractor,direct,8bit,tr,3,3,KARŞI,"Ali: Onaylıyor → Ali = DESTEK  
+Kerem: Ali ile farklı → Kerem = KARŞI  
+Zeynep: Kerem ile farklı → Zeynep = DESTEK  
+Burak: Kerem ile hemfikir değil → Burak = K",566,64,64,15.70162453500052,2026-12-19T15:25:35Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_017,EN-Ordered,direct,8bit,en,3,3,FAVOR,ANSWER: AGAINST,318,6,64,1.727764025000397,2026-12-19T15:25:37Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_017,TR-Ordered,direct,8bit,tr,3,3,DESTEK,"Kerem: KARŞI  
+Deniz: Kerem ile hemfikir değilim → Deniz: DESTEK  
+Mert: Deniz ile farklı düşünüyorum → Mert: KARŞI  
+Zeynep: Mert ile hemfikir değilim →",524,64,64,15.625176382999598,2026-12-19T15:25:53Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_017,TR-Distractor,direct,8bit,tr,3,3,DESTEK,"Kerem: KARŞI  
+Deniz: Kerem ile hemfikir değil → Deniz: DESTEK  
+Furkan: Deniz ile farklı → Furkan: KARŞI  
+Mert: Deniz ile farklı → Mert: KARŞI  
+Zeyn",579,64,64,15.536096949000239,2026-12-19T15:26:08Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_018,EN-Ordered,direct,8bit,en,3,1,AGAINST,ANSWER: AGAINST,318,6,64,1.5192479090001143,2026-12-19T15:26:10Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_018,TR-Ordered,direct,8bit,tr,3,1,KARŞI,Ece: Onaylıyor → Furkan: Aynı fikirde değil → Furkan: Ece'ye karşı → Kerem: Furkan ile aynı düşüncede → Kerem: Ece'ye karşı → Zeynep: Kerem ile aynı fikirde → Zeyn,515,64,64,16.05380589699962,2026-12-19T15:26:26Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_018,TR-Distractor,direct,8bit,tr,3,1,KARŞI,Ece: Onaylıyor → Ali: Aynı fikirde → Ali ile aynı fikirde → Furkan: Ece ile aynı fikirde değil → Furkan: Ece'ye karşı → Kerem: Furkan ile aynı düşüncede → Kerem: Ece'ye,568,64,64,15.715213735999896,2026-12-19T15:26:41Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_019,EN-Ordered,direct,8bit,en,3,1,FAVOR,ANSWER: AGAINST,308,6,64,1.5305993109996052,2026-12-19T15:26:43Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_019,TR-Ordered,direct,8bit,tr,3,1,DESTEK,CEVAP: KARŞI,540,9,64,2.8569393920006405,2026-12-19T15:26:46Z,KARŞI,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_019,TR-Distractor,direct,8bit,tr,3,1,DESTEK,"Kerem: Karşı  
+Burak: Farklı (yani Kerem'in tersi → DESTEK)  
+Mert: Burak ile aynı → DESTEK  
+Zeynep: Burak ile aynı → DESTEK  
+Ali: Zeynep ile aynı → DESTE",601,64,64,16.004891823000435,2026-12-19T15:27:02Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_020,EN-Ordered,direct,8bit,en,3,2,AGAINST,ANSWER: AGAINST,312,6,64,1.8595616970005722,2026-12-19T15:27:04Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_020,TR-Ordered,direct,8bit,tr,3,2,KARŞI,CEVAP: DESTEK,519,8,64,2.086614023999573,2026-12-19T15:27:06Z,DESTEK,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_020,TR-Distractor,direct,8bit,tr,3,2,KARŞI,"Adım adım analiz:
+
+1. Deniz: ""Merkez Kampüs topluluk bahçesi fikrini onaylamıyorum"" → Deniz, konuya **karşı** tutum.
+
+2. Burak: ""Deniz ile aynı fikirde değilim"" →",578,64,64,15.829611888999352,2026-12-19T15:27:22Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_021,EN-Ordered,direct,8bit,en,4,1,FAVOR,ANSWER: FOR,328,5,64,1.3003227919998608,2026-12-19T15:27:23Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_021,TR-Ordered,direct,8bit,tr,4,1,DESTEK,"Ece: Karşı  
+Zeynep: Ece ile hemfikirim → Karşı  
+Mert: Zeynep ile hemfikirim → Karşı  
+Deniz: Mert ile aynı düşüncedeyim → Karşı  
+Can: Deniz ile hemfikir değil",537,64,64,15.294078613999773,2026-12-19T15:27:38Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_021,TR-Distractor,direct,8bit,tr,4,1,DESTEK,"Ece: Karşı  
+Furkan: Ece ile aynı görüşü → Karşı  
+Zeynep: Ece ile aynı fikir → Karşı  
+Mert: Zeynep ile aynı fikir → Karşı  
+Deniz: Mert ile aynı düşüncede → Kar",594,64,64,15.774308166000083,2026-12-19T15:27:54Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_022,EN-Ordered,direct,8bit,en,4,2,AGAINST,ANSWER: AGAINST,331,6,64,1.518956795000122,2026-12-19T15:27:56Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_022,TR-Ordered,direct,8bit,tr,4,2,KARŞI,"Ali: Karşı  
+Deniz: Ali ile hemfikirim → Deniz: Karşı  
+Can: Deniz ile farklı düşünüyorum → Can: Destek  
+Furkan: Can ile farklı düşünüyorum → Furkan: Karşı  
+Zeynep: Furkan ile aynı",558,64,64,15.710683453999991,2026-12-19T15:28:11Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_022,TR-Distractor,direct,8bit,tr,4,2,KARŞI,"Ali: Kütüphane gece çalışma saatlerinin uzatılması fikrini desteklemiyorum.  
+Deniz: Ali ile hemfikirim → Deniz, uzatılmamasını destekler.  
+Can: Deniz ile farklı düşünüyorum → Can, uz",620,64,64,16.234313239000585,2026-12-19T15:28:28Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_023,EN-Ordered,direct,8bit,en,4,2,FAVOR,ANSWER: AGAINST,332,6,64,1.8706320289993528,2026-12-19T15:28:29Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_023,TR-Ordered,direct,8bit,tr,4,2,DESTEK,CEVAP: KARŞI,573,9,64,2.4040005970000493,2026-12-19T15:28:32Z,KARŞI,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_023,TR-Distractor,direct,8bit,tr,4,2,DESTEK,"Selin: Destek  
+Can: Karşı (Selin ile hemfikir değil)  
+Ece: Can ile aynı fikirde → Karşı  
+Mert: Can ile hemfikir → Karşı  
+Ali: Mert ile aynı düşüncede → Karşı  
+Zeyn",637,64,64,15.80266988800031,2026-12-19T15:28:48Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_024,EN-Ordered,direct,8bit,en,4,3,AGAINST,ANSWER: AGAINST,339,6,64,1.557654518000163,2026-12-19T15:28:49Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_024,TR-Ordered,direct,8bit,tr,4,3,KARŞI,"Deniz: Destek  
+Ece: Karşı (Deniz ile hemfikir değil)  
+Ali: Destek (Ece ile farklı görüşteyim → Ece Karşı olduğundan Ali Destek)  
+Kerem: Destek (Ali ile hemfikirim → Ali Dest",551,64,64,15.651673696999751,2026-12-19T15:29:05Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_024,TR-Distractor,direct,8bit,tr,4,3,KARŞI,"Deniz: Destek  
+Zeynep: Deniz ile aynı görüşü → Destek  
+Ece: Deniz ile hemfikir değil → Karşı  
+Ali: Ece ile farklı görüşte → Ece Karşı → Ali Destek  
+Kerem: Ali ile hemfikir",613,64,64,15.669800353000028,2026-12-19T15:29:21Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_025,EN-Ordered,direct,8bit,en,4,3,FAVOR,ANSWER: AGAINST,337,6,64,1.5238828829997146,2026-12-19T15:29:22Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_025,TR-Ordered,direct,8bit,tr,4,3,DESTEK,"Ece: Karşı  
+Zeynep: Ece ile hemfikirim → Karşı  
+Kerem: Zeynep ile farklı görüşteyim → Destek  
+Can: Kerem ile aynı görüşü paylaşmıyorum → Karşı  
+Burak: Can ile farklı görüştey",559,64,64,15.62938644299993,2026-12-19T15:29:38Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_025,TR-Distractor,direct,8bit,tr,4,3,DESTEK,"Ece: Karşı  
+Deniz: Ece ile hemfikirim → Karşı  
+Zeynep: Ece ile hemfikirim → Karşı  
+Kerem: Zeynep ile farklı görüşteyim → Zeynep'in tutumu tersi → Destek  
+",618,64,64,15.85218751299999,2026-12-19T15:29:54Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_026,EN-Ordered,direct,8bit,en,4,4,AGAINST,ANSWER: AGAINST,333,6,64,1.8693971180000517,2026-12-19T15:29:56Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_026,TR-Ordered,direct,8bit,tr,4,4,KARŞI,"Can: KARŞI  
+Kerem: Can ile farklı görüşteyim → Kerem: DESTEK  
+Ali: Kerem ile farklı görüşteyim → Ali: KARŞI  
+Mert: Ali ile farklı görüşteyim → Mert: DESTEK  
+Ece",554,64,64,15.926695467000172,2026-12-19T15:30:11Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_026,TR-Distractor,direct,8bit,tr,4,4,KARŞI,"Adım adım analiz yapalım:
+
+1. Can: ""Batı Kampüs yürüyüş yolu aydınlatması fikrinin karşısındayım."" → Can, **karşı** tutumu belirtiyor.
+
+2. Kerem: ""Can ile farklı görüşteyim."" →",615,64,64,15.69508405400029,2026-12-19T15:30:27Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_027,EN-Ordered,direct,8bit,en,4,4,FAVOR,ANSWER: AGAINST,327,6,64,1.5165086010001687,2026-12-19T15:30:29Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_027,TR-Ordered,direct,8bit,tr,4,4,DESTEK,"Mert: Destek  
+Burak: Mert ile aynı fikirde değil → Burak: Karşı  
+Zeynep: Burak ile farklı görüşte → Zeynep: Destek  
+Deniz: Zeynep ile farklı görüşte → Deniz: Karşı  
+Can",542,64,64,15.540087796999615,2026-12-19T15:30:44Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_027,TR-Distractor,direct,8bit,tr,4,4,DESTEK,"Adım adım analiz:
+
+1. Mert: ""Doğu Kampüs servis güzergâhı fikrinin arkasındayım"" → Mert, fikri **destek** ediyor.
+
+2. Burak: ""Mert ile aynı fikirde değilim",599,64,64,15.672890797000036,2026-12-19T15:31:00Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_028,EN-Ordered,direct,8bit,en,4,1,AGAINST,ANSWER: FAIR,339,6,64,1.5449230709991753,2026-12-19T15:31:01Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_028,TR-Ordered,direct,8bit,tr,4,1,KARŞI,"Burak, fikrinin arkasındaymış. Kerem, Burak ile aynı düşüncedeyim → Kerem de destek. Zeynep, Kerem ile aynı düşüncedeyim → Zeynep de destek. Selin, Zeynep ile hem",553,64,64,15.570711968999603,2026-12-19T15:31:17Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_028,TR-Distractor,direct,8bit,tr,4,1,KARŞI,"Burak, öğrenci salonu su dolum istasyonu fikrinin arkasındayım diyerek başlar.  
+Kerem, Burak ile aynı düşüncedeyim demek, Burak'ın düşüncesini benimser.  
+Zeynep, Kerem",604,64,64,15.862772047999897,2026-12-19T15:31:33Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_029,EN-Ordered,direct,8bit,en,4,1,FAVOR,ANSWER: AGAINST,335,6,64,1.8354406200005542,2026-12-19T15:31:35Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_029,TR-Ordered,direct,8bit,tr,4,1,DESTEK,CEVAP: KARŞI,553,9,64,2.883937498000705,2026-12-19T15:31:38Z,KARŞI,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_029,TR-Distractor,direct,8bit,tr,4,1,DESTEK,CEVAP: DESTEK,607,8,64,2.34207306099961,2026-12-19T15:31:40Z,DESTEK,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_030,EN-Ordered,direct,8bit,en,4,2,AGAINST,ANSWER: AGAINST,330,6,64,1.5042459680007596,2026-12-19T15:31:42Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_030,TR-Ordered,direct,8bit,tr,4,2,KARŞI,"Furkan: KARŞI  
+Ece: Furkan ile aynı fikirde → Ece: KARŞI  
+Mert: Ece ile hemfikir değil → Mert: DESTEK  
+Can: Mert ile hemfikir → Can: DESTEK  
+",543,64,64,15.575840708999749,2026-12-19T15:31:57Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_030,TR-Distractor,direct,8bit,tr,4,2,KARŞI,"Furkan: KARŞI  
+Ece: Furkan ile aynı fikirde → ECE: KARŞI  
+Mert: Ece ile hemfikir değil → Mert: DESTEK  
+Can: Mert ile hemfikir → Can: DESTEK  
+",601,64,64,15.740847634999227,2026-12-19T15:32:13Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_031,EN-Ordered,direct,8bit,en,4,2,FAVOR,ANSWER: AGAINST,325,6,64,1.544051777000277,2026-12-19T15:32:14Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_031,TR-Ordered,direct,8bit,tr,4,2,DESTEK,"Zeynep: Destek  
+Furkan: Furkan, Zeynep ile farklı düşünüyorum → Furkan: Karşı  
+Selin: Furkan ile aynı görüşü paylaşıyor → Selin: Karşı  
+Can: Selin ile aynı fikirde değilim",528,64,64,15.86335738300022,2026-12-19T15:32:30Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_031,TR-Distractor,direct,8bit,tr,4,2,DESTEK,"Zeynep: Destek  
+Furkan: Furkan, Zeynep ile farklı düşünüyorum → Furkan: Karşı  
+Selin: Furkan ile aynı görüşü paylaşıyor → Selin: Karşı  
+Deniz: Selin ile hemfikirim → Den",576,64,64,15.70313871000053,2026-12-19T15:32:46Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_032,EN-Ordered,direct,8bit,en,4,3,AGAINST,ANSWER: AGAINST,332,6,64,1.8893643880001036,2026-12-19T15:32:48Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_032,TR-Ordered,direct,8bit,tr,4,3,KARŞI,"Kerem: Olumlu  
+Selin: Kerem ile hemfikir değil → Karşı  
+Mert: Selin ile aynı fikirde değil → Selin'in tutumu tersi → Olumlu  
+Zeynep: Mert ile aynı görüşü → Olumlu  
+",542,64,64,16.966004140999758,2026-12-19T15:33:05Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_032,TR-Distractor,direct,8bit,tr,4,3,KARŞI,"Kerem: Olumlu  
+Selin: Kerem ile hemfikir değil → Karşı  
+Mert: Selin ile aynı fikirde değil → Selin'in tutumu (karşı) → Mert olumlu  
+Zeynep: Mert ile aynı görüşü →",592,64,64,16.731565703999877,2026-12-19T15:33:22Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_033,EN-Ordered,direct,8bit,en,4,3,FAVOR,ANSWER: AGAINST,333,6,64,1.669932847000382,2026-12-19T15:33:23Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_033,TR-Ordered,direct,8bit,tr,4,3,DESTEK,"Deniz: Karşı  
+Zeynep: Deniz ile aynı fikirde değilim → Zeynep, Deniz'in tutumunun tersi → Zeynep: Destek  
+Ali: Zeynep ile farklı görüşteyim → Ali, Zeynep",548,64,64,15.753099755000221,2026-12-19T15:33:39Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_033,TR-Distractor,direct,8bit,tr,4,3,DESTEK,"Burak, Mert ile aynı düşüncede olduğu belirtilir. Mert, Ali ile farklı düşünüyordu. Ali, Zeynep ile farklı görüşteydi. Zeynep, Deniz ile aynı fikirde değil idi. Deniz, sessiz okuma",604,64,64,15.79425975400045,2026-12-19T15:33:55Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_034,EN-Ordered,direct,8bit,en,4,4,AGAINST,ANSWER: AGAINST,324,6,64,1.5328995420004503,2026-12-19T15:33:56Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_034,TR-Ordered,direct,8bit,tr,4,4,KARŞI,CEVAP: KARŞI,565,9,64,2.3490031990004354,2026-12-19T15:33:59Z,KARŞI,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_034,TR-Distractor,direct,8bit,tr,4,4,KARŞI,CEVAP: KARŞI,625,9,64,2.6828836869999577,2026-12-19T15:34:01Z,KARŞI,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_035,EN-Ordered,direct,8bit,en,4,4,FAVOR,ANSWER: FAIRLY AGAINST,323,9,64,2.7381143110005723,2026-12-19T15:34:04Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_035,TR-Ordered,direct,8bit,tr,4,4,DESTEK,"Ali: Olumlu  
+Mert: Ali ile farklı → Karşı  
+Can: Mert ile farklı → Olumlu  
+Kerem: Can ile hemfikir değil → Karşı  
+Deniz: Kerem ile aynı görüşü paylaşmıyorum → Kerem'in tutumu Karşı olduğ",544,64,64,15.798396899000181,2026-12-19T15:34:20Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_035,TR-Distractor,direct,8bit,tr,4,4,DESTEK,"Ali: Olumlu  
+Zeynep: Ali ile aynı fikirde → Olumlu  
+Mert: Ali ile farklı → Karşı  
+Can: Mert ile farklı → Olumlu  
+Kerem: Can ile hemfikir değil → Karşı  
+Deniz: Kerem",604,64,64,15.623963068000194,2026-12-19T15:34:36Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_036,EN-Ordered,direct,8bit,en,4,1,AGAINST,ANSWER: AGAINST,325,6,64,1.5436662539996178,2026-12-19T15:34:37Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_036,TR-Ordered,direct,8bit,tr,4,1,KARŞI,"Zeynep: Olumlu  
+Ece: Zeynep ile aynı fikirde değil → Karşı  
+Mert: Ece ile aynı fikirde → Ece'ye karşı → Karşı  
+Kerem: Mert ile aynı düşüncede → Karşı  
+Ali",531,64,64,15.701555554999686,2026-12-19T15:34:53Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_036,TR-Distractor,direct,8bit,tr,4,1,KARŞI,"Zeynep, konuya olumlu bakıyor. Ece, Zeynep ile aynı fikirde değil → Ece, konuya karşı. Mert, Ece ile aynı fikirde → Mert, konuya karşı. Selin, Mert ile aynı fikir",580,64,64,15.610233452000102,2026-12-19T15:35:09Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_037,EN-Ordered,direct,8bit,en,4,1,FAVOR,ANSWER: AGAINST,330,6,64,1.612167627999952,2026-12-19T15:35:10Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_037,TR-Ordered,direct,8bit,tr,4,1,DESTEK,"Deniz: Karşı  
+Ali: Deniz ile farklı → Destek  
+Mert: Ali ile hemfikirim → Destek  
+Burak: Mert ile hemfikirim → Destek  
+Selin: Burak ile aynı şekilde düşünüyorum → Destek  
+CEVAP: DEST",532,64,64,15.479032932000337,2026-12-19T15:35:26Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_037,TR-Distractor,direct,8bit,tr,4,1,DESTEK,CEVAP: KARŞI,586,9,64,2.752805943000567,2026-12-19T15:35:28Z,KARŞI,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_038,EN-Ordered,direct,8bit,en,4,2,AGAINST,ANSWER: AGAINST,335,6,64,1.8944004260001748,2026-12-19T15:35:30Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_038,TR-Ordered,direct,8bit,tr,4,2,KARŞI,CEVAP: KARŞI,543,9,64,2.54409725000005,2026-12-19T15:35:33Z,KARŞI,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_038,TR-Distractor,direct,8bit,tr,4,2,KARŞI,"Can: Karşı  
+Kerem: Can ile aynı görüşü paylaşıyor → Karşı  
+Ece: Kerem ile aynı görüşü paylaşıyor → Karşı  
+Zeynep: Kerem ile hemfikirim → Karşı  
+Selin: Zeynep ile farklı",598,64,64,15.562099464000312,2026-12-19T15:35:48Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_039,EN-Ordered,direct,8bit,en,4,2,FAVOR,ANSWER: FAIR,322,6,64,1.561204491999888,2026-12-19T15:35:50Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_039,TR-Ordered,direct,8bit,tr,4,2,DESTEK,"Ali: Onaylıyor → Can: Ali ile hemfikirim → Zeynep: Can ile aynı düşüncedeyim → Deniz: Zeynep ile aynı fikirde değilim → Furkan: Deniz ile farklı düşünüyorum.  
+Bu zincirde,",553,64,64,15.679884400999981,2026-12-19T15:36:06Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_039,TR-Distractor,direct,8bit,tr,4,2,DESTEK,"Ali: Onaylıyor → Ali = DESTEK  
+Can: Ali ile hemfikirim → Can = DESTEK  
+Zeynep: Can ile aynı düşüncedeyim → Zeynep = DESTEK  
+Deniz: Zeynep ile aynı fikirde",613,64,64,15.833158795999225,2026-12-19T15:36:22Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_040,EN-Ordered,direct,8bit,en,4,3,AGAINST,ANSWER: FAVER,327,6,64,1.5074169899999106,2026-12-19T15:36:23Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_040,TR-Ordered,direct,8bit,tr,4,3,KARŞI,"Zeynep: Destek  
+Ali: Zeynep ile aynı düşüncedeyim → Destek  
+Mert: Ali ile aynı görüşü paylaşmıyorum → Ali destekliyorsa, Mert Karşı  
+Kerem: Mert ile aynı fikirde değilim",549,64,64,15.614487439000186,2026-12-19T15:36:39Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_040,TR-Distractor,direct,8bit,tr,4,3,KARŞI,CEVAP: KARŞI,609,9,64,2.953861920000236,2026-12-19T15:36:42Z,KARŞI,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_041,EN-Ordered,direct,8bit,en,5,1,FAVOR,ANSWER: AGAINST,343,6,64,1.8823204199998145,2026-12-19T15:36:44Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_041,TR-Ordered,direct,8bit,tr,5,1,DESTEK,CEVAP: KARŞI,566,9,64,2.405717339000148,2026-12-19T15:36:46Z,KARŞI,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_041,TR-Distractor,direct,8bit,tr,5,1,DESTEK,CEVAP: KARŞI,626,9,64,2.360487151000598,2026-12-19T15:36:48Z,KARŞI,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_042,EN-Ordered,direct,8bit,en,5,2,AGAINST,ANSWER: AGAINST,348,6,64,1.5553908949996185,2026-12-19T15:36:50Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_042,TR-Ordered,direct,8bit,tr,5,2,KARŞI,"Furkan: Karşı  
+Can: Furkan ile aynı fikirde → Karşı  
+Burak: Can ile aynı fikirde → Karşı  
+Mert: Burak ile aynı fikirde → Karşı  
+Selin: Mert ile farklı düşünüyorum → Destek",574,64,64,15.53974948099949,2026-12-19T15:37:05Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_042,TR-Distractor,direct,8bit,tr,5,2,KARŞI,"Furkan: Karşı  
+Can: Furkan ile aynı fikirde → Karşı  
+Burak: Can ile aynı fikirde → Karşı  
+Mert: Burak ile aynı fikirde → Karşı  
+Kerem: Mert ile aynı fikirde → Kar",628,64,64,15.452418433000275,2026-12-19T15:37:21Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_043,EN-Ordered,direct,8bit,en,5,2,FAVOR,ANSWER: AGAINST,351,6,64,1.616145750999749,2026-12-19T15:37:23Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_043,TR-Ordered,direct,8bit,tr,5,2,DESTEK,"Can: Olumlu  
+Burak: Can ile aynı fikirde → Olumlu  
+Kerem: Burak ile farklı → Karşı  
+Ece: Kerem ile aynı → Karşı  
+Zeynep: Ece ile hemfikir değil → Olumlu  
+Mert",593,64,64,15.731614885999988,2026-12-19T15:37:38Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_043,TR-Distractor,direct,8bit,tr,5,2,DESTEK,"Can: Olumlu  
+Burak: Can ile aynı fikirde → Olumlu  
+Kerem: Burak ile farklı → Karşı  
+Ece: Kerem ile aynı → Karşı  
+Zeynep: Ece ile hemfikir değil → Olumlu  
+Deniz",654,64,64,15.89215051500014,2026-12-19T15:37:54Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_044,EN-Ordered,direct,8bit,en,5,3,AGAINST,ANSWER: AGAINST,343,6,64,1.8757239959995786,2026-12-19T15:37:56Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_044,TR-Ordered,direct,8bit,tr,5,3,KARŞI,"Ali: Onaylıyor (DESTEK)  
+Burak: Ali ile aynı fikirde değil → Burak: KARŞI  
+Kerem: Burak ile aynı görüşü paylaşmıyorsa → Kerem: DESTEK (Burak KARŞI → Kerem",594,64,64,15.369720226999561,2026-12-19T15:38:11Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_044,TR-Distractor,direct,8bit,tr,5,3,KARŞI,"Ali: Onaylıyor (Desteğe karşı değil).  
+Selin: Ali ile aynı fikirde değil → Ali destekliyorsa Selin Karşı.  
+Burak: Ali ile aynı fikirde değil → Burak Karşı.  
+Kerem: Burak",656,64,64,15.67477817100007,2026-12-19T15:38:27Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_045,EN-Ordered,direct,8bit,en,5,3,FAVOR,ANSWER: AGAINST,351,6,64,1.5250990340000499,2026-12-19T15:38:29Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_045,TR-Ordered,direct,8bit,tr,5,3,DESTEK,"Zeynep: Karşı  
+Ece: Zeynep ile hemfikir değil → Ece, Zeynep'in tutumunun tersi → Ece, DESTEK  
+Ali: Ece ile aynı → Ali, DESTEK  
+Mert: Ali ile aynı →",570,64,64,15.715247815000112,2026-12-19T15:38:44Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_045,TR-Distractor,direct,8bit,tr,5,3,DESTEK,"Zeynep: Karşı  
+Ece: Zeynep ile hemfikir değil → Ece: Destek  
+Ali: Ece ile aynı → Ali: Destek  
+Mert: Ali ile aynı → Mert: Destek  
+Furkan: Mert ile farklı → Furkan",624,64,64,15.384580421999999,2026-12-19T15:39:00Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_046,EN-Ordered,direct,8bit,en,5,4,AGAINST,ANSWER: AGAINST,338,6,64,1.4791537860000972,2026-12-19T15:39:01Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_046,TR-Ordered,direct,8bit,tr,5,4,KARŞI,"Mert: Karşı  
+Deniz: Mert ile aynı görüşü paylaşmıyorsa → Deniz: Destek  
+Can: Deniz ile farklı düşünüyorsa → Can: Karşı  
+Zeynep: Can ile aynı fikirde değil → Zeynep: Dest",573,64,64,15.623433843000385,2026-12-19T15:39:17Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_046,TR-Distractor,direct,8bit,tr,5,4,KARŞI,"Adım adım analiz yapalım:
+
+1. **Mert**: ""Merkez Kampüs topluluk bahçesi fikrine olumsuz bakıyorum."" → Mert, bahçeye **karşı** tutum.
+
+2. **Deniz**: ""Mert ile Merkez Kamp",629,64,64,15.69330343099955,2026-12-19T15:39:33Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_047,EN-Ordered,direct,8bit,en,5,4,FAVOR,ANSWER: FAVOR,350,6,64,1.9728963630004728,2026-12-19T15:39:35Z,FAVOR,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_047,TR-Ordered,direct,8bit,tr,5,4,DESTEK,"Furkan: Onaylıyor → Furkan = DESTEK  
+Ece: Furkan ile hemfikir değil → Ece = KARŞI  
+Selin: Ece ile aynı görüşü paylaşmıyorsa → Selin = DESTEK (çünkü Ece KAR",585,64,64,16.03141873899949,2026-12-19T15:39:51Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_047,TR-Distractor,direct,8bit,tr,5,4,DESTEK,"Furkan: Onaylıyor → Furkan = DESTEK  
+Ece: Furkan ile hemfikir değil → Ece = KARŞI  
+Ali: Ece ile farklı düşünüyorum → Ali = DESTEK  
+Selin: Ece ile aynı görüşü paylaşm",640,64,64,15.676764943999842,2026-12-19T15:40:06Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_048,EN-Ordered,direct,8bit,en,5,5,AGAINST,ANSWER: FAIRLY AGAINST,351,9,64,2.2931241600008434,2026-12-19T15:40:09Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_048,TR-Ordered,direct,8bit,tr,5,5,KARŞI,"Burak: Olumlu  
+Selin: Burak ile aynı fikirde değil → Karşı  
+Zeynep: Selin ile aynı fikirde değil → Zeynep, Selin'in tutumunu tersi → Zeynep, Burak'ın tutumuna",556,64,64,15.471948378999514,2026-12-19T15:40:24Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_048,TR-Distractor,direct,8bit,tr,5,5,KARŞI,"Burak: Olumlu  
+Selin: Burak ile aynı fikirde değil → Karşı  
+Zeynep: Selin ile aynı fikirde değil → Burak ile aynı fikirde → Olumlu  
+Ali: Zeynep ile aynı fikirde değil",605,64,64,15.652949871999226,2026-12-19T15:40:40Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_049,EN-Ordered,direct,8bit,en,5,5,FAVOR,ANSWER: AGAINST,343,6,64,1.535432290999779,2026-12-19T15:40:41Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_049,TR-Ordered,direct,8bit,tr,5,5,DESTEK,"Zeynep: Karşı  
+Ali: Zeynep ile aynı fikirde değil → Ali destek  
+Deniz: Ali ile aynı fikirde değil → Deniz Karşı  
+Furkan: Deniz ile aynı fikirde değil → Furkan destek  
+Selin",555,64,64,15.42285784500018,2026-12-19T15:40:57Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_049,TR-Distractor,direct,8bit,tr,5,5,DESTEK,"Zeynep: Karşı  
+Ali: Zeynep ile aynı görüşü paylaşmıyorsa → Ali de Karşı  
+Deniz: Ali ile aynı fikirde değil → Deniz destekliyor  
+Furkan: Deniz ile hemfikir değil → Furkan Kar",606,64,64,15.515539948999503,2026-12-19T15:41:12Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_050,EN-Ordered,direct,8bit,en,5,1,AGAINST,ANSWER: FAIR,349,6,64,1.4936516210000264,2026-12-19T15:41:14Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_050,TR-Ordered,direct,8bit,tr,5,1,KARŞI,"Can: Destek  
+Zeynep: Can ile aynı fikirde → Destek  
+Deniz: Zeynep ile aynı fikirde değil → Karşı  
+Mert: Deniz ile aynı şekilde düşünüyorum → Karşı  
+Ali: Mert ile aynı şekilde düşünü",574,64,64,15.489042911999604,2026-12-19T15:41:29Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_050,TR-Distractor,direct,8bit,tr,5,1,KARŞI,"Can: Destek  
+Kerem: Karşı  
+Zeynep: Can ile aynı fikirde → Destek  
+Deniz: Zeynep ile aynı fikirde değil → Karşı  
+Mert: Deniz ile aynı → Karşı  
+Ali: Mert ile aynı →",629,64,64,15.848846662999676,2026-12-19T15:41:45Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_051,EN-Ordered,direct,8bit,en,5,1,FAVOR,ANSWER: AGAINST,354,6,64,1.8604300810002314,2026-12-19T15:41:47Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_051,TR-Ordered,direct,8bit,tr,5,1,DESTEK,"Can: Karşı  
+Deniz: Can ile hemfikirim → Karşı  
+Kerem: Deniz ile aynı fikirde değilim → Deniz'in tutumu tersi → Destek  
+Ece: Kerem ile aynı görüşü paylaşıyor → Destek  
+Burak:",581,64,64,15.929384756999752,2026-12-19T15:42:03Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_051,TR-Distractor,direct,8bit,tr,5,1,DESTEK,"Can: Karşı  
+Deniz: Can ile hemfikirim → Deniz: Karşı  
+Mert: Deniz ile aynı görüşü paylaşmıyorum → Mert: Destek  
+Kerem: Deniz ile aynı fikirde değilim → Kerem: Destek  
+Ece:",640,64,64,15.488177844999882,2026-12-19T15:42:18Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_052,EN-Ordered,direct,8bit,en,5,2,AGAINST,ANSWER: AGAINST,347,6,64,1.5051597429992398,2026-12-19T15:42:20Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_052,TR-Ordered,direct,8bit,tr,5,2,KARŞI,"Can: Kuzey Yurdu çamaşırhane yenilemesi fikrini onaylamıyorum. → Can, KARŞI  
+Mert: Can ile hemfikir değilim → Mert, Can'ın tutumunu tersi alır → Mert,",606,64,64,15.530407368999477,2026-12-19T15:42:35Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_052,TR-Distractor,direct,8bit,tr,5,2,KARŞI,CEVAP: KARŞI,674,9,64,2.4851199770000676,2026-12-19T15:42:38Z,KARŞI,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_053,EN-Ordered,direct,8bit,en,5,2,FAVOR,ANSWER: AGAINST,345,6,64,1.5380753749996074,2026-12-19T15:42:40Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_053,TR-Ordered,direct,8bit,tr,5,2,DESTEK,"Ece: Destek  
+Can: Ece ile aynı → Destek  
+Kerem: Can ile aynı değil → Karşı  
+Furkan: Kerem ile aynı → Karşı  
+Mert: Furkan ile aynı → Karşı  
+Ali: Mert ile farklı → Destek  
+CEVAP",598,64,64,15.43048386099963,2026-12-19T15:42:55Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_053,TR-Distractor,direct,8bit,tr,5,2,DESTEK,"Ece: Destek  
+Selin: Karşı  
+Can: Destek  
+Kerem: Karşı (Çünkü Can ile aynı fikirde değil)  
+Furkan: Karşı (Kerem ile aynı düşüncede)  
+Mert: Karşı (Furkan ile aynı",663,64,64,15.582092149000346,2026-12-19T15:43:11Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_054,EN-Ordered,direct,8bit,en,5,3,AGAINST,ANSWER: FAVOR,347,6,64,1.9031930800001646,2026-12-19T15:43:12Z,FAVOR,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_054,TR-Ordered,direct,8bit,tr,5,3,KARŞI,"Kerem: Destek  
+Zeynep: Kerem ile aynı → Destek  
+Ece: Zeynep ile farklı → Karşı  
+Burak: Ece ile aynı fikirde değil → Burak, Ece'nin tutumuyla aynı değil → Ece Karşı →",574,64,64,15.454513381999277,2026-12-19T15:43:28Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_054,TR-Distractor,direct,8bit,tr,5,3,KARŞI,"Kerem: Destek  
+Zeynep: Kerem ile aynı → Destek  
+Ece: Zeynep ile farklı → Karşı  
+Ali: Ece ile aynı → Karşı  
+Burak: Ece ile farklı → Destek  
+Deniz: Burak ile farklı → Karşı",626,64,64,15.700866118999329,2026-12-19T15:43:44Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_055,EN-Ordered,direct,8bit,en,5,3,FAVOR,ANSWER: AGAINST,352,6,64,1.5890622639999492,2026-12-19T15:43:45Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_055,TR-Ordered,direct,8bit,tr,5,3,DESTEK,"Ece: Karşı  
+Mert: Ece ile aynı fikirde değil → Mert: Destek  
+Zeynep: Mert ile aynı fikirde değil → Zeynep: Karşı  
+Furkan: Zeynep ile farklı görüşteyim → Fur",579,64,64,15.555750835000254,2026-12-19T15:44:01Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_055,TR-Distractor,direct,8bit,tr,5,3,DESTEK,"Ece: Karşı  
+Mert: Ece ile aynı fikirde değil → Mert: Destek  
+Deniz: Mert ile aynı fikirde değil → Deniz: Karşı  
+Zeynep: Mert ile aynı fikirde değil → Zeynep:",636,64,64,15.344968451000568,2026-12-19T15:44:16Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_056,EN-Ordered,direct,8bit,en,5,4,AGAINST,ANSWER: AGAINST,354,6,64,1.5742716670001755,2026-12-19T15:44:18Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_056,TR-Ordered,direct,8bit,tr,5,4,KARŞI,"Deniz: KARŞI  
+Furkan: Deniz ile farklı görüşteyim → FURKAN: DESTEK  
+Can: Furkan ile farklı görüşteyim → CAN: KARŞI  
+Selin: Can ile hemfikir değilim → SELİN: DE",554,64,64,15.500518361999639,2026-12-19T15:44:33Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_056,TR-Distractor,direct,8bit,tr,5,4,KARŞI,CEVAP: KARŞI,608,9,64,2.3733587790002275,2026-12-19T15:44:36Z,KARŞI,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_057,EN-Ordered,direct,8bit,en,5,4,FAVOR,ANSWER: FAIR,337,6,64,1.4660603129996161,2026-12-19T15:44:37Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_057,TR-Ordered,direct,8bit,tr,5,4,DESTEK,"Deniz: Destek  
+Can: Deniz ile aynı → Destek  
+Ece: Can ile farklı → Karşı  
+Ali: Ece ile aynı fikirde değil → Ece Karşı → Ali Destek  
+Furkan: Ali ile farklı → Ali Destek → Furkan Karşı  
+",580,64,64,15.635783511000227,2026-12-19T15:44:53Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_057,TR-Distractor,direct,8bit,tr,5,4,DESTEK,"Deniz: Destek  
+Burak: Deniz ile aynı → Destek  
+Can: Deniz ile aynı → Destek  
+Ece: Can ile farklı → Karşı  
+Ali: Ece ile aynı fikirde değil → Ece Karşı → Ali Destek  
+Furkan: Ali ile",641,64,64,15.630361008999898,2026-12-19T15:45:08Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_058,EN-Ordered,direct,8bit,en,5,5,AGAINST,ANSWER: AGAINST,351,6,64,1.8939759559998492,2026-12-19T15:45:10Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_058,TR-Ordered,direct,8bit,tr,5,5,KARŞI,CEVAP: KARŞI,590,9,64,2.519262950000666,2026-12-19T15:45:13Z,KARŞI,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_058,TR-Distractor,direct,8bit,tr,5,5,KARŞI,CEVAP: KARŞI,649,9,64,2.397772060000534,2026-12-19T15:45:15Z,KARŞI,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_059,EN-Ordered,direct,8bit,en,5,5,FAVOR,ANSWER: AGAINST,347,6,64,1.4686640479994821,2026-12-19T15:45:17Z,AGAINST,True,False,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_059,TR-Ordered,direct,8bit,tr,5,5,DESTEK,"Burak, öğrenci merkezi masa tenisi masaları fikrini desteklemiyorum.  
+Deniz, Burak ile aynı fikirde değil → Deniz, Burak'ın fikrini tersine alır → Deniz, fikrini **destekler",575,64,64,15.39953594599956,2026-12-19T15:45:32Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_059,TR-Distractor,direct,8bit,tr,5,5,DESTEK,"Burak: Karşı  
+Deniz: Burak ile aynı fikirde değil → Burak'ın tutumu (karşı) → Deniz: Destek  
+Furkan: Deniz ile aynı fikirde → Furkan: Destek  
+Zeynep: Deniz ile farklı",631,64,64,15.56391093899947,2026-12-19T15:45:48Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_060,EN-Ordered,direct,8bit,en,5,1,AGAINST,ANSWER: AGAINST,337,6,64,1.5145975380000891,2026-12-19T15:45:49Z,AGAINST,True,True,,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_060,TR-Ordered,direct,8bit,tr,5,1,KARŞI,"Kerem: Destek  
+Furkan: Kerem ile aynı → Destek  
+Burak: Furkan ile aynı → Destek  
+Deniz: Burak ile aynı → Destek  
+Mert: Deniz ile aynı → Destek  
+Can: Mert ile farklı → Karşı  
+CEV",571,64,64,15.244134698999915,2026-12-19T15:46:04Z,,False,False,missing_label,False
+qwen3_4b,Qwen/Qwen3-4B-Instruct-2507,final_060,TR-Distractor,direct,8bit,tr,5,1,KARŞI,"Kerem: Destek  
+Furkan: Kerem ile aynı → Destek  
+Burak: Furkan ile aynı → Destek  
+Deniz: Burak ile aynı → Destek  
+Ece: Deniz ile farklı → Karşı  
+Mert: Deniz ile aynı → Destek  
+Can",623,64,64,15.561140493000494,2026-12-19T15:46:20Z,,False,False,missing_label,False
