@@ -489,9 +489,16 @@ def test_en_ordered_prompt_structure_and_labels() -> None:
     assert text in user
     assert 'Topic: North Park bike lane' in user
     assert 'what is Burak\'s final stance toward the topic "North Park bike lane"?' in user
-    assert "Output exactly one of the following lines and nothing else:" in user
+    assert "Do NOT write explanations, reasoning steps, or extra sentences." in user
+    assert (
+        "Start immediately with a single line in this exact format: "
+        "`ANSWER: FAVOR` or `ANSWER: AGAINST`."
+    ) in user
     assert "ANSWER: FAVOR" in user
     assert "ANSWER: AGAINST" in user
+    # Direct mode must not ask for a reasoning trace.
+    assert "User -> Target" not in combined
+    assert "Briefly trace" not in combined
     for turkish_marker in ("CEVAP:", "DESTEK", "KARŞI", "Yalnızca"):
         assert turkish_marker not in combined
 
@@ -516,9 +523,17 @@ def test_turkish_prompt_structure_and_labels(condition: str) -> None:
     assert text in user
     assert "Konu: Kuzey Park bisiklet yolu" in user
     assert 'Burak kullanıcısının "Kuzey Park bisiklet yolu" konusuna yönelik nihai tutumu nedir?' in user
-    assert "Yalnızca aşağıdaki satırlardan birini ve başka hiçbir şey yazma:" in user
+    assert "Açıklama, adım veya ek cümle yazma." in user
+    assert (
+        "Yanıtın yalnızca tek bir satır olsun ve doğrudan şu biçimde başlasın: "
+        "`CEVAP: DESTEK` veya `CEVAP: KARŞI`."
+    ) in user
+    assert "Yanıtında `CEVAP:` ön ekini mutlaka kullan." in user
     assert "CEVAP: DESTEK" in user
     assert "CEVAP: KARŞI" in user
+    # Direct mode must not ask for a reasoning trace.
+    assert "Kullanıcı -> Hedef" not in combined
+    assert "kısaca izle" not in combined
     for english_marker in ("ANSWER:", "FAVOR", "AGAINST", "Output exactly"):
         assert english_marker not in combined
 
@@ -533,6 +548,80 @@ def test_turkish_conditions_share_identical_system_prompt() -> None:
     assert ordered[1] == distractor[1]
 
 
+def test_build_messages_defaults_to_direct_for_backwards_compatibility() -> None:
+    text = "Ali: Kuzey Park bisiklet yolu fikrini destekliyorum."
+    for condition in prompts.SUPPORTED_CONDITIONS:
+        four_arg = prompts.build_messages(
+            condition, text, "Kuzey Park bisiklet yolu", "Ali"
+        )
+        explicit = prompts.build_messages(
+            condition,
+            text,
+            "Kuzey Park bisiklet yolu",
+            "Ali",
+            prompt_mode="direct",
+        )
+        assert four_arg == explicit
+
+
+def test_cot_prompt_keeps_system_prompt_and_adds_structured_trace() -> None:
+    en_text = "Ali: I support the North Park bike lane."
+    en_direct = prompts.build_messages(
+        "EN-Ordered", en_text, "North Park bike lane", "Burak"
+    )
+    en_cot = prompts.build_messages(
+        "EN-Ordered", en_text, "North Park bike lane", "Burak", prompt_mode="cot"
+    )
+    assert en_cot[0] == en_direct[0]
+    assert en_cot[1]["content"] != en_direct[1]["content"]
+    en_system, en_user = en_cot[0]["content"], en_cot[1]["content"]
+    en_combined = en_system + "\n" + en_user
+    assert "User -> Target -> (+1/-1) -> Stance" in en_user
+    assert "Ignore side branches that do not lead to Burak." in en_user
+    assert "Do NOT write `ANSWER:` anywhere earlier." in en_user
+    assert (
+        "Finish with a single final line: `ANSWER: FAVOR` or `ANSWER: AGAINST`."
+    ) in en_user
+    assert "Do NOT write explanations, reasoning steps, or extra sentences." not in en_user
+    for turkish_marker in ("CEVAP:", "DESTEK", "KARŞI", "Kullanıcı -> Hedef"):
+        assert turkish_marker not in en_combined
+
+    tr_text = "Ali: Kuzey Park bisiklet yolu fikrini destekliyorum."
+    for condition in ("TR-Ordered", "TR-Distractor"):
+        tr_direct = prompts.build_messages(
+            condition, tr_text, "Kuzey Park bisiklet yolu", "Burak"
+        )
+        tr_cot = prompts.build_messages(
+            condition,
+            tr_text,
+            "Kuzey Park bisiklet yolu",
+            "Burak",
+            prompt_mode="cot",
+        )
+        assert tr_cot[0] == tr_direct[0]
+        assert tr_cot[1]["content"] != tr_direct[1]["content"]
+        tr_system, tr_user = tr_cot[0]["content"], tr_cot[1]["content"]
+        tr_combined = tr_system + "\n" + tr_user
+        assert "Kullanıcı -> Hedef -> (+1/-1) -> Tutum" in tr_user
+        assert (
+            "Burak kullanıcısına giden zincire ait olmayan yan dalları dikkate alma."
+            in tr_user
+        )
+        assert "Son satırdan önce hiçbir yerde `CEVAP:` yazma." in tr_user
+        assert (
+            "Yanıtı tek bir son satırla bitir: `CEVAP: DESTEK` veya `CEVAP: KARŞI`."
+            in tr_user
+        )
+        assert "Açıklama, adım veya ek cümle yazma." not in tr_user
+        for english_marker in (
+            "ANSWER:",
+            "FAVOR",
+            "AGAINST",
+            "User -> Target",
+        ):
+            assert english_marker not in tr_combined
+
+
 @pytest.mark.parametrize(
     "overrides",
     [
@@ -544,6 +633,9 @@ def test_turkish_conditions_share_identical_system_prompt() -> None:
         {"topic": ""},
         {"query_user": ""},
         {"query_user": None},
+        {"prompt_mode": ""},
+        {"prompt_mode": "chain"},
+        {"prompt_mode": None},
     ],
 )
 def test_build_messages_rejects_invalid_inputs(overrides: dict[str, Any]) -> None:
@@ -676,6 +768,104 @@ def test_scorer_rejects_unsupported_language() -> None:
         scorer.parse_prediction("CEVAP: DESTEK", "de")
     with pytest.raises(ValueError):
         scorer.parse_prediction("ANSWER: FAVOR", "")
+
+
+@pytest.mark.parametrize(
+    "lang, raw_text, expected_label",
+    [
+        (
+            "en",
+            "Ali -> - -> (+1) -> FAVOR\n"
+            "Burak -> Ali -> (-1) -> AGAINST\n"
+            "Selin -> Burak -> (+1) -> AGAINST\n"
+            "ANSWER: AGAINST",
+            "AGAINST",
+        ),
+        (
+            "tr",
+            "Ali -> - -> (+1) -> DESTEK\n"
+            "Burak -> Ali -> (-1) -> KARŞI\n"
+            "Selin -> Burak -> (+1) -> KARŞI\n"
+            "CEVAP: KARŞI",
+            "KARŞI",
+        ),
+        (
+            "en",
+            "User -> Target -> (+1/-1) -> Stance\n"
+            "Ali -> - -> (+1) -> FAVOR\n"
+            "Burak -> Ali -> (-1) -> AGAINST\n"
+            "The trace mentions both FAVOR and AGAINST as intermediate stances.\n"
+            "Final:\nANSWER: FAVOR",
+            "FAVOR",
+        ),
+        (
+            "tr",
+            "Kullanıcı -> Hedef -> (+1/-1) -> Tutum\n"
+            "Ali -> - -> (+1) -> DESTEK\n"
+            "Burak -> Ali -> (-1) -> KARŞI\n"
+            "CEVAP: DESTEK",
+            "DESTEK",
+        ),
+    ],
+)
+def test_scorer_parses_multiline_cot_with_intermediate_label_words(
+    lang: str, raw_text: str, expected_label: str
+) -> None:
+    assert scorer.parse_prediction(raw_text, lang) == {
+        "pred_label": expected_label,
+        "is_valid": True,
+        "error_reason": None,
+    }
+
+
+@pytest.mark.parametrize(
+    "lang, raw_text",
+    [
+        (
+            "en",
+            "Ali -> - -> (+1) -> FAVOR\n"
+            "Burak -> Ali -> (-1) -> AGAINST\n"
+            "ANSWER: FAVOR\n"
+            "ANSWER: AGAINST",
+        ),
+        (
+            "tr",
+            "Ali -> - -> (+1) -> DESTEK\n"
+            "Burak -> Ali -> (-1) -> KARŞI\n"
+            "CEVAP: DESTEK\n"
+            "CEVAP: KARŞI",
+        ),
+        (
+            "en",
+            "Ali -> - -> (+1) -> FAVOR\n"
+            "ANSWER: FAVOR\n"
+            "CEVAP: KARŞI",
+        ),
+    ],
+)
+def test_scorer_still_rejects_double_final_label_conflicts_in_cot(
+    lang: str, raw_text: str
+) -> None:
+    assert scorer.parse_prediction(raw_text, lang) == {
+        "pred_label": None,
+        "is_valid": False,
+        "error_reason": "conflicting_labels",
+    }
+
+
+def test_scorer_does_not_accept_bare_cot_words_without_final_prefix() -> None:
+    raw_tr = "Ali -> - -> (+1) -> DESTEK\nBurak -> Ali -> (-1) -> KARŞI\n"
+    assert scorer.parse_prediction(raw_tr, "tr") == {
+        "pred_label": None,
+        "is_valid": False,
+        "error_reason": "missing_label",
+    }
+    raw_en = "Ali -> - -> (+1) -> FAVOR\nBurak -> Ali -> (-1) -> AGAINST\n"
+    assert scorer.parse_prediction(raw_en, "en") == {
+        "pred_label": None,
+        "is_valid": False,
+        "error_reason": "missing_label",
+    }
 
 
 # ---------------------------------------------------------------------------
@@ -994,6 +1184,8 @@ def test_run_eval_model_registry_and_defaults() -> None:
         "model_key",
         "model_id",
         "condition",
+        "prompt_mode",
+        "quantization",
         "lang",
         "hops",
         "negation_count",
@@ -1005,6 +1197,10 @@ def test_run_eval_model_registry_and_defaults() -> None:
         "timestamp_utc",
         "max_new_tokens",
     )
+    assert run_eval.QUANTIZATION_CHOICES == ("4bit", "8bit", "fp16")
+    assert run_eval.PROMPT_MODE_CHOICES == ("direct", "cot")
+    assert run_eval.DEFAULT_QUANTIZATION == "8bit"
+    assert run_eval.DEFAULT_PROMPT_MODE == "direct"
 
 
 def test_run_eval_build_items_maps_locked_messages_and_metadata(
@@ -1040,6 +1236,43 @@ def test_run_eval_build_items_maps_locked_messages_and_metadata(
     assert case["tr_distractor"] != case["tr_ordered"]
 
 
+def test_run_eval_build_items_applies_direct_and_cot_prompt_modes(
+    pilot_cases: list[dict[str, Any]],
+) -> None:
+    direct_items = run_eval.build_eval_items(
+        pilot_cases[:1], ["EN-Ordered", "TR-Ordered"], prompt_mode="direct"
+    )
+    cot_items = run_eval.build_eval_items(
+        pilot_cases[:1], ["EN-Ordered", "TR-Ordered"], prompt_mode="cot"
+    )
+    assert len(direct_items) == len(cot_items) == 2
+    for direct_item, cot_item in zip(direct_items, cot_items):
+        assert direct_item["case_id"] == cot_item["case_id"]
+        assert direct_item["condition"] == cot_item["condition"]
+        assert direct_item["ground_truth"] == cot_item["ground_truth"]
+        direct_user = direct_item["messages"][1]["content"]
+        cot_user = cot_item["messages"][1]["content"]
+        assert direct_item["messages"][0] == cot_item["messages"][0]
+        assert direct_user != cot_user
+        if direct_item["condition"] == "EN-Ordered":
+            assert "User -> Target -> (+1/-1) -> Stance" in cot_user
+            assert "User -> Target" not in direct_user
+            assert "Do NOT write explanations, reasoning steps" in direct_user
+        else:
+            assert "Kullanıcı -> Hedef -> (+1/-1) -> Tutum" in cot_user
+            assert "Kullanıcı -> Hedef" not in direct_user
+            assert "Açıklama, adım veya ek cümle yazma." in direct_user
+
+
+def test_run_eval_build_items_rejects_invalid_prompt_mode(
+    pilot_cases: list[dict[str, Any]],
+) -> None:
+    with pytest.raises(ValueError):
+        run_eval.build_eval_items(
+            pilot_cases[:1], ["EN-Ordered"], prompt_mode="unknown"
+        )
+
+
 def test_run_eval_dry_run_all_models_needs_no_gpu_and_writes_no_outputs(
     tmp_path: Path, capsys: pytest.CaptureFixture[str]
 ) -> None:
@@ -1066,6 +1299,129 @@ def test_run_eval_dry_run_all_models_needs_no_gpu_and_writes_no_outputs(
     assert out_dir.is_dir()
     assert list(out_dir.iterdir()) == []
     assert not list(tmp_path.rglob("*.jsonl"))
+
+
+@pytest.mark.parametrize(
+    "quantization, prompt_mode, max_new_tokens",
+    [
+        ("8bit", "direct", 64),
+        ("8bit", "cot", 512),
+        ("4bit", "direct", 64),
+        ("fp16", "cot", 512),
+    ],
+)
+def test_run_eval_dry_run_accepts_quantization_and_prompt_mode(
+    tmp_path: Path,
+    capsys: pytest.CaptureFixture[str],
+    quantization: str,
+    prompt_mode: str,
+    max_new_tokens: int,
+) -> None:
+    out_dir = tmp_path / f"dry_{quantization}_{prompt_mode}"
+    rc = run_eval.main(
+        [
+            "--dataset",
+            str(PILOT_PATH),
+            "--model-key",
+            "qwen25_7b",
+            "--out-dir",
+            str(out_dir),
+            "--quantization",
+            quantization,
+            "--prompt-mode",
+            prompt_mode,
+            "--max-new-tokens",
+            str(max_new_tokens),
+            "--dry-run",
+        ]
+    )
+    assert rc == 0
+    output = capsys.readouterr().out
+    assert (
+        f"Run config: quantization={quantization} | prompt_mode={prompt_mode} "
+        f"| max_new_tokens={max_new_tokens}"
+    ) in output
+    assert (
+        f"quantization={quantization} prompt_mode={prompt_mode} "
+        "messages_validated=24 completed_skipped=0 pending=24"
+    ) in output
+    assert "no JSONL records written, no env_info.json written" in output
+    assert out_dir.is_dir()
+    assert list(out_dir.iterdir()) == []
+
+
+def test_run_eval_build_record_saves_run_config_and_rejects_invalid() -> None:
+    item = {
+        "case_id": "pilot_001",
+        "condition": "TR-Distractor",
+        "lang": "tr",
+        "hops": 3,
+        "negation_count": 1,
+        "ground_truth": "KARŞI",
+    }
+    record = run_eval.build_record(
+        item,
+        model_key="trendyol_7b",
+        model_id=run_eval.MODEL_REGISTRY["trendyol_7b"],
+        raw_output="CEVAP: KARŞI",
+        input_tokens=120,
+        output_tokens=3,
+        latency_sec=0.5,
+        max_new_tokens=512,
+        quantization="fp16",
+        prompt_mode="cot",
+    )
+    assert set(record) == set(run_eval.JSONL_RECORD_FIELDS)
+    assert record["quantization"] == "fp16"
+    assert record["prompt_mode"] == "cot"
+    assert record["raw_output"] == "CEVAP: KARŞI"
+    with pytest.raises(ValueError):
+        run_eval.build_record(
+            item,
+            model_key="qwen25_7b",
+            model_id=run_eval.MODEL_REGISTRY["qwen25_7b"],
+            raw_output="ANSWER: FAVOR",
+            input_tokens=100,
+            output_tokens=2,
+            latency_sec=0.1,
+            max_new_tokens=64,
+            quantization="int2",
+        )
+    with pytest.raises(ValueError):
+        run_eval.build_record(
+            item,
+            model_key="qwen25_7b",
+            model_id=run_eval.MODEL_REGISTRY["qwen25_7b"],
+            raw_output="ANSWER: FAVOR",
+            input_tokens=100,
+            output_tokens=2,
+            latency_sec=0.1,
+            max_new_tokens=64,
+            prompt_mode="reasoning",
+        )
+
+
+def test_run_eval_env_info_saves_quantization_and_prompt_mode(
+    tmp_path: Path,
+) -> None:
+    env_path = run_eval.update_env_info(
+        tmp_path,
+        ["qwen25_7b", "qwen3_4b"],
+        quantization="8bit",
+        prompt_mode="cot",
+    )
+    assert env_path == tmp_path / "env_info.json"
+    info = json.loads(env_path.read_text(encoding="utf-8"))
+    assert info["quantization"] == "8bit"
+    assert info["prompt_mode"] == "cot"
+    assert info["selected_model_keys"] == ["qwen25_7b", "qwen3_4b"]
+    assert info["selected_model_ids"] == {
+        "qwen25_7b": "Qwen/Qwen2.5-7B-Instruct",
+        "qwen3_4b": "Qwen/Qwen3-4B-Instruct-2507",
+    }
+    assert info["model_ids"] == run_eval.MODEL_REGISTRY
+    assert "python_version" in info
+    assert "updated_utc" in info
 
 
 def test_run_eval_dry_run_resume_skips_completed_pairs_without_mutation(
@@ -1195,6 +1551,8 @@ def test_run_eval_append_is_checkpointed_and_preserves_raw_output(
     assert record["ground_truth"] == "DESTEK"
     assert record["lang"] == "tr"
     assert record["hops"] == 3
+    assert record["quantization"] == "8bit"
+    assert record["prompt_mode"] == "direct"
     run_eval.append_jsonl_record(jsonl_path, record)
 
     lines = jsonl_path.read_text(encoding="utf-8").splitlines()
@@ -1278,17 +1636,36 @@ def test_colab_notebook_is_valid_json_and_has_required_sections() -> None:
         "drive.mount",
         "REPO_DIR",
         "DRIVE_OUT_DIR",
-        'RUN_MODE = "pilot"',
+        'RUN_MODE = "pilot_v2"',
+        'PROMPT_MODE = "direct"',
+        'QUANTIZATION = "8bit"',
         'MODELS = ["qwen25_7b", "trendyol_7b", "qwen3_4b"]',
         "MAX_NEW_TOKENS = 64",
+        "MAX_NEW_TOKENS = 512",
+        '"final"',
+        '"final_cot"',
+        "--quantization",
+        "--prompt-mode",
         "src",
         "run_eval.py",
         "scorer.parse_prediction",
         "INVALID",
         "latency",
         "accuracy",
+        "pred_distribution",
+        "mean_output_tokens",
+        '"truncated"',
+        "MAX_NEW_TOKENS",
     ):
         assert needle in combined, f"missing notebook content: {needle!r}"
+
+    # Cell 5 must not wrap display() in print(), which printed ``None``; the
+    # repository src path must be converted to str before sys.path insertion.
+    assert "print(display(" not in code
+    assert 'SRC_DIR = str(REPO_DIR / "src")' in code
+    assert "if SRC_DIR not in sys.path:" in code
+    assert "sys.path.insert(0, SRC_DIR)" in code
+    assert "output_tokens_value >= MAX_NEW_TOKENS" in code
 
     # Validate pure-Python syntax of cells without shell / IPython magics.
     import ast

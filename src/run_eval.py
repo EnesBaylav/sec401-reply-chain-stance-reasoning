@@ -1,11 +1,13 @@
-"""Crash-safe, resumable 4-bit inference runner for the SEC 401.2 benchmark.
+"""Crash-safe, resumable quantized inference runner for the SEC 401.2 benchmark.
 
 Typical Colab T4 usage::
 
     python src/run_eval.py \\
         --dataset data/pilot_8.json \\
         --model-key qwen25_7b \\
-        --out-dir /content/drive/MyDrive/sec4012_outputs/pilot
+        --quantization 8bit \\
+        --prompt-mode direct \\
+        --out-dir /content/drive/MyDrive/sec4012_outputs/pilot_v2
 
 Use ``--dry-run`` to validate dataset loading, locked prompt construction,
 resume state, and output paths without importing torch/transformers or
@@ -54,11 +56,18 @@ CONDITION_LANG: dict[str, str] = {
     "TR-Distractor": "tr",
 }
 
+QUANTIZATION_CHOICES: tuple[str, ...] = ("4bit", "8bit", "fp16")
+PROMPT_MODE_CHOICES: tuple[str, ...] = prompts.SUPPORTED_PROMPT_MODES
+DEFAULT_QUANTIZATION = "8bit"
+DEFAULT_PROMPT_MODE = "direct"
+
 JSONL_RECORD_FIELDS: tuple[str, ...] = (
     "case_id",
     "model_key",
     "model_id",
     "condition",
+    "prompt_mode",
+    "quantization",
     "lang",
     "hops",
     "negation_count",
@@ -199,9 +208,16 @@ def _condition_spec(case: dict[str, Any], condition: str) -> dict[str, str]:
 
 
 def build_eval_items(
-    cases: list[dict[str, Any]], conditions: list[str] | tuple[str, ...]
+    cases: list[dict[str, Any]],
+    conditions: list[str] | tuple[str, ...],
+    prompt_mode: str = DEFAULT_PROMPT_MODE,
 ) -> list[dict[str, Any]]:
     """Build one locked, model-independent work item per (case, condition)."""
+    if prompt_mode not in PROMPT_MODE_CHOICES:
+        raise ValueError(
+            f"prompt_mode must be one of {PROMPT_MODE_CHOICES}, "
+            f"got {prompt_mode!r}"
+        )
     normalized_conditions = normalize_conditions(list(conditions))
     items: list[dict[str, Any]] = []
     for case in cases:
@@ -212,6 +228,7 @@ def build_eval_items(
                 spec["text"],
                 spec["topic"],
                 case["query_user"],
+                prompt_mode=prompt_mode,
             )
             if [message["role"] for message in messages] != ["system", "user"]:
                 raise ValueError(
@@ -314,13 +331,27 @@ def build_record(
     output_tokens: int,
     latency_sec: float,
     max_new_tokens: int,
+    quantization: str = DEFAULT_QUANTIZATION,
+    prompt_mode: str = DEFAULT_PROMPT_MODE,
 ) -> dict[str, Any]:
     """Build one raw-result record without modifying ``raw_output``."""
+    if quantization not in QUANTIZATION_CHOICES:
+        raise ValueError(
+            f"quantization must be one of {QUANTIZATION_CHOICES}, "
+            f"got {quantization!r}"
+        )
+    if prompt_mode not in PROMPT_MODE_CHOICES:
+        raise ValueError(
+            f"prompt_mode must be one of {PROMPT_MODE_CHOICES}, "
+            f"got {prompt_mode!r}"
+        )
     return {
         "case_id": item["case_id"],
         "model_key": model_key,
         "model_id": model_id,
         "condition": item["condition"],
+        "prompt_mode": prompt_mode,
+        "quantization": quantization,
         "lang": item["lang"],
         "hops": item["hops"],
         "negation_count": item["negation_count"],
@@ -365,8 +396,24 @@ def _package_version(distribution: str) -> str | None:
         return None
 
 
-def collect_env_info(selected_model_keys: list[str]) -> dict[str, Any]:
-    """Collect runtime versions, CUDA device details, and exact model IDs."""
+def collect_env_info(
+    selected_model_keys: list[str],
+    *,
+    quantization: str = DEFAULT_QUANTIZATION,
+    prompt_mode: str = DEFAULT_PROMPT_MODE,
+) -> dict[str, Any]:
+    """Collect runtime versions, CUDA device details, exact model IDs, and run config."""
+    if quantization not in QUANTIZATION_CHOICES:
+        raise ValueError(
+            f"quantization must be one of {QUANTIZATION_CHOICES}, "
+            f"got {quantization!r}"
+        )
+    if prompt_mode not in PROMPT_MODE_CHOICES:
+        raise ValueError(
+            f"prompt_mode must be one of {PROMPT_MODE_CHOICES}, "
+            f"got {prompt_mode!r}"
+        )
+
     torch_version = _package_version("torch")
     cuda_version: str | None = None
     gpu_name: str | None = None
@@ -390,6 +437,8 @@ def collect_env_info(selected_model_keys: list[str]) -> dict[str, Any]:
         "accelerate_version": _package_version("accelerate"),
         "cuda_version": cuda_version,
         "gpu_name": gpu_name,
+        "quantization": quantization,
+        "prompt_mode": prompt_mode,
         "model_ids": dict(MODEL_REGISTRY),
         "selected_model_keys": list(selected_model_keys),
         "selected_model_ids": {
@@ -399,7 +448,13 @@ def collect_env_info(selected_model_keys: list[str]) -> dict[str, Any]:
     }
 
 
-def update_env_info(out_dir: Path, model_keys: list[str]) -> Path:
+def update_env_info(
+    out_dir: Path,
+    model_keys: list[str],
+    *,
+    quantization: str = DEFAULT_QUANTIZATION,
+    prompt_mode: str = DEFAULT_PROMPT_MODE,
+) -> Path:
     """Write/update ``env_info.json`` atomically inside ``out_dir``."""
     out_dir = Path(out_dir)
     env_path = out_dir / "env_info.json"
@@ -411,7 +466,13 @@ def update_env_info(out_dir: Path, model_keys: list[str]) -> Path:
                 existing = loaded
         except (OSError, json.JSONDecodeError):
             existing = {}
-    existing.update(collect_env_info(model_keys))
+    existing.update(
+        collect_env_info(
+            model_keys,
+            quantization=quantization,
+            prompt_mode=prompt_mode,
+        )
+    )
 
     tmp_path = out_dir / ".env_info.json.tmp"
     content = json.dumps(existing, ensure_ascii=False, indent=2) + "\n"
@@ -554,6 +615,8 @@ def run_model(
     out_dir: Path,
     max_new_tokens: int = 64,
     *,
+    quantization: str = DEFAULT_QUANTIZATION,
+    prompt_mode: str = DEFAULT_PROMPT_MODE,
     dry_run: bool = False,
 ) -> dict[str, Any]:
     """Run or dry-run one model, appending checkpointed records as it goes."""
@@ -563,6 +626,16 @@ def run_model(
         raise ValueError(f"max_new_tokens must be an integer, got {max_new_tokens!r}")
     if max_new_tokens <= 0:
         raise ValueError("max_new_tokens must be positive")
+    if quantization not in QUANTIZATION_CHOICES:
+        raise ValueError(
+            f"quantization must be one of {QUANTIZATION_CHOICES}, "
+            f"got {quantization!r}"
+        )
+    if prompt_mode not in PROMPT_MODE_CHOICES:
+        raise ValueError(
+            f"prompt_mode must be one of {PROMPT_MODE_CHOICES}, "
+            f"got {prompt_mode!r}"
+        )
 
     out_dir = Path(out_dir)
     model_id = MODEL_REGISTRY[model_key]
@@ -576,6 +649,7 @@ def run_model(
     if dry_run:
         print(
             f"[dry-run] model_key={model_key} model_id={model_id} "
+            f"quantization={quantization} prompt_mode={prompt_mode} "
             f"messages_validated={len(items)} completed_skipped={skipped} "
             f"pending={len(pending)} output={jsonl_path} "
             f"env_info={out_dir / 'env_info.json'}"
@@ -583,6 +657,8 @@ def run_model(
         return {
             "model_key": model_key,
             "model_id": model_id,
+            "quantization": quantization,
+            "prompt_mode": prompt_mode,
             "validated": len(items),
             "skipped": skipped,
             "pending": len(pending),
@@ -610,18 +686,36 @@ def run_model(
     tokenizer = None
     generated_count = 0
     try:
-        bnb_config = BitsAndBytesConfig(
-            load_in_4bit=True,
-            bnb_4bit_quant_type="nf4",
-            bnb_4bit_use_double_quant=True,
-            bnb_4bit_compute_dtype=torch.float16,
-        )
+        if quantization == "4bit":
+            bnb_config = BitsAndBytesConfig(
+                load_in_4bit=True,
+                bnb_4bit_quant_type="nf4",
+                bnb_4bit_use_double_quant=True,
+                bnb_4bit_compute_dtype=torch.float16,
+            )
+            model = AutoModelForCausalLM.from_pretrained(
+                model_id,
+                quantization_config=bnb_config,
+                device_map="auto",
+            )
+        elif quantization == "8bit":
+            bnb_config = BitsAndBytesConfig(load_in_8bit=True)
+            model = AutoModelForCausalLM.from_pretrained(
+                model_id,
+                quantization_config=bnb_config,
+                device_map="auto",
+            )
+        elif quantization == "fp16":
+            # Unquantized half-precision load; ``dtype`` replaces deprecated
+            # ``torch_dtype`` in transformers>=4.56.
+            model = AutoModelForCausalLM.from_pretrained(
+                model_id,
+                dtype=torch.float16,
+                device_map="auto",
+            )
+        else:  # pragma: no cover - validated above
+            raise ValueError(f"unsupported quantization: {quantization!r}")
         tokenizer = AutoTokenizer.from_pretrained(model_id)
-        model = AutoModelForCausalLM.from_pretrained(
-            model_id,
-            quantization_config=bnb_config,
-            device_map="auto",
-        )
         if tokenizer.pad_token_id is None:
             if tokenizer.eos_token_id is None:
                 raise RuntimeError(f"tokenizer for {model_id} has no eos_token_id")
@@ -640,7 +734,8 @@ def run_model(
             model.eval()
 
         print(
-            f"[{model_key}] model_id={model_id} pending={len(pending)} "
+            f"[{model_key}] model_id={model_id} quantization={quantization} "
+            f"prompt_mode={prompt_mode} pending={len(pending)} "
             f"skipped={skipped}"
         )
         for position, item in enumerate(pending, start=1):
@@ -683,6 +778,8 @@ def run_model(
                 output_tokens=output_tokens,
                 latency_sec=latency_sec,
                 max_new_tokens=max_new_tokens,
+                quantization=quantization,
+                prompt_mode=prompt_mode,
             )
             append_jsonl_record(jsonl_path, record)
             generated_count += 1
@@ -718,7 +815,7 @@ def run_model(
 def build_parser() -> argparse.ArgumentParser:
     parser = argparse.ArgumentParser(
         description=(
-            "Run crash-safe 4-bit evaluation for the reply-chain benchmark."
+            "Run crash-safe quantized evaluation for the reply-chain benchmark."
         )
     )
     parser.add_argument(
@@ -755,6 +852,25 @@ def build_parser() -> argparse.ArgumentParser:
         ),
     )
     parser.add_argument(
+        "--quantization",
+        choices=list(QUANTIZATION_CHOICES),
+        default=DEFAULT_QUANTIZATION,
+        help=(
+            "Model loading precision: 4bit (NF4), 8bit (bitsandbytes), or fp16 "
+            f"(default: {DEFAULT_QUANTIZATION})"
+        ),
+    )
+    parser.add_argument(
+        "--prompt-mode",
+        choices=list(PROMPT_MODE_CHOICES),
+        default=DEFAULT_PROMPT_MODE,
+        help=(
+            "Prompting mode: direct (single final label, main experiment) or "
+            f"cot (brief signed-chain trace, optional extension) "
+            f"(default: {DEFAULT_PROMPT_MODE})"
+        ),
+    )
+    parser.add_argument(
         "--dry-run",
         action="store_true",
         help=(
@@ -781,7 +897,9 @@ def main(argv: list[str] | None = None) -> int:
     try:
         conditions = normalize_conditions(args.conditions)
         cases = load_dataset_cases(args.dataset)
-        items = build_eval_items(cases, conditions)
+        items = build_eval_items(
+            cases, conditions, prompt_mode=args.prompt_mode
+        )
         prepare_output_dir(args.out_dir)
     except (ValueError, OSError) as exc:
         parser.error(str(exc))
@@ -789,6 +907,11 @@ def main(argv: list[str] | None = None) -> int:
     print(
         f"Dataset: {args.dataset} | cases={len(cases)} | "
         f"conditions={len(conditions)} | planned_prompts={len(items)}"
+    )
+    print(
+        f"Run config: quantization={args.quantization} | "
+        f"prompt_mode={args.prompt_mode} | "
+        f"max_new_tokens={args.max_new_tokens}"
     )
 
     if args.dry_run:
@@ -803,6 +926,8 @@ def main(argv: list[str] | None = None) -> int:
                     items,
                     args.out_dir,
                     args.max_new_tokens,
+                    quantization=args.quantization,
+                    prompt_mode=args.prompt_mode,
                     dry_run=True,
                 )
             except ValueError as exc:
@@ -814,7 +939,12 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     try:
-        env_path = update_env_info(args.out_dir, model_keys)
+        env_path = update_env_info(
+            args.out_dir,
+            model_keys,
+            quantization=args.quantization,
+            prompt_mode=args.prompt_mode,
+        )
     except OSError as exc:
         parser.error(f"could not write env_info.json: {exc}")
     print(f"Environment info: {env_path}")
@@ -826,6 +956,8 @@ def main(argv: list[str] | None = None) -> int:
                 items,
                 args.out_dir,
                 args.max_new_tokens,
+                quantization=args.quantization,
+                prompt_mode=args.prompt_mode,
                 dry_run=False,
             )
         except RuntimeError as exc:

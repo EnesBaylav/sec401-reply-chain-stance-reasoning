@@ -71,6 +71,12 @@ The 8-case pilot is built first and kept separate from the final test set. It co
 
 Prompt wording and generation rules may be corrected during the pilot. Once finalized, the test set is generated and locked, and prompts are not changed again. Pilot cases never enter the 60-case test set.
 
+### Pilot Adjustments (Pre-Lock Log)
+
+- **Quantization (4-bit NF4 → 8-bit):** The first pilot run used 4-bit NF4 quantization, but its outputs showed precision-related spelling corruption. The refined pilot therefore switches to uniform **8-bit** loading (`--quantization 8bit`) across all three models on the T4; `4bit` remains selectable only to reproduce the original pilot, and `fp16` is available (and fits on a T4 for `qwen3_4b`). The original `pilot/` outputs are preserved as an audit trail, and refined runs write to separate output folders (`pilot_v2/`, `final/`, `final_cot/`).
+- **Tightened `direct` prompt:** The main experiment now explicitly requires a single immediate final line (`ANSWER: FAVOR` / `ANSWER: AGAINST` in English; `CEVAP: DESTEK` / `CEVAP: KARŞI` in Turkish, with the mandatory `CEVAP:` prefix) and forbids explanations, reasoning steps, or extra sentences. This removes the pilot's unfair asymmetry between English chain-of-thought and Turkish direct answering.
+- **Planned `cot` extension:** The optional Further Investigation is implemented as an opt-in structured signed-chain trace (`User -> Target -> (+1/-1) -> Stance` / `Kullanıcı -> Hedef -> (+1/-1) -> Tutum`) followed by a single final label line on the same locked 60 cases. The strict scorer is unchanged.
+
 ### 5.2 Locked test set (60 base cases; 180 prompts per model)
 
 The test set has 20 cases at each hop depth and is strictly 50% / 50% by final label. Each hop-depth bucket is also balanced 10/10 so that hop depth is not confounded with label.
@@ -86,7 +92,7 @@ The majority-class baseline is therefore **50.0%** overall and at every hop dept
 
 ## 6. Models and Fixed Inference Settings
 
-All core experiments run on a **Google Colab T4 GPU** with **4-bit NF4 quantization** (`bitsandbytes`).
+All core experiments run on a **Google Colab T4 GPU** with uniform **8-bit quantization** (`bitsandbytes`) by default after the pre-lock pilot adjustment (4-bit NF4 and `fp16` remain selectable; see *Pilot Adjustments* above).
 
 | Role | Model (Hugging Face ID) | Rationale |
 |---|---|---|
@@ -97,7 +103,7 @@ All core experiments run on a **Google Colab T4 GPU** with **4-bit NF4 quantizat
 Fixed protocol:
 
 - Same locked prompts, label protocol, and decoding settings for every model; no task-specific fine-tuning.
-- Deterministic decoding: `do_sample=False`; fixed `max_new_tokens=64`.
+- Deterministic decoding: `do_sample=False`; fixed `max_new_tokens=64` for `direct` (`512` for the optional `cot` extension).
 - Prompts are unchanged after the pilot. No re-prompting, answer repair, or selective reruns.
 - Record for reproducibility: model revision, tokenizer/chat-template version, resolved package versions, quantization configuration, and raw outputs.
 
@@ -137,14 +143,14 @@ This extension is secondary and does not replace the core comparison. For every 
 
 - **Reproducibility:** deterministic solver, fixed templates for case generation, recorded model revisions and package versions, fixed decoding settings, unit-tested scorer, and scripts that regenerate every table/figure from raw JSONL logs.
 - **Integrity:** pilot data are separate from test data; after the pilot, the test set and prompts are locked. No test-set tuning, manual answer edits, or unreported reruns. The optional extension is reported separately and includes regressions.
-- **Limitations:** synthetic neutral threads simplify real discussion discourse; 60 cases per condition limits statistical precision for subgroup comparisons; only three models and one core prompt per condition are used; 4-bit quantization may slightly affect outputs; and the Trendyol vs. Qwen2.5 comparison may also reflect training-data and chat-template differences, not language adaptation alone.
+- **Limitations:** synthetic neutral threads simplify real discussion discourse; 60 cases per condition limits statistical precision for subgroup comparisons; only three models and one core prompt per condition are used; quantized loading may slightly affect outputs; and the Trendyol vs. Qwen2.5 comparison may also reflect training-data and chat-template differences, not language adaptation alone.
 
 ## 10. Two-Person Role Split
 
 | Member | Primary responsibilities |
 |---|---|
 | **Enes Baylav** | Case generator and lock/balance checks, deterministic signed-graph solver, automatic regex scorer, and unit tests (`tests/`). |
-| **Ertuğrul Kızıl** | Colab T4 4-bit NF4 inference pipeline, prompt assembly, deterministic decoding configuration, raw JSONL logging, and the optional signed-chain-table runner. |
+| **Ertuğrul Kızıl** | Colab T4 quantized inference pipeline (8-bit default; 4-bit/fp16 selectable), prompt assembly (`direct`/`cot`), deterministic decoding configuration, raw JSONL logging, and the optional signed-chain-table runner. |
 | **Both (shared)** | Pilot review and prompt freeze, scoring audit, case-level flip and categorized error analysis, tables/figures, README report, video presentation, and AI assistant disclosure. |
 
 ## 11. Submission Checklist
