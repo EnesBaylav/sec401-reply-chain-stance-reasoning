@@ -1,0 +1,11 @@
+# Minimal runtime and evaluation dependencies for the locked SEC 401.2 project.
+# Target runtime: Google Colab T4 GPU (CUDA). Record exact resolved versions in the final logs/report.
+pytest
+pandas
+matplotlib
+seaborn
+numpy
+transformers>=4.51.0
+accelerate
+bitsandbytes
+torch
