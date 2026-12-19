@@ -1,0 +1,23 @@
+{
+  "python_version": "3.13.18",
+  "torch_version": "2.14.1+cu130",
+  "transformers_version": "5.27.1",
+  "bitsandbytes_version": "0.51.0",
+  "accelerate_version": "1.16.0",
+  "cuda_version": "13.0",
+  "gpu_name": "Tesla T4",
+  "quantization": "8bit",
+  "prompt_mode": "cot",
+  "model_ids": {
+    "qwen25_7b": "Qwen/Qwen2.5-7B-Instruct",
+    "trendyol_7b": "Trendyol/Trendyol-LLM-7B-chat-v4.1.0",
+    "qwen3_4b": "Qwen/Qwen3-4B-Instruct-2507"
+  },
+  "selected_model_keys": [
+    "qwen3_4b"
+  ],
+  "selected_model_ids": {
+    "qwen3_4b": "Qwen/Qwen3-4B-Instruct-2507"
+  },
+  "updated_utc": "2026-12-19T21:43:54Z"
+}

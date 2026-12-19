@@ -1,0 +1,10 @@
+model_key,condition,total,direct_accuracy_pct,cot_accuracy_pct,delta_acc_pp,direct_invalid,cot_invalid,delta_invalid
+qwen25_7b,EN-Ordered,60,48.3333,50.0,1.6667,0,14,14
+qwen25_7b,TR-Ordered,60,46.6667,51.6667,5.0,0,0,0
+qwen25_7b,TR-Distractor,60,48.3333,46.6667,-1.6666,0,0,0
+trendyol_7b,EN-Ordered,60,31.6667,18.3333,-13.3334,20,38,18
+trendyol_7b,TR-Ordered,60,45.0,0.0,-45.0,10,58,48
+trendyol_7b,TR-Distractor,60,36.6667,1.6667,-35.0,12,57,45
+qwen3_4b,EN-Ordered,60,40.0,40.0,0.0,11,31,20
+qwen3_4b,TR-Ordered,60,11.6667,60.0,48.3333,46,0,-46
+qwen3_4b,TR-Distractor,60,13.3333,55.0,41.6667,48,0,-48
