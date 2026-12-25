@@ -1,0 +1,12 @@
+cff-version: 1.2.0
+message: "If you use this benchmark, code, or evaluation logs in your research, please cite it as below."
+type: software
+title: "Multi-Hop Target-Stance Reasoning in Reply Chains: A Controlled Turkish-English LLM Evaluation"
+authors:
+  - family-names: "Baylav"
+    given-names: "Enes"
+  - family-names: "Kızıl"
+    given-names: "Ertuğrul"
+year: 2026
+license: MIT
+repository-code: "https://github.com/EnesBaylav/sec401-reply-chain-stance-reasoning"

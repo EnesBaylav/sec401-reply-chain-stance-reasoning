@@ -1,5 +1,7 @@
 # Multi-Hop Target-Stance Reasoning in Reply Chains: A Controlled Turkish–English LLM Evaluation
 
+[![CI](https://github.com/EnesBaylav/sec401-reply-chain-stance-reasoning/actions/workflows/ci.yml/badge.svg)](https://github.com/EnesBaylav/sec401-reply-chain-stance-reasoning/actions/workflows/ci.yml) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/EnesBaylav/sec401-reply-chain-stance-reasoning/blob/main/notebooks/run_colab_eval.ipynb) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+
 **Course:** SEC 401.2 Artificial Intelligence — ALKU Department of Computer Engineering (Option 4: Independent Research Project)  
 **Group Members:** Enes Baylav, Ertuğrul Kızıl  
 **Presentation Video:** [Watch 5–10 min presentation video](VIDEO_LINK_HERE) *(Video files such as `*.mp4`, `*.mov`, `*.mkv`, and `*.avi` are excluded from GitHub via `.gitignore`.)*
@@ -399,7 +401,12 @@ Reporting both improvements and regressions reveals three starkly different regi
 
 ```text
 .
+├── .github/
+│   └── workflows/
+│       └── ci.yml                                   # GitHub Actions CI (CPU-only pytest)
 ├── README.md                                        # Final paper-style report (this file)
+├── LICENSE                                          # MIT License
+├── CITATION.cff                                     # Machine-readable citation metadata (CFF 1.2.0)
 ├── requirements.txt                                 # Python dependencies
 ├── data/
 │   ├── pilot_8.json                                 # Separate 8-case pre-lock pilot (seed=42)
