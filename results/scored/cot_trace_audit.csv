@@ -1,0 +1,10 @@
+model_key,condition,format_or_typo_only_correct_label,incomplete_or_single_line_trace,root_polarity_error,intermediate_sign_propagation_error,other_cot_error,total_incorrect
+qwen25_7b,EN-Ordered,5,7,5,11,2,30
+qwen25_7b,TR-Ordered,0,0,6,23,0,29
+qwen25_7b,TR-Distractor,0,0,9,23,0,32
+trendyol_7b,EN-Ordered,0,37,4,7,1,49
+trendyol_7b,TR-Ordered,24,21,2,5,8,60
+trendyol_7b,TR-Distractor,21,19,2,10,7,59
+qwen3_4b,EN-Ordered,26,0,0,10,0,36
+qwen3_4b,TR-Ordered,0,0,4,20,0,24
+qwen3_4b,TR-Distractor,0,0,0,27,0,27

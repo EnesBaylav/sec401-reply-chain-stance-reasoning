@@ -38,8 +38,9 @@ matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402
 
 try:  # Package import (e.g. ``from src import analyze_results``)
-    from . import scorer
+    from . import diagnostics, scorer
 except ImportError:  # Direct CLI execution: ``python src/analyze_results.py``
+    import diagnostics  # type: ignore[no-redef]
     import scorer  # type: ignore[no-redef]
 
 EXPECTED_MODELS: tuple[str, ...] = ("qwen25_7b", "trendyol_7b", "qwen3_4b")
@@ -1702,9 +1703,13 @@ def run_analysis(
         flip_summary_df, figures_path / "fig4_condition_flips.png"
     )
 
+    cot_records: list[dict[str, Any]] | None = None
     cot_comparison_path: Path | None = None
     fig5_path: Path | None = None
     cot_comparison_df: pd.DataFrame | None = None
+    cot_trace_audit_csv_path: Path | None = None
+    cot_trace_audit_md_path: Path | None = None
+    cot_trace_audit_df: pd.DataFrame | None = None
     if cot_dir is not None:
         cot_path = Path(cot_dir)
         if _cot_directory_has_jsonl(cot_path):
@@ -1724,11 +1729,60 @@ def run_analysis(
                 cot_comparison_df,
                 figures_path / "fig5_direct_vs_cot.png",
             )
+            cot_trace_audit_df, cot_audit_examples = (
+                diagnostics.build_cot_trace_audit(cot_records, dataset_cases)
+            )
+            cot_trace_audit_csv_path = _write_csv(
+                cot_trace_audit_df,
+                scored_path / "cot_trace_audit.csv",
+                diagnostics.COT_AUDIT_COLUMNS,
+            )
+            cot_trace_audit_md_path = diagnostics.write_cot_trace_audit_markdown(
+                cot_trace_audit_df,
+                cot_audit_examples,
+                scored_path / "cot_trace_audit.md",
+            )
         else:
             _warn(
                 f"CoT directory is empty or missing; skipping Direct vs CoT "
                 f"comparison: {cot_path}"
             )
+
+    wilson_ci_df = diagnostics.build_wilson_ci_dataframe(
+        scored_records, cot_records=cot_records
+    )
+    wilson_ci_path = _write_csv(
+        wilson_ci_df,
+        scored_path / "wilson_ci_summary.csv",
+        diagnostics.WILSON_CI_COLUMNS,
+    )
+    statistical_tests_df = diagnostics.build_statistical_tests_dataframe(
+        scored_records, case_ids=case_ids, cot_records=cot_records
+    )
+    statistical_tests_csv_path = _write_csv(
+        statistical_tests_df,
+        scored_path / "statistical_tests.csv",
+        diagnostics.STATISTICAL_TEST_COLUMNS,
+    )
+    statistical_tests_md_path = diagnostics.write_statistical_tests_markdown(
+        wilson_ci_df,
+        statistical_tests_df,
+        scored_path / "statistical_tests.md",
+    )
+    format_diagnostic_df = diagnostics.build_format_diagnostic_dataframe(
+        scored_records, cot_records=cot_records
+    )
+    format_diagnostic_path = _write_csv(
+        format_diagnostic_df,
+        scored_path / "format_vs_reasoning_diagnostic.csv",
+        diagnostics.FORMAT_DIAGNOSTIC_COLUMNS,
+    )
+    fig6_path = diagnostics.plot_ci_and_significance(
+        wilson_ci_df,
+        statistical_tests_df,
+        figures_path / "fig6_ci_and_significance.png",
+        baseline_pct=baseline_pct,
+    )
 
     return {
         "scored_records_path": scored_csv_path,
@@ -1738,12 +1792,19 @@ def run_analysis(
         "flip_summary_path": flip_summary_path,
         "case_flips_path": case_flips_path,
         "error_markdown_path": error_markdown_path,
+        "wilson_ci_path": wilson_ci_path,
+        "statistical_tests_csv_path": statistical_tests_csv_path,
+        "statistical_tests_md_path": statistical_tests_md_path,
+        "format_diagnostic_path": format_diagnostic_path,
+        "cot_trace_audit_csv_path": cot_trace_audit_csv_path,
+        "cot_trace_audit_md_path": cot_trace_audit_md_path,
         "fig1_path": fig1_path,
         "fig2_path": fig2_path,
         "fig3_path": fig3_path,
         "fig4_path": fig4_path,
         "cot_comparison_path": cot_comparison_path,
         "fig5_path": fig5_path,
+        "fig6_path": fig6_path,
         "scored_records": scored_df,
         "summary": summary_df,
         "breakdown": breakdown_df,
@@ -1751,6 +1812,10 @@ def run_analysis(
         "case_flips": case_flips_df,
         "error_counts": error_counts_df,
         "cot_comparison": cot_comparison_df,
+        "wilson_ci": wilson_ci_df,
+        "statistical_tests": statistical_tests_df,
+        "format_diagnostic": format_diagnostic_df,
+        "cot_trace_audit": cot_trace_audit_df,
     }
 
 
@@ -1821,12 +1886,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         "flip_summary_path",
         "case_flips_path",
         "error_markdown_path",
+        "wilson_ci_path",
+        "statistical_tests_csv_path",
+        "statistical_tests_md_path",
+        "format_diagnostic_path",
+        "cot_trace_audit_csv_path",
+        "cot_trace_audit_md_path",
         "fig1_path",
         "fig2_path",
         "fig3_path",
         "fig4_path",
         "cot_comparison_path",
         "fig5_path",
+        "fig6_path",
     ):
         value = result.get(key)
         if value is not None:

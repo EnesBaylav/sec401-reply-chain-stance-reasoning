@@ -364,6 +364,20 @@ Reporting both improvements and regressions reveals three starkly different regi
        Selin kullanıcısının nihai tutumu: KARŞI
        ```
 
+### 6.4 Statistical Significance & Format-vs-Reasoning Diagnostics
+
+To quantify uncertainty at $n = 60$ and separate lexical format compliance from underlying relational reasoning, `src/diagnostics.py` computes two-sided **95% Wilson score confidence intervals** (`results/scored/wilson_ci_summary.csv`), **exact two-sided McNemar tests** (`results/scored/statistical_tests.csv`, `results/scored/statistical_tests.md`), a **secondary format-vs-reasoning diagnostic** (`results/scored/format_vs_reasoning_diagnostic.csv`), and a **5-bucket step-level CoT trace audit** (`results/scored/cot_trace_audit.csv`, `results/scored/cot_trace_audit.md`). All primary accuracies remain strictly unchanged (`src/scorer.py`).
+
+![Statistical rigor: 95% Wilson CIs and Exact Two-Sided McNemar Tests](results/figures/fig6_ci_and_significance.png)
+
+- **Exact McNemar Significance (`results/scored/statistical_tests.md`):**
+  - *Direct → CoT shifts:* Four Turkish transitions are highly significant (`***`, $p < 0.001$): `qwen3_4b` improves `+48.3 pp` in `TR-Ordered` (`11.7%` [95% CI: `5.8%–22.2%`] → `60.0%` [`47.4%–71.4%`], `30 I→C` vs. `1 C→I`, $p < 0.000001$) and `+41.7 pp` in `TR-Distractor` (`13.3%` [`6.9%–24.2%`] → `55.0%` [`42.5%–66.9%`], `28 I→C` vs. `3 C→I`, $p = 0.000005$), whereas `trendyol_7b` regresses `−45.0 pp` in `TR-Ordered` (`27 C→I` vs. `0 I→C`, $p < 0.000001$) and `−35.0 pp` in `TR-Distractor` (`21 C→I` vs. `0 I→C`, $p = 0.000001$). All three `qwen25_7b` Direct → CoT shifts (`+1.7`, `+5.0`, `−1.7 pp`) are non-significant (`ns`, $p \ge 0.629$).
+  - *Condition shifts:* Under `direct`, only `qwen3_4b` `EN-Ordered → TR-Ordered` (`−28.3 pp`, $p = 0.000221$, `***`) is significant; `trendyol_7b`'s `TR-Ordered → TR-Distractor` drop (`−8.3 pp`, `6 C→I` vs. `1 I→C`, $p = 0.125$) is directionally consistent but `ns` at $n = 60$. Under `cot`, `EN-Ordered → TR-Ordered` is significant for both `trendyol_7b` (`−18.3 pp`, $p = 0.000977$, `***`) and `qwen3_4b` (`+20.0 pp`, $p = 0.016901$, `*`).
+- **Secondary Format-vs-Reasoning Diagnostic (`results/scored/format_vs_reasoning_diagnostic.csv`):**
+  - Applying narrow recovery rules *strictly as a secondary diagnostic* (never altering primary scores) reveals dramatic format penalties: in `cot` `EN-Ordered`, `qwen3_4b` jumps from `40.0%` strict to **`83.3%`** relaxed (`+43.3 pp` format penalty, `26` recovered correct, `0` still invalid), confirming strong English CoT reasoning masked by `ANSWER: FAVER` spelling drift. Conversely, recovering `trendyol_7b`'s missing `CEVAP:` prefixes in Turkish CoT lifts it from `0.0% → 40.0%` (`+40.0 pp` penalty, `TR-Ordered`) and `1.7% → 36.7%` (`+35.0 pp` penalty, `TR-Distractor`), yet it still remains below the `50.0%` baseline. In `direct` `EN-Ordered`, `trendyol_7b` incurs a `+15.0 pp` penalty (`31.7% → 46.7%`, `9` recovered from `ANSAYIN:`/`ANSAY:`), and `qwen25_7b` `EN-Ordered` CoT incurs `+8.3 pp` (`50.0% → 58.3%`, `5` recovered from `ANSWER: FOR`).
+- **Step-Level CoT Trace Audit (`results/scored/cot_trace_audit.md`):**
+  - Partitioning all `346` strict-incorrect CoT outputs across 5 mutually exclusive buckets yields: `intermediate_sign_propagation_error` (`136`), `incomplete_or_single_line_trace` (`84`), `format_or_typo_only_correct_label` (`76`), `root_polarity_error` (`32`), and `other_cot_error` (`18`). Thus, once formatting is controlled, intermediate sign propagation (not root reading) is the dominant remaining reasoning bottleneck (`20/24` errors for `qwen3_4b` `TR-Ordered` and `27/27` for `qwen3_4b` `TR-Distractor`).
+
 ---
 
 ## 7. Conclusion, Limitations & References
@@ -424,6 +438,7 @@ Reporting both improvements and regressions reveals three starkly different regi
 │   ├── prompts.py                                   # Locked EN/TR prompts (direct & cot)
 │   ├── scorer.py                                    # Strict Unicode word-boundary regex scorer
 │   ├── run_eval.py                                  # Crash-safe resumable 8-bit/4-bit/fp16 inference runner
+│   ├── diagnostics.py                               # Wilson 95% CIs, exact McNemar, format diagnostic & CoT audit
 │   └── analyze_results.py                           # Reproducible scoring, flips, error buckets & plotting
 ├── results/
 │   ├── raw/                                         # Unedited direct JSONL logs + env_info.json
@@ -444,13 +459,20 @@ Reporting both improvements and regressions reveals three starkly different regi
 │   │   ├── flip_summary.csv
 │   │   ├── case_flips.csv
 │   │   ├── error_analysis_candidates.md
-│   │   └── cot_comparison.csv
+│   │   ├── cot_comparison.csv
+│   │   ├── wilson_ci_summary.csv
+│   │   ├── statistical_tests.csv
+│   │   ├── statistical_tests.md
+│   │   ├── format_vs_reasoning_diagnostic.csv
+│   │   ├── cot_trace_audit.csv
+│   │   └── cot_trace_audit.md
 │   └── figures/                                     # Generated 300-DPI PNG figures
 │       ├── fig1_accuracy_by_model_condition.png
 │       ├── fig2_label_distribution_and_invalid.png
 │       ├── fig3_accuracy_by_hops_and_negations.png
 │       ├── fig4_condition_flips.png
-│       └── fig5_direct_vs_cot.png
+│       ├── fig5_direct_vs_cot.png
+│       └── fig6_ci_and_significance.png
 └── tests/
     ├── test_core.py                                 # Unit tests for solver, templates, dataset, prompts, scorer, runner
     └── test_analysis.py                             # Unit tests for analysis tables, flips, error buckets, plots

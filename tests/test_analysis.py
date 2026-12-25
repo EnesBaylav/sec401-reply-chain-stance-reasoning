@@ -20,6 +20,7 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 import analyze_results as ar  # noqa: E402
+import diagnostics as diag  # noqa: E402
 
 MODELS = ("qwen25_7b", "trendyol_7b", "qwen3_4b")
 CONDITIONS = ("EN-Ordered", "TR-Ordered", "TR-Distractor")
@@ -768,3 +769,259 @@ def test_duplicate_raw_record_key_raises_integrity_error(tmp_path: Path) -> None
         handle.write(first_line + "\n")
     with pytest.raises(ValueError, match="duplicate raw record key"):
         ar.load_and_score_records(CASES, raw_dir)
+
+
+# ---------------------------------------------------------------------------
+# Step 2: Statistical rigor, relaxed diagnostic, CoT trace audit, and Fig 6
+# ---------------------------------------------------------------------------
+
+
+def test_wilson_ci_bounds_and_known_values() -> None:
+    assert diag.wilson_ci(0, 0) == (0.0, 0.0)
+
+    lo_zero, hi_zero = diag.wilson_ci(0, 60)
+    assert lo_zero == pytest.approx(0.0, abs=1e-9)
+    assert 5.0 < hi_zero < 7.0
+
+    lo_half, hi_half = diag.wilson_ci(30, 60)
+    assert lo_half == pytest.approx(37.7350, abs=1e-3)
+    assert hi_half == pytest.approx(62.2650, abs=1e-3)
+    assert lo_half < 50.0 < hi_half
+
+    lo_full, hi_full = diag.wilson_ci(60, 60)
+    assert hi_full == pytest.approx(100.0, abs=1e-9)
+    assert 93.0 < lo_full < 95.0
+
+    with pytest.raises(ValueError):
+        diag.wilson_ci(-1, 10)
+    with pytest.raises(ValueError):
+        diag.wilson_ci(11, 10)
+
+
+def test_exact_mcnemar_pvalue_exact_binomial_cases() -> None:
+    # Zero discordant pairs -> p = 1.0
+    assert diag.exact_mcnemar_pvalue(0, 0) == 1.0
+    # Symmetric discordant pairs -> p = 1.0
+    assert diag.exact_mcnemar_pvalue(5, 5) == pytest.approx(1.0)
+    assert diag.exact_mcnemar_pvalue(1, 1) == pytest.approx(1.0)
+    # Asymmetric: b=0, c=10 -> 2 * C(10,0) / 2^10 = 2/1024
+    assert diag.exact_mcnemar_pvalue(0, 10) == pytest.approx(2.0 / 1024.0)
+    assert diag.significance_marker(diag.exact_mcnemar_pvalue(0, 10)) == "**"
+    # Strong asymmetry: b=1, c=30 -> 2 * (1 + 31) / 2^31
+    assert diag.exact_mcnemar_pvalue(1, 30) == pytest.approx(64.0 / (2**31))
+    assert diag.significance_marker(diag.exact_mcnemar_pvalue(1, 30)) == "***"
+    # Mild asymmetry: b=2, c=4 -> 2 * (1 + 6 + 15) / 64 = 44/64 = 0.6875
+    assert diag.exact_mcnemar_pvalue(2, 4) == pytest.approx(44.0 / 64.0)
+    assert diag.significance_marker(0.6875) == "ns"
+
+    with pytest.raises(ValueError):
+        diag.exact_mcnemar_pvalue(-1, 3)
+
+
+def test_parse_diagnostic_relaxed_isolation_and_narrow_recovery() -> None:
+    # Strict valid passes through unchanged
+    strict_ok = diag.parse_diagnostic_relaxed("ANSWER: FAVOR", "en")
+    assert strict_ok["is_valid"] is True
+    assert strict_ok["pred_label"] == "FAVOR"
+    assert strict_ok["recovery_rule"] == "strict"
+
+    # Narrow English prefix & spelling drifts recovered
+    for raw in ("ANSAYIN: FAVOR", "ANSAY: FAVOR", "ANSWER: FAVER", "ANSWER: FOR"):
+        res = diag.parse_diagnostic_relaxed(raw, "en")
+        assert res["is_valid"] is True
+        assert res["pred_label"] == "FAVOR"
+        assert res["recovery_rule"] == "en_prefix_or_spelling_drift"
+
+    # Conflicting English label stays invalid
+    conflict = diag.parse_diagnostic_relaxed("ANSWER: FOR AGAINST", "en")
+    assert conflict["is_valid"] is False
+    assert conflict["pred_label"] is None
+
+    # Unrelated prose or non-covered word stays invalid
+    assert diag.parse_diagnostic_relaxed("ANSWER: FAIR", "en")["is_valid"] is False
+    assert diag.parse_diagnostic_relaxed("", "en")["is_valid"] is False
+
+    # Turkish explicit stance phrasing and final arrow-trace line recovered
+    tr_phrase = diag.parse_diagnostic_relaxed(
+        "Selin kullanıcısının nihai tutumu: KARŞI", "tr"
+    )
+    assert tr_phrase["is_valid"] is True
+    assert tr_phrase["pred_label"] == "KARŞI"
+
+    tr_trace = diag.parse_diagnostic_relaxed("Deniz -> Mert -> (+1) -> Destek", "tr")
+    assert tr_trace["is_valid"] is True
+    assert tr_trace["pred_label"] == "DESTEK"
+
+    # Turkish non-conclusive prose stays invalid
+    tr_echo = diag.parse_diagnostic_relaxed(
+        "Kerem: Kuzey Yurdu konusunda Deniz ile aynı görüşü paylaşıyorum.", "tr"
+    )
+    assert tr_echo["is_valid"] is False
+
+
+def test_cot_trace_audit_mutual_exclusivity_and_categories() -> None:
+    case = {
+        "case_id": "c1",
+        "hop_depth": 3,
+        "chain": [
+            {"user": "Mert", "target": "TOPIC", "rel": 1},
+            {"user": "Selin", "target": "Mert", "rel": -1},
+            {"user": "Zeynep", "target": "Selin", "rel": 1},
+            {"user": "Burak", "target": "Zeynep", "rel": -1},
+        ],
+    }
+    records = [
+        # 1. format_or_typo_only_correct_label
+        {
+            "model_key": "qwen3_4b",
+            "condition": "EN-Ordered",
+            "case_id": "c1",
+            "lang": "en",
+            "hops": 3,
+            "negation_count": 2,
+            "ground_truth": "FAVOR",
+            "pred_label": None,
+            "is_valid": False,
+            "is_correct": False,
+            "raw_output": "Mert -> root -> (+1) -> FAVOR\nANSWER: FAVER",
+        },
+        # 2. incomplete_or_single_line_trace
+        {
+            "model_key": "trendyol_7b",
+            "condition": "TR-Ordered",
+            "case_id": "c1",
+            "lang": "tr",
+            "hops": 3,
+            "negation_count": 2,
+            "ground_truth": "DESTEK",
+            "pred_label": None,
+            "is_valid": False,
+            "is_correct": False,
+            "raw_output": "Burak -> Zeynep -> (-1) -> Karşı",
+        },
+        # 3. root_polarity_error (Mert is +1 in chain, trace marks Mert as AGAINST)
+        {
+            "model_key": "qwen25_7b",
+            "condition": "EN-Ordered",
+            "case_id": "c1",
+            "lang": "en",
+            "hops": 3,
+            "negation_count": 2,
+            "ground_truth": "FAVOR",
+            "pred_label": "AGAINST",
+            "is_valid": True,
+            "is_correct": False,
+            "raw_output": (
+                "Mert -> TOPIC -> (-1) -> AGAINST\n"
+                "Selin -> Mert -> (-1) -> FAVOR\n"
+                "Zeynep -> Selin -> (+1) -> FAVOR\n"
+                "Burak -> Zeynep -> (-1) -> AGAINST\n"
+                "ANSWER: AGAINST"
+            ),
+        },
+        # 4. intermediate_sign_propagation_error (Mert +1 correct, final wrong)
+        {
+            "model_key": "qwen25_7b",
+            "condition": "TR-Ordered",
+            "case_id": "c1",
+            "lang": "tr",
+            "hops": 3,
+            "negation_count": 2,
+            "ground_truth": "DESTEK",
+            "pred_label": "KARŞI",
+            "is_valid": True,
+            "is_correct": False,
+            "raw_output": (
+                "Mert -> Kök -> (+1) -> DESTEK\n"
+                "Selin -> Mert -> (-1) -> KARŞI\n"
+                "Zeynep -> Selin -> (+1) -> KARŞI\n"
+                "Burak -> Zeynep -> (-1) -> KARŞI\n"
+                "CEVAP: KARŞI"
+            ),
+        },
+        # 5. other_cot_error (4+ arrow lines, invalid, no label recovered, root ok)
+        {
+            "model_key": "trendyol_7b",
+            "condition": "TR-Distractor",
+            "case_id": "c1",
+            "lang": "tr",
+            "hops": 3,
+            "negation_count": 2,
+            "ground_truth": "DESTEK",
+            "pred_label": None,
+            "is_valid": False,
+            "is_correct": False,
+            "raw_output": (
+                "Mert -> Kök -> (+1) -> olumlu\n"
+                "Selin -> Mert -> (-1) -> olumsuz\n"
+                "Zeynep -> Selin -> (+1) -> olumsuz\n"
+                "Burak -> Zeynep -> (-1) -> belirsiz\n"
+                "Sonuç belli değil."
+            ),
+        },
+    ]
+
+    assert diag.classify_cot_error(records[0], case) == "format_or_typo_only_correct_label"
+    assert diag.classify_cot_error(records[1], case) == "incomplete_or_single_line_trace"
+    assert diag.classify_cot_error(records[2], case) == "root_polarity_error"
+    assert diag.classify_cot_error(records[3], case) == "intermediate_sign_propagation_error"
+    assert diag.classify_cot_error(records[4], case) == "other_cot_error"
+
+    audit_df, _ = diag.build_cot_trace_audit(records, [case])
+    for _, row in audit_df.iterrows():
+        bucket_sum = sum(int(row[cat]) for cat in diag.COT_AUDIT_CATEGORIES)
+        assert bucket_sum == int(row["total_incorrect"])
+
+
+def test_pipeline_with_cot_creates_diagnostics_and_fig6(
+    synthetic_direct: dict[str, Path],
+) -> None:
+    cot_dir = synthetic_direct["tmp_path"] / "raw_cot_diag"
+    cot_plan = _make_plan()
+    cot_plan[("qwen3_4b", "EN-Ordered", "case_001")] = {
+        "raw_output": "Ali -> TOPIC -> (+1) -> FAVER\nANSWER: FAVER",
+        "output_tokens": 12,
+        "max_new_tokens": 512,
+    }
+    _write_raw_dir(cot_dir, _raw_records(cot_plan, prompt_mode="cot"))
+
+    scored_dir = synthetic_direct["tmp_path"] / "scored_diag"
+    figures_dir = synthetic_direct["tmp_path"] / "figures_diag"
+    result = ar.run_analysis(
+        dataset_path=synthetic_direct["dataset"],
+        raw_dir=synthetic_direct["raw_dir"],
+        scored_dir=scored_dir,
+        figures_dir=figures_dir,
+        cot_dir=cot_dir,
+    )
+
+    for fname in (
+        "wilson_ci_summary.csv",
+        "statistical_tests.csv",
+        "statistical_tests.md",
+        "format_vs_reasoning_diagnostic.csv",
+        "cot_trace_audit.csv",
+        "cot_trace_audit.md",
+    ):
+        assert (scored_dir / fname).is_file(), f"missing {fname}"
+
+    fig6 = figures_dir / "fig6_ci_and_significance.png"
+    assert fig6.is_file() and fig6.stat().st_size > 10_000
+    assert result["fig6_path"] == fig6
+
+    # Check statistical_tests covers all 3 groups (6 + 6 + 9 = 21 rows)
+    tests_df = result["statistical_tests"]
+    assert len(tests_df) == 21
+    assert set(tests_df["comparison_group"]) == {
+        "direct_condition_shift",
+        "cot_condition_shift",
+        "direct_to_cot_shift",
+    }
+
+    # Check CoT audit bucket sums equal total_incorrect
+    audit_df = result["cot_trace_audit"]
+    assert audit_df is not None
+    for _, row in audit_df.iterrows():
+        assert sum(int(row[c]) for c in diag.COT_AUDIT_CATEGORIES) == int(
+            row["total_incorrect"]
+        )
