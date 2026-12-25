@@ -20,7 +20,9 @@ if str(SRC) not in sys.path:
     sys.path.insert(0, str(SRC))
 
 import analyze_results as ar  # noqa: E402
+import build_explorer as be  # noqa: E402
 import diagnostics as diag  # noqa: E402
+import scorer as strict_scorer  # noqa: E402
 
 MODELS = ("qwen25_7b", "trendyol_7b", "qwen3_4b")
 CONDITIONS = ("EN-Ordered", "TR-Ordered", "TR-Distractor")
@@ -1025,3 +1027,60 @@ def test_pipeline_with_cot_creates_diagnostics_and_fig6(
         assert sum(int(row[c]) for c in diag.COT_AUDIT_CATEGORIES) == int(
             row["total_incorrect"]
         )
+
+
+# ---------------------------------------------------------------------------
+# Step 3: Interactive Case Explorer data bundle & static HTML verification
+# ---------------------------------------------------------------------------
+
+
+def test_build_explorer_payload_and_js_bundle_parity(tmp_path: Path) -> None:
+    dataset_path = ROOT / "data" / "test_60.json"
+    raw_dir = ROOT / "results" / "raw"
+    cot_dir = ROOT / "results" / "raw_cot"
+
+    payload = be.build_explorer_payload(dataset_path, raw_dir, cot_dir=cot_dir)
+    assert payload["meta"]["count"] == 60
+    assert payload["meta"]["seed"] == 2026
+    assert payload["meta"]["has_cot"] is True
+    assert len(payload["cases"]) == 60
+
+    # Verify strict scoring parity with src/scorer.py on every case x model x condition
+    for case in payload["cases"]:
+        gt_map = {
+            "EN-Ordered": case["ground_truth_en"],
+            "TR-Ordered": case["ground_truth_tr"],
+            "TR-Distractor": case["ground_truth_tr"],
+        }
+        for mode in ("direct", "cot"):
+            for model_key in MODELS:
+                for condition in CONDITIONS:
+                    pred = case["predictions"][mode][model_key][condition]
+                    lang = "en" if condition == "EN-Ordered" else "tr"
+                    expected = strict_scorer.parse_prediction(pred["raw_output"], lang)
+                    assert pred["is_valid"] == expected["is_valid"]
+                    assert pred["pred_label"] == expected["pred_label"]
+                    assert pred["is_correct"] == (
+                        expected["is_valid"] and expected["pred_label"] == gt_map[condition]
+                    )
+
+    # Verify JS output is parseable JSON after stripping header & window.EXPLORER_DATA = ...;
+    out_js = be.write_explorer_js(payload, tmp_path / "explorer_data.js")
+    text = out_js.read_text(encoding="utf-8")
+    prefix = "window.EXPLORER_DATA = "
+    idx = text.index(prefix)
+    json_body = text[idx + len(prefix) :].strip()
+    assert json_body.endswith(";")
+    parsed = json.loads(json_body[:-1])
+    assert parsed["meta"]["count"] == 60
+    assert len(parsed["cases"]) == 60
+
+
+def test_explorer_html_exists_and_references_data_bundle() -> None:
+    html_path = ROOT / "docs" / "index.html"
+    js_path = ROOT / "docs" / "explorer_data.js"
+    assert html_path.is_file()
+    assert js_path.is_file()
+    html = html_path.read_text(encoding="utf-8")
+    assert '<script src="explorer_data.js"></script>' in html
+    assert "window.EXPLORER_DATA" in html

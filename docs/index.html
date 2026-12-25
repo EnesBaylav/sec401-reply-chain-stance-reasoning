@@ -1,0 +1,876 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Multi-Hop Target-Stance Reply-Chain Explorer — SEC 401.2</title>
+  <style>
+    :root {
+      --bg: #f6f8fa;
+      --surface: #ffffff;
+      --surface-alt: #f0f3f7;
+      --border: #d8dee6;
+      --text: #1c2430;
+      --muted: #5a6677;
+      --accent: #2557a7;
+      --accent-soft: #e9f0fb;
+      --green: #1b7f4b;
+      --green-bg: #e7f6ee;
+      --red: #c03030;
+      --red-bg: #fdecec;
+      --amber: #9a5b00;
+      --amber-bg: #fff4df;
+      --gray-bg: #eef1f5;
+      --mono: ui-monospace, SFMono-Regular, Menlo, Consolas, "Liberation Mono", monospace;
+      --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      --radius: 10px;
+      --shadow: 0 1px 3px rgba(16, 24, 40, 0.06), 0 1px 2px rgba(16, 24, 40, 0.04);
+    }
+
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.5;
+    }
+
+    .container {
+      max-width: 1280px;
+      margin: 0 auto;
+      padding: 20px 18px 48px;
+    }
+
+    /* Header */
+    header {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 18px 22px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .header-top {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+    h1 {
+      margin: 0;
+      font-size: 1.32rem;
+      line-height: 1.3;
+      letter-spacing: -0.01em;
+    }
+    .subtitle {
+      margin: 4px 0 0;
+      color: var(--muted);
+      font-size: 0.9rem;
+    }
+    .header-links {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .header-links a {
+      text-decoration: none;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--accent);
+      background: var(--accent-soft);
+      padding: 6px 12px;
+      border-radius: 6px;
+      border: 1px solid #c9daf6;
+    }
+    .header-links a:hover { background: #dce8fb; }
+
+    /* Summary Strip */
+    .summary-strip {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 10px;
+      margin-top: 14px;
+      padding-top: 14px;
+      border-top: 1px solid var(--border);
+    }
+    .summary-tile {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 12px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+    .summary-model {
+      font-weight: 700;
+      font-size: 0.88rem;
+    }
+    .summary-role {
+      font-size: 0.76rem;
+      color: var(--muted);
+    }
+    .summary-nums {
+      display: flex;
+      gap: 10px;
+      align-items: baseline;
+      font-size: 0.82rem;
+    }
+    .metric-pill {
+      padding: 3px 8px;
+      border-radius: 5px;
+      font-weight: 600;
+      background: var(--surface);
+      border: 1px solid var(--border);
+    }
+    .metric-pill .ci {
+      font-weight: 400;
+      color: var(--muted);
+      font-size: 0.74rem;
+    }
+
+    /* Controls Card */
+    .panel {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 16px 18px;
+      box-shadow: var(--shadow);
+      margin-bottom: 16px;
+    }
+    .controls-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+    }
+    .selector-group {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    input[type="search"], select {
+      font-family: var(--sans);
+      font-size: 0.88rem;
+      padding: 7px 10px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      background: var(--surface);
+      color: var(--text);
+    }
+    input[type="search"] { width: 210px; }
+    select { min-width: 240px; }
+    button {
+      font-family: var(--sans);
+      font-size: 0.84rem;
+      font-weight: 600;
+      padding: 7px 12px;
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      cursor: pointer;
+    }
+    button:hover:not(:disabled) { background: var(--surface-alt); }
+    button:disabled { opacity: 0.45; cursor: not-allowed; }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      margin-top: 12px;
+    }
+    .chip {
+      font-size: 0.79rem;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface-alt);
+      color: var(--text);
+      cursor: pointer;
+      font-weight: 500;
+    }
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Condition tabs */
+    .cond-tabs {
+      display: inline-flex;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      overflow: hidden;
+      background: var(--surface-alt);
+    }
+    .cond-tab {
+      border: none;
+      border-radius: 0;
+      padding: 7px 14px;
+      background: transparent;
+      font-size: 0.84rem;
+      font-weight: 600;
+      color: var(--muted);
+    }
+    .cond-tab.active {
+      background: var(--accent);
+      color: #ffffff;
+    }
+
+    /* Case metadata & SVG */
+    .case-header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 12px;
+    }
+    .case-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+    }
+    .meta-tags {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+    .tag {
+      font-size: 0.78rem;
+      font-weight: 600;
+      padding: 3px 9px;
+      border-radius: 5px;
+      background: var(--gray-bg);
+      color: var(--text);
+      border: 1px solid var(--border);
+    }
+    .tag.gt-pos { background: var(--green-bg); color: var(--green); border-color: #b7e4cc; }
+    .tag.gt-neg { background: var(--red-bg); color: var(--red); border-color: #f4c2c2; }
+
+    .svg-wrap {
+      width: 100%;
+      overflow-x: auto;
+      background: #fbfcfe;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 8px;
+    }
+    .equation-bar {
+      margin-top: 10px;
+      padding: 8px 12px;
+      background: var(--surface-alt);
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.84rem;
+      color: var(--text);
+      overflow-x: auto;
+    }
+
+    /* Thread text */
+    .thread-box {
+      margin-top: 14px;
+      display: grid;
+      grid-template-columns: 2fr 1fr;
+      gap: 12px;
+    }
+    .thread-lines {
+      background: #fbfcfe;
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.89rem;
+    }
+    .thread-line {
+      padding: 4px 6px;
+      border-radius: 4px;
+      margin-bottom: 4px;
+    }
+    .thread-line.distractor {
+      background: #fff8eb;
+      border-left: 3px solid #d9822b;
+    }
+    .thread-line.query {
+      background: var(--accent-soft);
+      border-left: 3px solid var(--accent);
+      font-weight: 600;
+    }
+    .query-card {
+      background: var(--surface-alt);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 12px 14px;
+      font-size: 0.86rem;
+    }
+    .query-card h3 {
+      margin: 0 0 6px;
+      font-size: 0.86rem;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+
+    /* Model cards */
+    .models-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 14px;
+    }
+    .model-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+    }
+    .model-card-head {
+      padding: 12px 14px;
+      background: var(--surface-alt);
+      border-bottom: 1px solid var(--border);
+    }
+    .model-card-head h2 {
+      margin: 0;
+      font-size: 0.96rem;
+    }
+    .model-card-head .model-id {
+      font-family: var(--mono);
+      font-size: 0.74rem;
+      color: var(--muted);
+    }
+    .mode-split {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 10px;
+      padding: 12px 14px;
+      flex: 1;
+    }
+    .mode-box {
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 10px 11px;
+      background: #fcfdff;
+    }
+    .mode-box-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+      margin-bottom: 6px;
+    }
+    .mode-label {
+      font-size: 0.78rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      color: var(--muted);
+    }
+    .status-badge {
+      font-size: 0.73rem;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 999px;
+      border: 1px solid transparent;
+    }
+    .status-correct { background: var(--green-bg); color: var(--green); border-color: #b7e4cc; }
+    .status-wrong { background: var(--red-bg); color: var(--red); border-color: #f4c2c2; }
+    .status-invalid { background: var(--amber-bg); color: var(--amber); border-color: #f1d39b; }
+    .pred-meta {
+      font-size: 0.78rem;
+      color: var(--muted);
+      margin-bottom: 6px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    pre.raw-output {
+      margin: 0;
+      padding: 8px 10px;
+      background: #f4f6f9;
+      border: 1px solid #e2e7ee;
+      border-radius: 6px;
+      font-family: var(--mono);
+      font-size: 0.77rem;
+      white-space: pre-wrap;
+      word-break: break-word;
+      max-height: 220px;
+      overflow-y: auto;
+      color: #1f2937;
+    }
+
+    footer {
+      margin-top: 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: var(--muted);
+    }
+
+    @media (max-width: 1024px) {
+      .models-grid, .summary-strip, .thread-box {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="header-top">
+        <div>
+          <h1>Multi-Hop Target-Stance Reply-Chain Explorer</h1>
+          <p class="subtitle">
+            Interactive inspection of all 60 locked cases (<code>seed=2026</code>), signed reply graphs, and verbatim Direct vs. CoT LLM outputs — SEC 401.2 ALKU
+          </p>
+        </div>
+        <div class="header-links">
+          <a href="https://github.com/EnesBaylav/sec401-reply-chain-stance-reasoning" target="_blank" rel="noopener">GitHub Repo</a>
+          <a href="https://github.com/EnesBaylav/sec401-reply-chain-stance-reasoning/blob/main/README.md" target="_blank" rel="noopener">Paper Report (README)</a>
+        </div>
+      </div>
+      <div id="summaryStrip" class="summary-strip"></div>
+    </header>
+
+    <section class="panel">
+      <div class="controls-row">
+        <div class="selector-group">
+          <input id="searchInput" type="search" placeholder="Search case ID, topic, user..." aria-label="Search cases" />
+          <select id="caseSelect" aria-label="Select case"></select>
+          <button id="prevBtn" type="button">&larr; Prev</button>
+          <button id="nextBtn" type="button">Next &rarr;</button>
+          <span id="matchCount" style="font-size: 0.82rem; color: var(--muted);"></span>
+        </div>
+        <div class="cond-tabs" role="tablist" aria-label="Condition switcher">
+          <button class="cond-tab" data-cond="EN-Ordered" type="button">EN-Ordered</button>
+          <button class="cond-tab" data-cond="TR-Ordered" type="button">TR-Ordered</button>
+          <button class="cond-tab active" data-cond="TR-Distractor" type="button">TR-Distractor</button>
+        </div>
+      </div>
+      <div id="filterChips" class="chips"></div>
+    </section>
+
+    <section class="panel">
+      <div class="case-header">
+        <div id="caseTitle" class="case-title"></div>
+        <div id="caseTags" class="meta-tags"></div>
+      </div>
+      <div id="svgContainer" class="svg-wrap"></div>
+      <div id="equationBar" class="equation-bar"></div>
+      <div class="thread-box">
+        <div id="threadLines" class="thread-lines"></div>
+        <div id="queryCard" class="query-card"></div>
+      </div>
+    </section>
+
+    <section id="modelsGrid" class="models-grid"></section>
+
+    <footer>
+      Strict automatic scoring via <code>src/scorer.py</code> (invalid/truncated outputs remain in denominator as incorrect). Raw outputs shown verbatim without manual edits.
+    </footer>
+  </div>
+
+  <script src="explorer_data.js"></script>
+  <script>
+    (function () {
+      const DATA = window.EXPLORER_DATA;
+      if (!DATA || !Array.isArray(DATA.cases)) {
+        document.body.innerHTML = "<p style='padding:24px;font-family:sans-serif;'>Error: <code>explorer_data.js</code> failed to load. Run <code>python src/build_explorer.py</code> first.</p>";
+        return;
+      }
+
+      const FILTERS = [
+        { id: "all", label: "All", fn: () => true },
+        { id: "distractor_deg", label: "Distractor Degraded", fn: (c) => c.has_distractor_degradation },
+        { id: "cot_fix", label: "CoT Fixed", fn: (c) => c.has_cot_fix },
+        { id: "cot_reg", label: "CoT Regressed", fn: (c) => c.has_cot_regression },
+        { id: "hops_3", label: "3-Hop", fn: (c) => c.hops === 3 },
+        { id: "hops_4", label: "4-Hop", fn: (c) => c.hops === 4 },
+        { id: "hops_5", label: "5-Hop", fn: (c) => c.hops === 5 },
+        { id: "neg_3plus", label: "Negations \u2265 3", fn: (c) => c.negation_count >= 3 },
+      ];
+
+      let activeFilter = "all";
+      let searchQuery = "";
+      let activeCondition = "TR-Distractor";
+      let filteredCases = DATA.cases.slice();
+      let activeCaseId = DATA.cases.some((c) => c.case_id === "final_003")
+        ? "final_003"
+        : DATA.cases[0].case_id;
+
+      const elSummary = document.getElementById("summaryStrip");
+      const elSearch = document.getElementById("searchInput");
+      const elSelect = document.getElementById("caseSelect");
+      const elPrev = document.getElementById("prevBtn");
+      const elNext = document.getElementById("nextBtn");
+      const elMatchCount = document.getElementById("matchCount");
+      const elChips = document.getElementById("filterChips");
+      const elCaseTitle = document.getElementById("caseTitle");
+      const elCaseTags = document.getElementById("caseTags");
+      const elSvg = document.getElementById("svgContainer");
+      const elEq = document.getElementById("equationBar");
+      const elThread = document.getElementById("threadLines");
+      const elQuery = document.getElementById("queryCard");
+      const elModels = document.getElementById("modelsGrid");
+
+      function esc(str) {
+        return String(str)
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function renderSummaryStrip() {
+        const directSummary = (DATA.meta.summary && DATA.meta.summary.direct) || {};
+        const cotSummary = (DATA.meta.summary && DATA.meta.summary.cot) || {};
+        elSummary.innerHTML = DATA.meta.models
+          .map((m) => {
+            const d = directSummary[m.key] && directSummary[m.key][activeCondition];
+            const c = cotSummary[m.key] && cotSummary[m.key][activeCondition];
+            const dTxt = d ? `${d.accuracy_pct.toFixed(1)}% <span class="ci">[${d.ci_low_pct.toFixed(0)}-${d.ci_high_pct.toFixed(0)}%]</span>` : "N/A";
+            const cTxt = c ? `${c.accuracy_pct.toFixed(1)}% <span class="ci">[${c.ci_low_pct.toFixed(0)}-${c.ci_high_pct.toFixed(0)}%]</span>` : "N/A";
+            return `
+              <div class="summary-tile">
+                <div>
+                  <div class="summary-model">${esc(m.label)}</div>
+                  <div class="summary-role">${esc(m.role)} &middot; ${esc(activeCondition)}</div>
+                </div>
+                <div class="summary-nums">
+                  <span class="metric-pill">Direct: ${dTxt}</span>
+                  <span class="metric-pill">CoT: ${cTxt}</span>
+                </div>
+              </div>`;
+          })
+          .join("");
+      }
+
+      function renderChips() {
+        elChips.innerHTML = FILTERS.map((f) => {
+          const count = DATA.cases.filter(f.fn).length;
+          const cls = f.id === activeFilter ? "chip active" : "chip";
+          return `<button type="button" class="${cls}" data-filter="${f.id}">${esc(f.label)} (${count})</button>`;
+        }).join("");
+
+        elChips.querySelectorAll(".chip").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            activeFilter = btn.getAttribute("data-filter");
+            applyFilters();
+          });
+        });
+      }
+
+      function applyFilters() {
+        const filterObj = FILTERS.find((f) => f.id === activeFilter) || FILTERS[0];
+        const q = searchQuery.trim().toLowerCase();
+        filteredCases = DATA.cases.filter((c) => {
+          if (!filterObj.fn(c)) return false;
+          if (!q) return true;
+          const haystack = [
+            c.case_id,
+            c.topic_en,
+            c.topic_tr,
+            c.query_user,
+            ...c.chain.map((n) => n.user),
+            ...c.distractors.map((n) => n.user),
+          ]
+            .join(" ")
+            .toLowerCase();
+          return haystack.includes(q);
+        });
+
+        if (filteredCases.length > 0 && !filteredCases.some((c) => c.case_id === activeCaseId)) {
+          activeCaseId = filteredCases[0].case_id;
+        }
+        renderChips();
+        renderSelector();
+        renderCase();
+      }
+
+      function renderSelector() {
+        elMatchCount.textContent = `${filteredCases.length} / ${DATA.cases.length} cases`;
+        if (filteredCases.length === 0) {
+          elSelect.innerHTML = `<option value="">No matching cases</option>`;
+          elPrev.disabled = true;
+          elNext.disabled = true;
+          return;
+        }
+        elSelect.innerHTML = filteredCases
+          .map((c) => {
+            const topic = activeCondition === "EN-Ordered" ? c.topic_en : c.topic_tr;
+            const selected = c.case_id === activeCaseId ? " selected" : "";
+            return `<option value="${esc(c.case_id)}"${selected}>${esc(c.case_id)} (${c.hops}h, d=${c.negation_count}) — ${esc(topic)}</option>`;
+          })
+          .join("");
+        const idx = filteredCases.findIndex((c) => c.case_id === activeCaseId);
+        elPrev.disabled = idx <= 0;
+        elNext.disabled = idx < 0 || idx >= filteredCases.length - 1;
+      }
+
+      function renderSvgGraph(c) {
+        const showDist = activeCondition === "TR-Distractor" && c.distractors && c.distractors.length > 0;
+        const nodes = [{ label: "TOPIC", sub: "Root Topic", isTopic: true, stance: null }];
+        let running = 1;
+        c.chain.forEach((step, idx) => {
+          running *= step.rel;
+          nodes.push({
+            label: step.user,
+            sub: idx === c.chain.length - 1 ? "QUERY" : `u${idx + 1}`,
+            isQuery: idx === c.chain.length - 1,
+            stance: running,
+            rel: step.rel,
+          });
+        });
+
+        const stepX = 165;
+        const startX = 72;
+        const mainY = 58;
+        const width = Math.max(760, startX + (nodes.length - 1) * stepX + 95);
+        const height = showDist ? 196 : 118;
+
+        const parts = [];
+        parts.push(`<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 ${width} ${height}" width="100%" style="max-height:${height}px;display:block;">`);
+        parts.push(`<defs>
+          <marker id="arr-pos" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#1b7f4b"/>
+          </marker>
+          <marker id="arr-neg" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#c03030"/>
+          </marker>
+          <marker id="arr-dist" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M 0 1 L 10 5 L 0 9 z" fill="#b4691e"/>
+          </marker>
+        </defs>`);
+
+        // Main chain edges
+        for (let i = 1; i < nodes.length; i++) {
+          const x1 = startX + (i - 1) * stepX + 46;
+          const x2 = startX + i * stepX - 48;
+          const rel = nodes[i].rel;
+          const color = rel === 1 ? "#1b7f4b" : "#c03030";
+          const marker = rel === 1 ? "url(#arr-pos)" : "url(#arr-neg)";
+          const label = rel === 1 ? "+1" : "\u22121";
+          parts.push(`<line x1="${x1}" y1="${mainY}" x2="${x2}" y2="${mainY}" stroke="${color}" stroke-width="2.4" marker-end="${marker}"/>`);
+          parts.push(`<rect x="${(x1 + x2) / 2 - 15}" y="${mainY - 22}" width="30" height="17" rx="4" fill="${rel === 1 ? "#e7f6ee" : "#fdecec"}" stroke="${color}" stroke-width="0.9"/>`);
+          parts.push(`<text x="${(x1 + x2) / 2}" y="${mainY - 10}" text-anchor="middle" font-size="11" font-weight="700" fill="${color}">${label}</text>`);
+        }
+
+        // Main chain nodes
+        const nodeXByUser = {};
+        nodes.forEach((n, i) => {
+          const cx = startX + i * stepX;
+          if (!n.isTopic) nodeXByUser[n.label] = cx;
+          const fill = n.isTopic ? "#eef1f5" : n.isQuery ? "#e9f0fb" : "#ffffff";
+          const stroke = n.isTopic ? "#6b778c" : n.isQuery ? "#2557a7" : "#4b5563";
+          const sw = n.isQuery ? 2.4 : 1.5;
+          parts.push(`<rect x="${cx - 46}" y="${mainY - 24}" width="92" height="48" rx="8" fill="${fill}" stroke="${stroke}" stroke-width="${sw}"/>`);
+          parts.push(`<text x="${cx}" y="${mainY - 4}" text-anchor="middle" font-size="12.5" font-weight="700" fill="#1c2430">${esc(n.label)}</text>`);
+          const stanceStr = n.isTopic
+            ? "TOPIC"
+            : `${n.sub} (${n.stance === 1 ? "+1" : "\u22121"})`;
+          const subColor = n.isQuery ? "#2557a7" : "#5a6677";
+          parts.push(`<text x="${cx}" y="${mainY + 14}" text-anchor="middle" font-size="10.5" font-weight="${n.isQuery ? "700" : "500"}" fill="${subColor}">${esc(stanceStr)}</text>`);
+        });
+
+        // Distractor side branch (TR-Distractor only)
+        if (showDist) {
+          const distY = 148;
+          const xNode = c.distractors[0];
+          const yNode = c.distractors[1];
+          const attachX = nodeXByUser[xNode.target] || startX + stepX;
+          const xPos = attachX;
+          const yPos = Math.min(width - 70, attachX + stepX);
+
+          // Edge attach -> X
+          parts.push(`<line x1="${attachX}" y1="${mainY + 24}" x2="${xPos}" y2="${distY - 26}" stroke="#b4691e" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-dist)"/>`);
+          parts.push(`<text x="${attachX + 14}" y="${(mainY + distY) / 2 + 3}" font-size="10.5" font-weight="700" fill="#b4691e">${xNode.rel === 1 ? "+1" : "\u22121"} (side)</text>`);
+
+          // Node X
+          parts.push(`<rect x="${xPos - 46}" y="${distY - 24}" width="92" height="44" rx="8" fill="#fff8eb" stroke="#d9822b" stroke-width="1.5" stroke-dasharray="4,3"/>`);
+          parts.push(`<text x="${xPos}" y="${distY - 5}" text-anchor="middle" font-size="12" font-weight="700" fill="#8a4b08">${esc(xNode.user)}</text>`);
+          parts.push(`<text x="${xPos}" y="${distY + 11}" text-anchor="middle" font-size="10" fill="#8a4b08">Distractor X</text>`);
+
+          if (yNode) {
+            parts.push(`<line x1="${xPos + 46}" y1="${distY - 2}" x2="${yPos - 48}" y2="${distY - 2}" stroke="#b4691e" stroke-width="1.8" stroke-dasharray="5,4" marker-end="url(#arr-dist)"/>`);
+            parts.push(`<text x="${(xPos + yPos) / 2}" y="${distY - 10}" text-anchor="middle" font-size="10.5" font-weight="700" fill="#b4691e">${yNode.rel === 1 ? "+1" : "\u22121"}</text>`);
+
+            parts.push(`<rect x="${yPos - 46}" y="${distY - 24}" width="92" height="44" rx="8" fill="#fff8eb" stroke="#d9822b" stroke-width="1.5" stroke-dasharray="4,3"/>`);
+            parts.push(`<text x="${yPos}" y="${distY - 5}" text-anchor="middle" font-size="12" font-weight="700" fill="#8a4b08">${esc(yNode.user)}</text>`);
+            parts.push(`<text x="${yPos}" y="${distY + 11}" text-anchor="middle" font-size="10" fill="#8a4b08">Distractor Y (leaf)</text>`);
+          }
+        }
+
+        parts.push("</svg>");
+        elSvg.innerHTML = parts.join("");
+      }
+
+      function renderCase() {
+        if (filteredCases.length === 0) {
+          elCaseTitle.textContent = "No case matches the current filter.";
+          elCaseTags.innerHTML = "";
+          elSvg.innerHTML = "";
+          elEq.textContent = "";
+          elThread.innerHTML = "";
+          elQuery.innerHTML = "";
+          elModels.innerHTML = "";
+          return;
+        }
+        const c = filteredCases.find((item) => item.case_id === activeCaseId) || filteredCases[0];
+        const isEn = activeCondition === "EN-Ordered";
+        const topic = isEn ? c.topic_en : c.topic_tr;
+        const gtLabel = isEn ? c.ground_truth_en : c.ground_truth_tr;
+
+        elCaseTitle.textContent = `${c.case_id} — ${topic}`;
+        const gtClass = c.ground_truth_sign === 1 ? "tag gt-pos" : "tag gt-neg";
+        const flags = [];
+        if (c.has_distractor_degradation) flags.push(`<span class="tag">Distractor Degraded</span>`);
+        if (c.has_cot_fix) flags.push(`<span class="tag">CoT Fixed</span>`);
+        if (c.has_cot_regression) flags.push(`<span class="tag">CoT Regressed</span>`);
+        elCaseTags.innerHTML = `
+          <span class="${gtClass}">Ground Truth: ${esc(gtLabel)} (${c.ground_truth_sign === 1 ? "+1" : "\u22121"})</span>
+          <span class="tag">${c.hops} Hops</span>
+          <span class="tag">Negations d=${c.negation_count}</span>
+          <span class="tag">Query: ${esc(c.query_user)}</span>
+          ${flags.join("")}`;
+
+        renderSvgGraph(c);
+
+        const factors = c.chain.map((step) => (step.rel === 1 ? "(+1)" : "(\u22121)")).join(" \u00d7 ");
+        const signStr = c.ground_truth_sign === 1 ? "+1" : "\u22121";
+        elEq.textContent = `Sign product: s_n = ${factors} = ${signStr}  \u2192  ${c.ground_truth_en} / ${c.ground_truth_tr}` +
+          (activeCondition === "TR-Distractor" ? "  (distractor side branch excluded from product)" : "");
+
+        // Thread text
+        const distractorUsers = new Set((c.distractors || []).map((d) => d.user));
+        const lines = (c.texts[activeCondition] || "").split("\n");
+        elThread.innerHTML = lines
+          .map((line) => {
+            const speaker = line.split(":")[0].trim();
+            let cls = "thread-line";
+            if (activeCondition === "TR-Distractor" && distractorUsers.has(speaker)) {
+              cls += " distractor";
+            } else if (speaker === c.query_user) {
+              cls += " query";
+            }
+            return `<div class="${cls}">${esc(line)}</div>`;
+          })
+          .join("");
+
+        const questionText = isEn
+          ? `Based only on the discussion above, what is ${c.query_user}'s final stance toward the topic "${c.topic_en}"?`
+          : `Yaln\u0131zca yukar\u0131daki tart\u0131\u015fmaya dayanarak, ${c.query_user} kullan\u0131c\u0131s\u0131n\u0131n "${c.topic_tr}" konusuna y\u00f6nelik nihai tutumu nedir?`;
+        elQuery.innerHTML = `
+          <h3>Query (${esc(activeCondition)})</h3>
+          <p style="margin:0 0 8px;">${esc(questionText)}</p>
+          <p style="margin:0;color:var(--muted);font-size:0.8rem;">
+            Expected canonical label: <code>${isEn ? "ANSWER: " + esc(c.ground_truth_en) : "CEVAP: " + esc(c.ground_truth_tr)}</code>
+          </p>`;
+
+        // 3 Model cards
+        elModels.innerHTML = DATA.meta.models
+          .map((m) => {
+            const dPred = c.predictions.direct[m.key][activeCondition];
+            const cPred = DATA.meta.has_cot ? c.predictions.cot[m.key][activeCondition] : null;
+            return `
+              <article class="model-card">
+                <div class="model-card-head">
+                  <h2>${esc(m.label)}</h2>
+                  <div class="model-id">${esc(m.model_id)}</div>
+                </div>
+                <div class="mode-split">
+                  ${renderModeBox("Direct (max 64 tok)", dPred)}
+                  ${cPred ? renderModeBox("CoT Trace (max 512 tok)", cPred) : ""}
+                </div>
+              </article>`;
+          })
+          .join("");
+      }
+
+      function renderModeBox(title, pred) {
+        let badgeCls = "status-invalid";
+        let badgeTxt = pred.truncated ? "INVALID / TRUNCATED" : "INVALID";
+        if (pred.is_valid && pred.is_correct) {
+          badgeCls = "status-correct";
+          badgeTxt = "CORRECT";
+        } else if (pred.is_valid && !pred.is_correct) {
+          badgeCls = "status-wrong";
+          badgeTxt = "WRONG";
+        }
+        const predLabel = pred.pred_label ? `<code>${esc(pred.pred_label)}</code>` : `<code>None</code> (${esc(pred.error_reason || "invalid")})`;
+        const raw = pred.raw_output && pred.raw_output.length > 0 ? esc(pred.raw_output) : "(empty output)";
+        return `
+          <div class="mode-box">
+            <div class="mode-box-top">
+              <span class="mode-label">${esc(title)}</span>
+              <span class="status-badge ${badgeCls}">${badgeTxt}</span>
+            </div>
+            <div class="pred-meta">
+              <span>Pred: ${predLabel}</span>
+              <span>Tokens: ${pred.output_tokens}/${pred.max_new_tokens}</span>
+            </div>
+            <pre class="raw-output">${raw}</pre>
+          </div>`;
+      }
+
+      // Wire events
+      elSearch.addEventListener("input", () => {
+        searchQuery = elSearch.value;
+        applyFilters();
+      });
+
+      elSelect.addEventListener("change", () => {
+        activeCaseId = elSelect.value;
+        renderSelector();
+        renderCase();
+      });
+
+      elPrev.addEventListener("click", () => {
+        const idx = filteredCases.findIndex((c) => c.case_id === activeCaseId);
+        if (idx > 0) {
+          activeCaseId = filteredCases[idx - 1].case_id;
+          renderSelector();
+          renderCase();
+        }
+      });
+
+      elNext.addEventListener("click", () => {
+        const idx = filteredCases.findIndex((c) => c.case_id === activeCaseId);
+        if (idx >= 0 && idx < filteredCases.length - 1) {
+          activeCaseId = filteredCases[idx + 1].case_id;
+          renderSelector();
+          renderCase();
+        }
+      });
+
+      document.querySelectorAll(".cond-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          activeCondition = tab.getAttribute("data-cond");
+          document.querySelectorAll(".cond-tab").forEach((t) => {
+            t.classList.toggle("active", t === tab);
+          });
+          renderSummaryStrip();
+          renderSelector();
+          renderCase();
+        });
+      });
+
+      document.addEventListener("keydown", (ev) => {
+        if (ev.target && (ev.target.tagName === "INPUT" || ev.target.tagName === "SELECT")) return;
+        if (ev.key === "ArrowLeft" && !elPrev.disabled) elPrev.click();
+        if (ev.key === "ArrowRight" && !elNext.disabled) elNext.click();
+      });
+
+      // Initial render
+      renderSummaryStrip();
+      applyFilters();
+    })();
+  </script>
+</body>
+</html>

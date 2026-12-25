@@ -1,6 +1,6 @@
 # Multi-Hop Target-Stance Reasoning in Reply Chains: A Controlled Turkish–English LLM Evaluation
 
-[![CI](https://github.com/EnesBaylav/sec401-reply-chain-stance-reasoning/actions/workflows/ci.yml/badge.svg)](https://github.com/EnesBaylav/sec401-reply-chain-stance-reasoning/actions/workflows/ci.yml) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/EnesBaylav/sec401-reply-chain-stance-reasoning/blob/main/notebooks/run_colab_eval.ipynb) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
+[![CI](https://github.com/EnesBaylav/sec401-reply-chain-stance-reasoning/actions/workflows/ci.yml/badge.svg)](https://github.com/EnesBaylav/sec401-reply-chain-stance-reasoning/actions/workflows/ci.yml) [![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://colab.research.google.com/github/EnesBaylav/sec401-reply-chain-stance-reasoning/blob/main/notebooks/run_colab_eval.ipynb) [![Live Case Explorer](https://img.shields.io/badge/Live_Case_Explorer-GitHub_Pages-2557a7)](https://enesbaylav.github.io/sec401-reply-chain-stance-reasoning/) [![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
 
 **Course:** SEC 401.2 Artificial Intelligence — ALKU Department of Computer Engineering (Option 4: Independent Research Project)  
 **Group Members:** Enes Baylav, Ertuğrul Kızıl  
@@ -427,6 +427,8 @@ To quantify uncertainty at $n = 60$ and separate lexical format compliance from 
 │   ├── pilot_8_preview.md                           # Human-readable preview of pilot cases
 │   └── test_60.json                                 # Locked 60-case final test set (seed=2026)
 ├── docs/
+│   ├── index.html                                   # Static interactive case explorer (GitHub Pages)
+│   ├── explorer_data.js                             # Generated self-contained JS data bundle
 │   ├── project_plan.md                              # Pre-lock project plan & pilot adjustment log
 │   └── video_script.md                              # 5–10 min two-speaker presentation script
 ├── notebooks/
@@ -439,6 +441,7 @@ To quantify uncertainty at $n = 60$ and separate lexical format compliance from 
 │   ├── scorer.py                                    # Strict Unicode word-boundary regex scorer
 │   ├── run_eval.py                                  # Crash-safe resumable 8-bit/4-bit/fp16 inference runner
 │   ├── diagnostics.py                               # Wilson 95% CIs, exact McNemar, format diagnostic & CoT audit
+│   ├── build_explorer.py                            # Builds docs/explorer_data.js for static case explorer
 │   └── analyze_results.py                           # Reproducible scoring, flips, error buckets & plotting
 ├── results/
 │   ├── raw/                                         # Unedited direct JSONL logs + env_info.json
@@ -501,7 +504,7 @@ To quantify uncertainty at $n = 60$ and separate lexical format compliance from 
    # Optional structured-trace CoT extension on Colab GPU
    python src/run_eval.py --dataset data/test_60.json --model-key all --out-dir results/raw_cot --quantization 8bit --prompt-mode cot --max-new-tokens 512
    ```
-4. **Re-run all scoring tables, flip logs, error analysis candidates, and Figures 1–5 from raw JSONL logs:**
+4. **Re-run all scoring tables, flip logs, error analysis candidates, and Figures 1–6 from raw JSONL logs:**
    ```bash
    python src/analyze_results.py \
      --dataset data/test_60.json \
@@ -509,6 +512,10 @@ To quantify uncertainty at $n = 60$ and separate lexical format compliance from 
      --cot-dir results/raw_cot \
      --scored-dir results/scored \
      --figures-dir results/figures
+   ```
+5. **Rebuild the static GitHub Pages Interactive Case Explorer data bundle (`docs/explorer_data.js`):**
+   ```bash
+   python src/build_explorer.py
    ```
 
 ---
