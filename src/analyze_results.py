@@ -43,7 +43,12 @@ except ImportError:  # Direct CLI execution: ``python src/analyze_results.py``
     import diagnostics  # type: ignore[no-redef]
     import scorer  # type: ignore[no-redef]
 
-EXPECTED_MODELS: tuple[str, ...] = ("qwen25_7b", "trendyol_7b", "qwen3_4b")
+BASELINE_MODELS: tuple[str, ...] = ("qwen25_7b", "trendyol_7b", "qwen3_4b")
+OPTIONAL_MODELS: tuple[str, ...] = ("cosmos_gemma_9b",)
+CANONICAL_MODELS: tuple[str, ...] = (*BASELINE_MODELS, *OPTIONAL_MODELS)
+# Canonical order includes the optional 4th model; pipeline defaults detect
+# which optional models have raw JSONL files present.
+EXPECTED_MODELS: tuple[str, ...] = CANONICAL_MODELS
 CONDITIONS: tuple[str, ...] = ("EN-Ordered", "TR-Ordered", "TR-Distractor")
 CONDITION_LANG: dict[str, str] = {
     "EN-Ordered": "en",
@@ -54,7 +59,52 @@ MODEL_IDS: dict[str, str] = {
     "qwen25_7b": "Qwen/Qwen2.5-7B-Instruct",
     "trendyol_7b": "Trendyol/Trendyol-LLM-7B-chat-v4.1.0",
     "qwen3_4b": "Qwen/Qwen3-4B-Instruct-2507",
+    "cosmos_gemma_9b": "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1",
 }
+MODEL_DISPLAY_NAMES: dict[str, str] = {
+    "qwen25_7b": "Qwen2.5-7B-Instruct",
+    "trendyol_7b": "Trendyol-LLM-7B-v4.1",
+    "qwen3_4b": "Qwen3-4B-Instruct-2507",
+    "cosmos_gemma_9b": "Cosmos-Gemma-9B",
+}
+MODEL_LABELS = MODEL_DISPLAY_NAMES
+
+
+def resolve_expected_models(*directories: Path | str | None) -> tuple[str, ...]:
+    """Return the baseline 3 models plus any optional model JSONL present.
+
+    The original three models are always expected (partial runs still report
+    missing pairs in the denominator), while the optional ``cosmos_gemma_9b``
+    model is included automatically as soon as its JSONL file appears.
+    """
+    models = list(BASELINE_MODELS)
+    for optional_model in OPTIONAL_MODELS:
+        filename = f"{optional_model}.jsonl"
+        if any(
+            directory is not None and (Path(directory) / filename).is_file()
+            for directory in directories
+        ):
+            models.append(optional_model)
+    return tuple(models)
+
+
+detect_present_models = resolve_expected_models
+
+
+def _ordered_models(
+    records: Sequence[dict[str, Any]],
+    expected_models: Sequence[str] | None = None,
+) -> list[str]:
+    if expected_models is not None:
+        return list(expected_models)
+    present = {
+        record.get("model_key")
+        for record in records
+        if isinstance(record.get("model_key"), str)
+    }
+    ordered = [model for model in CANONICAL_MODELS if model in present]
+    ordered.extend(sorted(present - set(ordered)))
+    return ordered
 EXPECTED_LABELS: dict[str, tuple[str, str]] = {
     "en": ("FAVOR", "AGAINST"),
     "tr": ("DESTEK", "KARŞI"),
@@ -324,7 +374,7 @@ def read_jsonl_records(
 def load_and_score_records(
     dataset_cases: Sequence[dict[str, Any]],
     raw_dir: Path | str,
-    expected_models: Sequence[str] = EXPECTED_MODELS,
+    expected_models: Sequence[str] | None = None,
     warnings_list: list[str] | None = None,
 ) -> list[dict[str, Any]]:
     """Join raw JSONL outputs to the dataset, check integrity, and score strictly.
@@ -333,10 +383,14 @@ def load_and_score_records(
     * Unknown model/condition/case IDs raise ``ValueError``.
     * Missing expected pairs are synthesized as INVALID/incorrect rows
       (empty raw output) so they remain in every denominator.
+    * By default, expects the three baseline models plus any optional model
+      (``cosmos_gemma_9b``) whose JSONL file is present in ``raw_dir``.
     """
     raw_dir = Path(raw_dir)
     if not raw_dir.exists() or not raw_dir.is_dir():
         raise ValueError(f"raw directory not found: {raw_dir}")
+    if expected_models is None:
+        expected_models = resolve_expected_models(raw_dir)
 
     cases_by_id = {case["case_id"]: case for case in dataset_cases}
     expected_files = {f"{model_key}.jsonl" for model_key in expected_models}
@@ -545,15 +599,16 @@ def _summarize_bucket(records: Sequence[dict[str, Any]]) -> dict[str, Any]:
 def build_summary_dataframe(
     scored_records: Sequence[dict[str, Any]],
     dataset_cases: Sequence[dict[str, Any]],
-    expected_models: Sequence[str] = EXPECTED_MODELS,
+    expected_models: Sequence[str] | None = None,
 ) -> pd.DataFrame:
     """Build the model x condition main summary table."""
+    models = _ordered_models(scored_records, expected_models)
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for record in scored_records:
         grouped[(record["model_key"], record["condition"])].append(record)
 
     rows: list[dict[str, Any]] = []
-    for model_key in expected_models:
+    for model_key in models:
         for condition in CONDITIONS:
             bucket = grouped.get((model_key, condition), [])
             metrics = _summarize_bucket(bucket)
@@ -572,9 +627,10 @@ def build_summary_dataframe(
 
 def build_breakdown_dataframe(
     scored_records: Sequence[dict[str, Any]],
-    expected_models: Sequence[str] = EXPECTED_MODELS,
+    expected_models: Sequence[str] | None = None,
 ) -> pd.DataFrame:
     """Accuracy and invalid counts grouped by hops and negations per condition."""
+    models = _ordered_models(scored_records, expected_models)
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for record in scored_records:
         grouped[(record["model_key"], record["condition"])].append(record)
@@ -594,7 +650,7 @@ def build_breakdown_dataframe(
         ("negation_count", "negation_count", negation_values),
     )
     rows: list[dict[str, Any]] = []
-    for model_key in expected_models:
+    for model_key in models:
         for condition in CONDITIONS:
             bucket = grouped.get((model_key, condition), [])
             for breakdown_type, field, values in breakdown_specs:
@@ -647,10 +703,11 @@ def build_label_balance_dataframe(
 
 def build_flip_summary_dataframe(
     scored_records: Sequence[dict[str, Any]],
-    expected_models: Sequence[str] = EXPECTED_MODELS,
+    expected_models: Sequence[str] | None = None,
     case_ids: Sequence[str] | None = None,
 ) -> pd.DataFrame:
     """Count paired case-level transitions for the two adjacent condition pairs."""
+    models = _ordered_models(scored_records, expected_models)
     by_key = {
         (row["model_key"], row["condition"], row["case_id"]): row
         for row in scored_records
@@ -659,7 +716,7 @@ def build_flip_summary_dataframe(
         case_ids = sorted({row["case_id"] for row in scored_records})
 
     rows: list[dict[str, Any]] = []
-    for model_key in expected_models:
+    for model_key in models:
         for pair_id, from_condition, to_condition in PAIR_SPECS:
             counts: Counter[str] = Counter()
             for case_id in case_ids:
@@ -692,10 +749,11 @@ def build_flip_summary_dataframe(
 
 def build_case_flips_dataframe(
     scored_records: Sequence[dict[str, Any]],
-    expected_models: Sequence[str] = EXPECTED_MODELS,
+    expected_models: Sequence[str] | None = None,
     case_ids: Sequence[str] | None = None,
 ) -> pd.DataFrame:
     """List every case whose correctness changes between paired conditions."""
+    models = _ordered_models(scored_records, expected_models)
     by_key = {
         (row["model_key"], row["condition"], row["case_id"]): row
         for row in scored_records
@@ -704,7 +762,7 @@ def build_case_flips_dataframe(
         case_ids = sorted({row["case_id"] for row in scored_records})
 
     rows: list[dict[str, Any]] = []
-    for model_key in expected_models:
+    for model_key in models:
         for pair_id, from_condition, to_condition in PAIR_SPECS:
             for case_id in case_ids:
                 source = by_key.get((model_key, from_condition, case_id))
@@ -773,9 +831,10 @@ def assign_error_category(record: dict[str, Any]) -> str | None:
 
 def build_error_category_dataframe(
     scored_records: Sequence[dict[str, Any]],
-    expected_models: Sequence[str] = EXPECTED_MODELS,
+    expected_models: Sequence[str] | None = None,
 ) -> pd.DataFrame:
     """Count primary error categories per model x condition (all six columns)."""
+    models = _ordered_models(scored_records, expected_models)
     grouped: dict[tuple[str, str], list[dict[str, Any]]] = defaultdict(list)
     for record in scored_records:
         if not record.get("is_correct"):
@@ -783,7 +842,7 @@ def build_error_category_dataframe(
 
     columns = ["model_key", "condition", *ERROR_CATEGORIES, "total_incorrect"]
     rows: list[dict[str, Any]] = []
-    for model_key in expected_models:
+    for model_key in models:
         for condition in CONDITIONS:
             bucket = grouped.get((model_key, condition), [])
             counts: Counter[str] = Counter()
@@ -958,10 +1017,11 @@ def write_error_analysis_markdown(
     scored_records: Sequence[dict[str, Any]],
     error_counts_df: pd.DataFrame,
     path: Path,
-    expected_models: Sequence[str] = EXPECTED_MODELS,
+    expected_models: Sequence[str] | None = None,
     case_ids: Sequence[str] | None = None,
 ) -> Path:
     """Write the categorized error pack with counts and unedited examples."""
+    models = _ordered_models(scored_records, expected_models)
     if case_ids is None:
         case_ids = sorted({row["case_id"] for row in scored_records})
     by_key = {
@@ -971,7 +1031,7 @@ def write_error_analysis_markdown(
 
     degraded_distractor: list[dict[str, Any]] = []
     degraded_keys: set[tuple[str, str]] = set()
-    for model_key in expected_models:
+    for model_key in models:
         for case_id in case_ids:
             source = by_key.get((model_key, "TR-Ordered", case_id))
             target = by_key.get((model_key, "TR-Distractor", case_id))
@@ -1135,6 +1195,7 @@ MODEL_COLORS: dict[str, str] = {
     "qwen25_7b": "#1F77B4",
     "trendyol_7b": "#D62728",
     "qwen3_4b": "#2CA02C",
+    "cosmos_gemma_9b": "#8E44AD",
 }
 FLIP_COLORS: dict[str, str] = {
     "C->C": "#2E7D32",
@@ -1176,7 +1237,14 @@ def plot_accuracy_by_model_condition(
 ) -> Path:
     """Figure 1: grouped bars of primary accuracy with majority baseline."""
     _apply_plot_style()
-    models = list(EXPECTED_MODELS)
+    present = {
+        row["model_key"]
+        for _, row in summary_df.iterrows()
+        if isinstance(row.get("model_key"), str)
+    }
+    models = [m for m in CANONICAL_MODELS if m in present]
+    models.extend(sorted(present - set(models)))
+    display_labels = [MODEL_DISPLAY_NAMES.get(model, model) for model in models]
     conditions = list(CONDITIONS)
     lookup = {
         (row["model_key"], row["condition"]): float(row["accuracy_pct"])
@@ -1184,7 +1252,10 @@ def plot_accuracy_by_model_condition(
     }
     x = np.arange(len(models))
     width = 0.8 / len(conditions)
-    fig, ax = plt.subplots(figsize=(11.5, 6.2), constrained_layout=True)
+    fig, ax = plt.subplots(
+        figsize=(max(11.5, 2.9 * max(1, len(models)) + 2.6), 6.2),
+        constrained_layout=True,
+    )
     for index, condition in enumerate(conditions):
         offset = (index - (len(conditions) - 1) / 2.0) * width
         values = [lookup.get((model, condition), 0.0) for model in models]
@@ -1218,7 +1289,7 @@ def plot_accuracy_by_model_condition(
         zorder=4,
     )
     ax.set_xticks(x)
-    ax.set_xticklabels(models)
+    ax.set_xticklabels(display_labels, fontsize=9)
     ax.set_xlabel("Model")
     ax.set_ylabel("Primary accuracy (%)")
     max_value = max(list(lookup.values()) or [0.0])
@@ -1241,8 +1312,15 @@ def plot_label_distribution_and_invalid(
 ) -> Path:
     """Figure 2: 100% stacked predicted-label + INVALID shares vs 50/50 line."""
     _apply_plot_style()
+    present = {
+        row["model_key"]
+        for _, row in summary_df.iterrows()
+        if isinstance(row.get("model_key"), str)
+    }
+    ordered_models = [m for m in CANONICAL_MODELS if m in present]
+    ordered_models.extend(sorted(present - set(ordered_models)))
     ordered_rows = []
-    for model in EXPECTED_MODELS:
+    for model in ordered_models:
         for condition in CONDITIONS:
             matches = summary_df[
                 (summary_df["model_key"] == model)
@@ -1255,7 +1333,8 @@ def plot_label_distribution_and_invalid(
     invalid: list[float] = []
     for row in ordered_rows:
         total = float(row["total"])
-        labels.append(f"{row['model_key']}\n{row['condition']}")
+        model_label = MODEL_DISPLAY_NAMES.get(row["model_key"], row["model_key"])
+        labels.append(f"{model_label}\n{row['condition']}")
         if total > 0:
             positive.append(100.0 * float(row["pred_positive_count"]) / total)
             negative.append(100.0 * float(row["pred_negative_count"]) / total)
@@ -1266,7 +1345,10 @@ def plot_label_distribution_and_invalid(
             invalid.append(0.0)
 
     x = np.arange(len(labels))
-    fig, ax = plt.subplots(figsize=(14.0, 6.4), constrained_layout=True)
+    fig, ax = plt.subplots(
+        figsize=(max(14.0, 1.05 * max(1, len(labels)) + 1.4), 6.4),
+        constrained_layout=True,
+    )
     series = (
         ("Positive (FAVOR / DESTEK)", positive, "#2E7D32"),
         ("Negative (AGAINST / KARŞI)", negative, "#C62828"),
@@ -1309,7 +1391,7 @@ def plot_label_distribution_and_invalid(
         zorder=5,
     )
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=8)
+    ax.set_xticklabels(labels, fontsize=8 if len(labels) <= 12 else 7.2)
     ax.set_ylim(0, 100)
     ax.set_ylabel("Share of all expected cases (%)")
     ax.set_title("Predicted label distribution and INVALID share by model and condition")
@@ -1328,7 +1410,19 @@ def plot_accuracy_by_hops_and_negations(
 ) -> Path:
     """Figure 3: two-panel accuracy vs hop depth and negation count per model."""
     _apply_plot_style()
-    fig, axes = plt.subplots(1, 2, figsize=(13.5, 5.6), constrained_layout=True)
+    present = {
+        row["model_key"]
+        for _, row in breakdown_df.iterrows()
+        if isinstance(row.get("model_key"), str)
+    }
+    models = [m for m in CANONICAL_MODELS if m in present]
+    models.extend(sorted(present - set(models)))
+    fig, axes = plt.subplots(
+        1,
+        2,
+        figsize=(max(13.5, 3.2 * max(1, len(models)) + 4.0), 5.8),
+        constrained_layout=True,
+    )
     panel_specs = (
         ("hops", "Hop depth", axes[0]),
         ("negation_count", "Negation count", axes[1]),
@@ -1338,7 +1432,7 @@ def plot_accuracy_by_hops_and_negations(
     for breakdown_type, x_label, ax in panel_specs:
         subset = breakdown_df[breakdown_df["breakdown_type"] == breakdown_type]
         values = sorted({int(value) for value in subset["value"].dropna().tolist()})
-        for model in EXPECTED_MODELS:
+        for model in models:
             model_subset = subset[subset["model_key"] == model]
             y_values: list[float] = []
             x_points: list[int] = []
@@ -1350,19 +1444,20 @@ def plot_accuracy_by_hops_and_negations(
                 correct = float(bucket["correct"].sum())
                 x_points.append(value)
                 y_values.append(100.0 * correct / total if total > 0 else 0.0)
+            model_label = MODEL_DISPLAY_NAMES.get(model, model)
             (line,) = ax.plot(
                 x_points,
                 y_values,
                 marker="o",
                 markersize=5.5,
                 linewidth=2.0,
-                color=MODEL_COLORS[model],
-                label=model,
+                color=MODEL_COLORS.get(model, "#7F7F7F"),
+                label=model_label,
                 zorder=3,
             )
-            if model not in legend_labels:
+            if model_label not in legend_labels:
                 handles.append(line)
-                legend_labels.append(model)
+                legend_labels.append(model_label)
         ax.set_xticks(values if values else [0])
         ax.set_xlabel(x_label)
         ax.set_ylabel("Accuracy (%) — averaged across conditions")
@@ -1395,12 +1490,16 @@ def plot_condition_flips(flip_summary_df: pd.DataFrame, path: Path) -> Path:
         "TR-Ordered->TR-Distractor": "TR->Distractor",
     }
     labels = [
-        f"{row['model_key']}\n{pair_short.get(row['pair_id'], row['pair_id'])}"
+        f"{MODEL_DISPLAY_NAMES.get(row['model_key'], row['model_key'])}\n"
+        f"{pair_short.get(row['pair_id'], row['pair_id'])}"
         for _, row in flip_summary_df.iterrows()
     ]
     x = np.arange(len(labels))
     transitions = ("C->C", "C->I", "I->C", "I->I")
-    fig, ax = plt.subplots(figsize=(12.5, 6.2), constrained_layout=True)
+    fig, ax = plt.subplots(
+        figsize=(max(12.5, 1.5 * max(1, len(labels)) + 3.5), 6.2),
+        constrained_layout=True,
+    )
     bottoms = np.zeros(len(labels))
     for transition in transitions:
         values = np.asarray(
@@ -1438,7 +1537,7 @@ def plot_condition_flips(flip_summary_df: pd.DataFrame, path: Path) -> Path:
     )
     max_total = max(totals) if totals else 0.0
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=8.5)
+    ax.set_xticklabels(labels, fontsize=8.5 if len(labels) <= 6 else 7.8)
     ax.set_ylabel("Number of cases")
     ax.set_ylim(0, max_total + 0.8 if max_total > 0 else 1.0)
     ax.set_title("Case-level correctness transitions across condition pairs")
@@ -1456,12 +1555,18 @@ def plot_direct_vs_cot(cot_comparison_df: pd.DataFrame, path: Path) -> Path:
     """Figure 5: Direct vs CoT accuracy, signed delta, and invalid counts."""
     _apply_plot_style()
     labels = [
-        f"{row['model_key']}\n{row['condition']}"
+        f"{MODEL_DISPLAY_NAMES.get(row['model_key'], row['model_key'])}\n"
+        f"{row['condition']}"
         for _, row in cot_comparison_df.iterrows()
     ]
     x = np.arange(len(labels))
     width = 0.38
-    fig, axes = plt.subplots(1, 3, figsize=(19.0, 6.4), constrained_layout=True)
+    fig, axes = plt.subplots(
+        1,
+        3,
+        figsize=(max(19.0, 1.15 * max(1, len(labels)) + 5.5), 6.8),
+        constrained_layout=True,
+    )
 
     ax = axes[0]
     direct_acc = cot_comparison_df["direct_accuracy_pct"].astype(float).tolist()
@@ -1561,7 +1666,9 @@ def plot_direct_vs_cot(cot_comparison_df: pd.DataFrame, path: Path) -> Path:
 
     for ax in axes:
         ax.set_xticks(x)
-        ax.set_xticklabels(labels, fontsize=7.5, rotation=20, ha="right")
+        ax.set_xticklabels(
+            labels, fontsize=7.5 if len(labels) <= 12 else 6.8, rotation=20, ha="right"
+        )
         ax.grid(axis="y", alpha=0.25, zorder=0)
     fig.suptitle(
         "Optional Direct vs CoT comparison (improvements and regressions)",
@@ -1632,7 +1739,10 @@ def run_analysis(
 ) -> dict[str, Any]:
     """Run the full scoring, table, error-pack, and figure pipeline."""
     dataset_cases = load_dataset_cases(dataset_path)
-    scored_records = load_and_score_records(dataset_cases, raw_dir)
+    expected_models = resolve_expected_models(raw_dir)
+    scored_records = load_and_score_records(
+        dataset_cases, raw_dir, expected_models=expected_models
+    )
     case_ids = [case["case_id"] for case in dataset_cases]
 
     scored_path = Path(scored_dir)
@@ -1645,7 +1755,9 @@ def run_analysis(
         scored_df, scored_path / "scored_records.csv", SCORED_COLUMNS
     )
 
-    summary_df = build_summary_dataframe(scored_records, dataset_cases)
+    summary_df = build_summary_dataframe(
+        scored_records, dataset_cases, expected_models=expected_models
+    )
     summary_csv_path = _write_csv(
         summary_df, scored_path / "summary_metrics.csv", SUMMARY_COLUMNS
     )
@@ -1653,7 +1765,9 @@ def run_analysis(
         summary_df, dataset_cases, scored_path / "summary_metrics.md"
     )
 
-    breakdown_df = build_breakdown_dataframe(scored_records)
+    breakdown_df = build_breakdown_dataframe(
+        scored_records, expected_models=expected_models
+    )
     breakdown_csv_path = _write_csv(
         breakdown_df,
         scored_path / "breakdown_hops_negations.csv",
@@ -1661,7 +1775,7 @@ def run_analysis(
     )
 
     flip_summary_df = build_flip_summary_dataframe(
-        scored_records, case_ids=case_ids
+        scored_records, expected_models=expected_models, case_ids=case_ids
     )
     flip_summary_path = _write_csv(
         flip_summary_df,
@@ -1669,17 +1783,20 @@ def run_analysis(
         FLIP_SUMMARY_COLUMNS,
     )
     case_flips_df = build_case_flips_dataframe(
-        scored_records, case_ids=case_ids
+        scored_records, expected_models=expected_models, case_ids=case_ids
     )
     case_flips_path = _write_csv(
         case_flips_df, scored_path / "case_flips.csv", CASE_FLIP_COLUMNS
     )
 
-    error_counts_df = build_error_category_dataframe(scored_records)
+    error_counts_df = build_error_category_dataframe(
+        scored_records, expected_models=expected_models
+    )
     error_markdown_path = write_error_analysis_markdown(
         scored_records,
         error_counts_df,
         scored_path / "error_analysis_candidates.md",
+        expected_models=expected_models,
         case_ids=case_ids,
     )
 
@@ -1713,9 +1830,14 @@ def run_analysis(
     if cot_dir is not None:
         cot_path = Path(cot_dir)
         if _cot_directory_has_jsonl(cot_path):
-            cot_records = load_and_score_records(dataset_cases, cot_path)
+            cot_expected_models = resolve_expected_models(cot_path)
+            cot_records = load_and_score_records(
+                dataset_cases, cot_path, expected_models=cot_expected_models
+            )
             cot_summary_df = build_summary_dataframe(
-                cot_records, dataset_cases
+                cot_records,
+                dataset_cases,
+                expected_models=cot_expected_models,
             )
             cot_comparison_df = build_cot_comparison_dataframe(
                 summary_df, cot_summary_df
@@ -1785,6 +1907,7 @@ def run_analysis(
     )
 
     return {
+        "expected_models": tuple(expected_models),
         "scored_records_path": scored_csv_path,
         "summary_csv_path": summary_csv_path,
         "summary_md_path": summary_md_path,

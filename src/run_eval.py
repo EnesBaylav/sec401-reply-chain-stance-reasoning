@@ -42,6 +42,7 @@ MODEL_REGISTRY: dict[str, str] = {
     "qwen25_7b": "Qwen/Qwen2.5-7B-Instruct",
     "trendyol_7b": "Trendyol/Trendyol-LLM-7B-chat-v4.1.0",
     "qwen3_4b": "Qwen/Qwen3-4B-Instruct-2507",
+    "cosmos_gemma_9b": "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1",
 }
 
 DEFAULT_CONDITIONS: tuple[str, ...] = (
@@ -78,6 +79,7 @@ JSONL_RECORD_FIELDS: tuple[str, ...] = (
     "latency_sec",
     "timestamp_utc",
     "max_new_tokens",
+    "chat_template_system_fallback",
 )
 
 _REQUIRED_CASE_STR_FIELDS: tuple[str, ...] = (
@@ -248,6 +250,66 @@ def build_eval_items(
     return items
 
 
+def _is_system_role_template_error(exc: BaseException) -> bool:
+    """Return True only for chat-template errors caused by an unsupported system role."""
+    message = str(exc).lower()
+    if "system" not in message:
+        return False
+    type_names = {cls.__name__ for cls in type(exc).__mro__}
+    if not (type_names & {"TemplateError", "ValueError"}):
+        return False
+    return any(
+        phrase in message
+        for phrase in (
+            "system role",
+            "system message",
+            "system prompt",
+            "not supported",
+            "unsupported",
+            "not allowed",
+            "does not support",
+            "only supports",
+        )
+    )
+
+
+def render_chat_prompt(
+    tokenizer: Any, system_prompt: str, user_prompt: str
+) -> tuple[str, bool]:
+    """Render system+user messages, falling back for Gemma-2-style templates.
+
+    Standard tokenizers keep the exact ``[system, user]`` message layout and
+    return ``(rendered_text, False)``. If rendering raises a Jinja
+    ``TemplateError`` / ``ValueError`` indicating that the system role is not
+    supported, the system prompt is merged into a single user message and
+    ``(rendered_text, True)`` is returned. Unrelated exceptions propagate.
+    """
+    standard_messages = [
+        {"role": "system", "content": system_prompt},
+        {"role": "user", "content": user_prompt},
+    ]
+    try:
+        rendered = tokenizer.apply_chat_template(
+            standard_messages,
+            tokenize=False,
+            add_generation_prompt=True,
+        )
+        return str(rendered), False
+    except Exception as exc:
+        if not _is_system_role_template_error(exc):
+            raise
+
+    fallback_messages = [
+        {"role": "user", "content": f"{system_prompt}\n\n{user_prompt}"}
+    ]
+    rendered = tokenizer.apply_chat_template(
+        fallback_messages,
+        tokenize=False,
+        add_generation_prompt=True,
+    )
+    return str(rendered), True
+
+
 # ---------------------------------------------------------------------------
 # Crash-safe JSONL checkpointing and resume
 # ---------------------------------------------------------------------------
@@ -333,6 +395,7 @@ def build_record(
     max_new_tokens: int,
     quantization: str = DEFAULT_QUANTIZATION,
     prompt_mode: str = DEFAULT_PROMPT_MODE,
+    chat_template_system_fallback: bool = False,
 ) -> dict[str, Any]:
     """Build one raw-result record without modifying ``raw_output``."""
     if quantization not in QUANTIZATION_CHOICES:
@@ -362,6 +425,7 @@ def build_record(
         "latency_sec": float(latency_sec),
         "timestamp_utc": utc_now(),
         "max_new_tokens": int(max_new_tokens),
+        "chat_template_system_fallback": bool(chat_template_system_fallback),
     }
 
 
@@ -482,6 +546,35 @@ def update_env_info(
         os.fsync(handle.fileno())
     os.replace(tmp_path, env_path)
     return env_path
+
+
+def update_model_env_info(
+    out_dir: Path,
+    model_key: str,
+    *,
+    quantization: str = DEFAULT_QUANTIZATION,
+    prompt_mode: str = DEFAULT_PROMPT_MODE,
+) -> Path:
+    """Write per-model ``env_info_<model_key>.json`` beside ``env_info.json``.
+
+    This preserves run metadata for each model when several models share an
+    output directory, without overwriting the combined ``env_info.json``.
+    """
+    if model_key not in MODEL_REGISTRY:
+        raise ValueError(f"unknown model key: {model_key!r}")
+    out_dir = Path(out_dir)
+    model_env_path = out_dir / f"env_info_{model_key}.json"
+    info = collect_env_info(
+        [model_key], quantization=quantization, prompt_mode=prompt_mode
+    )
+    tmp_path = out_dir / f".env_info_{model_key}.json.tmp"
+    content = json.dumps(info, ensure_ascii=False, indent=2) + "\n"
+    with tmp_path.open("w", encoding="utf-8", newline="\n") as handle:
+        handle.write(content)
+        handle.flush()
+        os.fsync(handle.fileno())
+    os.replace(tmp_path, model_env_path)
+    return model_env_path
 
 
 # ---------------------------------------------------------------------------
@@ -738,12 +831,19 @@ def run_model(
             f"prompt_mode={prompt_mode} pending={len(pending)} "
             f"skipped={skipped}"
         )
+        fallback_noted = False
         for position, item in enumerate(pending, start=1):
-            prompt_text = tokenizer.apply_chat_template(
-                item["messages"],
-                tokenize=False,
-                add_generation_prompt=True,
+            system_prompt = item["messages"][0]["content"]
+            user_prompt = item["messages"][1]["content"]
+            prompt_text, used_system_fallback = render_chat_prompt(
+                tokenizer, system_prompt, user_prompt
             )
+            if used_system_fallback and not fallback_noted:
+                print(
+                    f"[{model_key}] chat template rejected the system role; "
+                    "merging system prompt into the user message."
+                )
+                fallback_noted = True
             inputs = tokenizer(
                 prompt_text,
                 return_tensors="pt",
@@ -780,6 +880,7 @@ def run_model(
                 max_new_tokens=max_new_tokens,
                 quantization=quantization,
                 prompt_mode=prompt_mode,
+                chat_template_system_fallback=used_system_fallback,
             )
             append_jsonl_record(jsonl_path, record)
             generated_count += 1
@@ -828,13 +929,19 @@ def build_parser() -> argparse.ArgumentParser:
         "--model-key",
         choices=[*MODEL_REGISTRY.keys(), "all"],
         required=True,
-        help="Model registry key, or 'all' to run all three models sequentially",
+        help=(
+            "Model registry key, or 'all' to run every registered model "
+            "sequentially"
+        ),
     )
     parser.add_argument(
         "--out-dir",
         type=Path,
         required=True,
-        help="Directory for <model_key>.jsonl and env_info.json",
+        help=(
+            "Directory for <model_key>.jsonl, env_info.json, and "
+            "env_info_<model_key>.json"
+        ),
     )
     parser.add_argument(
         "--max-new-tokens",
@@ -948,6 +1055,18 @@ def main(argv: list[str] | None = None) -> int:
     except OSError as exc:
         parser.error(f"could not write env_info.json: {exc}")
     print(f"Environment info: {env_path}")
+
+    if args.model_key != "all":
+        try:
+            model_env_path = update_model_env_info(
+                args.out_dir,
+                args.model_key,
+                quantization=args.quantization,
+                prompt_mode=args.prompt_mode,
+            )
+        except (OSError, ValueError) as exc:
+            parser.error(f"could not write per-model env_info: {exc}")
+        print(f"Model environment info: {model_env_path}")
 
     for model_key in model_keys:
         try:

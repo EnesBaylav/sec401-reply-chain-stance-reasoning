@@ -1173,6 +1173,7 @@ def test_run_eval_model_registry_and_defaults() -> None:
         "qwen25_7b": "Qwen/Qwen2.5-7B-Instruct",
         "trendyol_7b": "Trendyol/Trendyol-LLM-7B-chat-v4.1.0",
         "qwen3_4b": "Qwen/Qwen3-4B-Instruct-2507",
+        "cosmos_gemma_9b": "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1",
     }
     assert run_eval.DEFAULT_CONDITIONS == (
         "EN-Ordered",
@@ -1196,11 +1197,109 @@ def test_run_eval_model_registry_and_defaults() -> None:
         "latency_sec",
         "timestamp_utc",
         "max_new_tokens",
+        "chat_template_system_fallback",
     )
     assert run_eval.QUANTIZATION_CHOICES == ("4bit", "8bit", "fp16")
     assert run_eval.PROMPT_MODE_CHOICES == ("direct", "cot")
     assert run_eval.DEFAULT_QUANTIZATION == "8bit"
     assert run_eval.DEFAULT_PROMPT_MODE == "direct"
+
+
+def test_render_chat_prompt_prefers_standard_system_message() -> None:
+    calls: list[list[dict[str, str]]] = []
+
+    class StandardTokenizer:
+        def apply_chat_template(
+            self,
+            messages: list[dict[str, str]],
+            *,
+            tokenize: bool = False,
+            add_generation_prompt: bool = True,
+        ) -> str:
+            calls.append([dict(message) for message in messages])
+            return "<system>sys</system><user>usr</user>"
+
+    tokenizer = StandardTokenizer()
+    text, used_system_fallback = run_eval.render_chat_prompt(
+        tokenizer, "sys", "usr"
+    )
+    assert (text, used_system_fallback) == (
+        "<system>sys</system><user>usr</user>",
+        False,
+    )
+    assert calls == [
+        [
+            {"role": "system", "content": "sys"},
+            {"role": "user", "content": "usr"},
+        ]
+    ]
+
+
+def test_render_chat_prompt_falls_back_when_system_role_is_unsupported() -> None:
+    from jinja2.exceptions import TemplateError
+
+    calls: list[list[dict[str, str]]] = []
+
+    class GemmaStyleTokenizer:
+        def apply_chat_template(
+            self,
+            messages: list[dict[str, str]],
+            *,
+            tokenize: bool = False,
+            add_generation_prompt: bool = True,
+        ) -> str:
+            calls.append([dict(message) for message in messages])
+            if any(message["role"] == "system" for message in messages):
+                raise TemplateError("System role not supported")
+            return f"<start_of_turn>user\n{messages[0]['content']}<end_of_turn>\n<start_of_turn>model\n"
+
+    tokenizer = GemmaStyleTokenizer()
+    text, used_system_fallback = run_eval.render_chat_prompt(
+        tokenizer, "SYS", "USR"
+    )
+    assert used_system_fallback is True
+    assert "SYS\n\nUSR" in text
+    assert calls[-1] == [{"role": "user", "content": "SYS\n\nUSR"}]
+
+
+def test_run_eval_single_model_writes_shared_and_per_model_env_info(
+    tmp_path: Path, monkeypatch: pytest.MonkeyPatch, capsys: pytest.CaptureFixture[str]
+) -> None:
+    out_dir = tmp_path / "single_env"
+    recorded_calls: list[tuple[Any, ...]] = []
+
+    def fake_run_model(*args: Any, **kwargs: Any) -> dict[str, Any]:
+        recorded_calls.append((args, kwargs))
+        return {"model_key": "cosmos_gemma_9b", "generated": 0}
+
+    monkeypatch.setattr(run_eval, "run_model", fake_run_model)
+    rc = run_eval.main(
+        [
+            "--dataset",
+            str(PILOT_PATH),
+            "--model-key",
+            "cosmos_gemma_9b",
+            "--out-dir",
+            str(out_dir),
+        ]
+    )
+    assert rc == 0
+    assert len(recorded_calls) == 1
+    shared = json.loads((out_dir / "env_info.json").read_text(encoding="utf-8"))
+    per_model_path = out_dir / "env_info_cosmos_gemma_9b.json"
+    per_model = json.loads(per_model_path.read_text(encoding="utf-8"))
+    assert shared["selected_model_keys"] == ["cosmos_gemma_9b"]
+    assert per_model["selected_model_keys"] == ["cosmos_gemma_9b"]
+    assert per_model["selected_model_ids"] == {
+        "cosmos_gemma_9b": "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1"
+    }
+    assert per_model["model_ids"]["cosmos_gemma_9b"] == (
+        "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1"
+    )
+    assert sorted(path.name for path in out_dir.iterdir()) == [
+        "env_info.json",
+        "env_info_cosmos_gemma_9b.json",
+    ]
 
 
 def test_run_eval_build_items_maps_locked_messages_and_metadata(
@@ -1293,7 +1392,11 @@ def test_run_eval_dry_run_all_models_needs_no_gpu_and_writes_no_outputs(
     assert "cases=8 | conditions=3 | planned_prompts=24" in output
     for model_key, model_id in run_eval.MODEL_REGISTRY.items():
         assert f"model_key={model_key} model_id={model_id}" in output
-    assert output.count("messages_validated=24 completed_skipped=0 pending=24") == 3
+    assert (
+        output.count("messages_validated=24 completed_skipped=0 pending=24")
+        == len(run_eval.MODEL_REGISTRY)
+    )
+    assert "model_key=cosmos_gemma_9b model_id=ytu-ce-cosmos/Turkish-Gemma-9b-v0.1" in output
     assert "no JSONL records written, no env_info.json written" in output
 
     assert out_dir.is_dir()
@@ -1658,6 +1761,10 @@ def test_colab_notebook_is_valid_json_and_has_required_sections() -> None:
         "MAX_NEW_TOKENS",
     ):
         assert needle in combined, f"missing notebook content: {needle!r}"
+
+    assert 'MODELS = ["cosmos_gemma_9b"]' in combined
+    assert "cosmos_gemma_9b" in combined
+    assert "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1" in combined
 
     # Cell 5 must not wrap display() in print(), which printed ``None``; the
     # repository src path must be converted to str before sys.path insertion.

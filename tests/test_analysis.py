@@ -25,6 +25,7 @@ import diagnostics as diag  # noqa: E402
 import scorer as strict_scorer  # noqa: E402
 
 MODELS = ("qwen25_7b", "trendyol_7b", "qwen3_4b")
+ALL_MODELS = (*MODELS, "cosmos_gemma_9b")
 CONDITIONS = ("EN-Ordered", "TR-Ordered", "TR-Distractor")
 
 CASES: list[dict[str, Any]] = [
@@ -83,10 +84,12 @@ def _correct_raw(case: dict[str, Any], condition: str) -> str:
     return f"{prefix}: {label}"
 
 
-def _make_plan() -> dict[tuple[str, str, str], dict[str, Any]]:
+def _make_plan(
+    models: tuple[str, ...] = MODELS,
+) -> dict[tuple[str, str, str], dict[str, Any]]:
     """Build the direct-run oracle, then apply explicit error/flip overrides."""
     plan: dict[tuple[str, str, str], dict[str, Any]] = {}
-    for model in MODELS:
+    for model in models:
         for condition in CONDITIONS:
             for case in CASES:
                 plan[(model, condition, case["case_id"])] = {
@@ -159,16 +162,22 @@ def _make_plan() -> dict[tuple[str, str, str], dict[str, Any]]:
     return plan
 
 
-MODEL_LATENCY = {"qwen25_7b": 0.5, "trendyol_7b": 0.7, "qwen3_4b": 0.9}
+MODEL_LATENCY = {
+    "qwen25_7b": 0.5,
+    "trendyol_7b": 0.7,
+    "qwen3_4b": 0.9,
+    "cosmos_gemma_9b": 1.1,
+}
 
 
 def _raw_records(
     plan: dict[tuple[str, str, str], dict[str, Any]],
     *,
     prompt_mode: str = "direct",
+    models: tuple[str, ...] = MODELS,
 ) -> dict[str, list[dict[str, Any]]]:
-    by_model: dict[str, list[dict[str, Any]]] = {model: [] for model in MODELS}
-    for model in MODELS:
+    by_model: dict[str, list[dict[str, Any]]] = {model: [] for model in models}
+    for model in models:
         for condition in CONDITIONS:
             for case in CASES:
                 spec = plan[(model, condition, case["case_id"])]
@@ -584,10 +593,10 @@ def test_breakdown_flips_and_error_bucket_counts_are_exact(
     )
 
 
-def _write_cot_dir(cot_dir: Path) -> None:
+def _write_cot_dir(cot_dir: Path, models: tuple[str, ...] = MODELS) -> None:
     plan = {
         key: {**spec, "max_new_tokens": 512}
-        for key, spec in _make_plan().items()
+        for key, spec in _make_plan(models).items()
     }
 
     def override(model: str, condition: str, case_id: str, raw: str, tokens: int) -> None:
@@ -610,7 +619,11 @@ def _write_cot_dir(cot_dir: Path) -> None:
     )
     override("trendyol_7b", "TR-Distractor", "case_001", "ANSWER: FAVOR", 2)
     # qwen3_4b intentionally stays unchanged, producing zero deltas.
-    _write_raw_dir(cot_dir, _raw_records(plan, prompt_mode="cot"))
+    _write_raw_dir(
+        cot_dir,
+        _raw_records(plan, prompt_mode="cot", models=models),
+        models=models,
+    )
 
 
 def test_pipeline_with_cot_adds_comparison_csv_and_figure(
@@ -1084,3 +1097,186 @@ def test_explorer_html_exists_and_references_data_bundle() -> None:
     html = html_path.read_text(encoding="utf-8")
     assert '<script src="explorer_data.js"></script>' in html
     assert "window.EXPLORER_DATA" in html
+
+
+# ---------------------------------------------------------------------------
+# Step 4: Optional 4th model (cosmos_gemma_9b) end-to-end support
+# ---------------------------------------------------------------------------
+
+
+def test_run_analysis_with_four_models_including_cosmos_gemma_9b(
+    tmp_path: Path,
+) -> None:
+    dataset = tmp_path / "dataset.json"
+    _write_dataset(dataset)
+    raw_dir = tmp_path / "raw_four"
+    plan = _make_plan(ALL_MODELS)
+    _write_raw_dir(
+        raw_dir,
+        _raw_records(plan, models=ALL_MODELS),
+        models=ALL_MODELS,
+    )
+    cot_dir = tmp_path / "raw_cot_four"
+    _write_cot_dir(cot_dir, models=ALL_MODELS)
+
+    assert ar.resolve_expected_models(raw_dir) == ALL_MODELS
+    assert ar.resolve_expected_models(cot_dir) == ALL_MODELS
+    assert ar.resolve_expected_models(tmp_path / "no_such_dir") == MODELS
+
+    scored_dir = tmp_path / "scored_four"
+    figures_dir = tmp_path / "figures_four"
+    result = ar.run_analysis(
+        dataset_path=dataset,
+        raw_dir=raw_dir,
+        scored_dir=scored_dir,
+        figures_dir=figures_dir,
+        cot_dir=cot_dir,
+    )
+
+    assert result["expected_models"] == ALL_MODELS
+    scored = result["scored_records"]
+    assert len(scored) == len(ALL_MODELS) * len(CASES) * len(CONDITIONS) == 48
+    assert set(scored["model_key"]) == set(ALL_MODELS)
+    assert ar.MODEL_IDS["cosmos_gemma_9b"] == "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1"
+    assert ar.MODEL_DISPLAY_NAMES["cosmos_gemma_9b"] == "Cosmos-Gemma-9B"
+    assert len(set(ar.MODEL_COLORS.values())) == len(ar.MODEL_COLORS)
+    assert "cosmos_gemma_9b" in ar.MODEL_COLORS
+
+    summary = result["summary"]
+    assert len(summary) == len(ALL_MODELS) * len(CONDITIONS) == 12
+    assert set(summary["model_key"]) == set(ALL_MODELS)
+    cosmos_tr = _summary_row(summary, "cosmos_gemma_9b", "TR-Ordered")
+    assert cosmos_tr["total"] == len(CASES)
+    assert cosmos_tr["correct"] == len(CASES)
+    assert cosmos_tr["accuracy_pct"] == pytest.approx(100.0)
+    assert cosmos_tr["mean_latency_sec"] == pytest.approx(1.1)
+
+    assert len(result["breakdown"]) == len(ALL_MODELS) * len(CONDITIONS) * 7
+    assert len(result["flip_summary"]) == len(ALL_MODELS) * len(ar.PAIR_SPECS)
+    assert len(result["error_counts"]) == len(ALL_MODELS) * len(CONDITIONS)
+    assert len(result["cot_comparison"]) == len(ALL_MODELS) * len(CONDITIONS)
+    assert set(result["cot_comparison"]["model_key"]) == set(ALL_MODELS)
+    assert len(result["wilson_ci"]) == 2 * len(ALL_MODELS) * len(CONDITIONS)
+    assert len(result["statistical_tests"]) == len(ALL_MODELS) * 7 == 28
+    assert set(result["statistical_tests"]["model_key"]) == set(ALL_MODELS)
+    assert len(result["format_diagnostic"]) == 2 * len(ALL_MODELS) * len(CONDITIONS)
+    assert len(result["cot_trace_audit"]) == len(ALL_MODELS) * len(CONDITIONS)
+
+    for filename in (
+        "scored_records.csv",
+        "summary_metrics.csv",
+        "summary_metrics.md",
+        "breakdown_hops_negations.csv",
+        "flip_summary.csv",
+        "case_flips.csv",
+        "error_analysis_candidates.md",
+        "cot_comparison.csv",
+        "cot_trace_audit.csv",
+        "cot_trace_audit.md",
+        "wilson_ci_summary.csv",
+        "statistical_tests.csv",
+        "statistical_tests.md",
+        "format_vs_reasoning_diagnostic.csv",
+    ):
+        path = scored_dir / filename
+        assert path.is_file(), f"missing {filename}"
+        assert path.stat().st_size > 0
+
+    for index in range(1, 7):
+        path = result[f"fig{index}_path"]
+        assert path is not None
+        assert path.is_file(), f"missing fig{index}"
+        assert path.stat().st_size > 5000
+        assert _png_dpi(path) == 300
+
+
+def _write_explorer_logs(
+    directory: Path,
+    dataset_cases: list[dict[str, Any]],
+    models: tuple[str, ...],
+    *,
+    prompt_mode: str,
+) -> None:
+    directory.mkdir(parents=True, exist_ok=True)
+    max_tokens = 64 if prompt_mode == "direct" else 512
+    for model in models:
+        records: list[dict[str, Any]] = []
+        for case in dataset_cases:
+            for condition in CONDITIONS:
+                is_en = condition == "EN-Ordered"
+                ground_truth = case["ground_truth_en"] if is_en else case["ground_truth_tr"]
+                prefix = "ANSWER" if is_en else "CEVAP"
+                records.append(
+                    {
+                        "case_id": case["case_id"],
+                        "model_key": model,
+                        "model_id": ar.MODEL_IDS[model],
+                        "condition": condition,
+                        "prompt_mode": prompt_mode,
+                        "lang": "en" if is_en else "tr",
+                        "hops": case["hop_depth"],
+                        "negation_count": case["negation_count"],
+                        "ground_truth": ground_truth,
+                        "raw_output": f"{prefix}: {ground_truth}",
+                        "output_tokens": 2,
+                        "max_new_tokens": max_tokens,
+                    }
+                )
+        _write_jsonl(directory / f"{model}.jsonl", records)
+
+
+def test_build_explorer_payload_with_four_models_and_cosmos_metadata(
+    tmp_path: Path,
+) -> None:
+    dataset_path = ROOT / "data" / "test_60.json"
+    dataset = json.loads(dataset_path.read_text(encoding="utf-8"))
+    dataset_cases = dataset["cases"]
+
+    raw_dir = tmp_path / "raw_explorer_four"
+    cot_dir = tmp_path / "raw_cot_explorer_four"
+    _write_explorer_logs(
+        raw_dir, dataset_cases, ALL_MODELS, prompt_mode="direct"
+    )
+    _write_explorer_logs(cot_dir, dataset_cases, ALL_MODELS, prompt_mode="cot")
+
+    payload = be.build_explorer_payload(dataset_path, raw_dir, cot_dir=cot_dir)
+    meta = payload["meta"]
+    assert [model["key"] for model in meta["models"]] == list(ALL_MODELS)
+    cosmos_meta = meta["models"][-1]
+    assert cosmos_meta["label"] == "Cosmos-Gemma-9B"
+    assert cosmos_meta["model_id"] == "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1"
+    assert cosmos_meta["architecture"]
+    assert meta["count"] == 60
+    assert meta["has_cot"] is True
+    assert set(meta["summary"]["direct"]) == set(ALL_MODELS)
+    assert set(meta["summary"]["cot"]) == set(ALL_MODELS)
+    cosmos_summary = meta["summary"]["direct"]["cosmos_gemma_9b"]["TR-Ordered"]
+    assert cosmos_summary["correct"] == 60
+    assert cosmos_summary["total"] == 60
+    assert cosmos_summary["accuracy_pct"] == pytest.approx(100.0)
+    assert cosmos_summary["invalid"] == 0
+
+    first_case = payload["cases"][0]
+    for mode in ("direct", "cot"):
+        for condition in CONDITIONS:
+            pred = first_case["predictions"][mode]["cosmos_gemma_9b"][condition]
+            assert pred["is_valid"] is True
+            assert pred["is_correct"] is True
+
+    out_js = be.write_explorer_js(payload, tmp_path / "explorer_data.js")
+    text = out_js.read_text(encoding="utf-8")
+    prefix = "window.EXPLORER_DATA = "
+    json_body = text[text.index(prefix) + len(prefix) :].strip()
+    parsed = json.loads(json_body[:-1])
+    assert [model["key"] for model in parsed["meta"]["models"]] == list(ALL_MODELS)
+    assert parsed["meta"]["models"][-1]["architecture"]
+
+    # When cosmos_gemma_9b.jsonl is absent, the bundle stays at 3 models.
+    raw_three = tmp_path / "raw_explorer_three"
+    cot_three = tmp_path / "raw_cot_explorer_three"
+    _write_explorer_logs(raw_three, dataset_cases, MODELS, prompt_mode="direct")
+    _write_explorer_logs(cot_three, dataset_cases, MODELS, prompt_mode="cot")
+    payload_three = be.build_explorer_payload(
+        dataset_path, raw_three, cot_dir=cot_three
+    )
+    assert [model["key"] for model in payload_three["meta"]["models"]] == list(MODELS)

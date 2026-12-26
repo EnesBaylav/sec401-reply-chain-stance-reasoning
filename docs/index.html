@@ -89,11 +89,14 @@
     /* Summary Strip */
     .summary-strip {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
       gap: 10px;
       margin-top: 14px;
       padding-top: 14px;
       border-top: 1px solid var(--border);
+    }
+    .summary-strip.four-models {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .summary-tile {
       background: var(--surface-alt);
@@ -319,8 +322,11 @@
     /* Model cards */
     .models-grid {
       display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
+      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
       gap: 14px;
+    }
+    .models-grid.four-models {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
     }
     .model-card {
       background: var(--surface);
@@ -344,6 +350,17 @@
       font-family: var(--mono);
       font-size: 0.74rem;
       color: var(--muted);
+    }
+    .model-arch {
+      display: inline-block;
+      margin-top: 6px;
+      padding: 2px 7px;
+      border-radius: 5px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--muted);
+      font-size: 0.72rem;
+      font-weight: 600;
     }
     .mode-split {
       display: grid;
@@ -414,7 +431,8 @@
     }
 
     @media (max-width: 1024px) {
-      .models-grid, .summary-strip, .thread-box {
+      .models-grid, .summary-strip, .thread-box,
+      .models-grid.four-models, .summary-strip.four-models {
         grid-template-columns: 1fr;
       }
     }
@@ -518,6 +536,9 @@
       const elThread = document.getElementById("threadLines");
       const elQuery = document.getElementById("queryCard");
       const elModels = document.getElementById("modelsGrid");
+      const hasFourModels = DATA.meta.models.length >= 4;
+      elSummary.classList.toggle("four-models", hasFourModels);
+      elModels.classList.toggle("four-models", hasFourModels);
 
       function esc(str) {
         return String(str)
@@ -773,16 +794,20 @@
             Expected canonical label: <code>${isEn ? "ANSWER: " + esc(c.ground_truth_en) : "CEVAP: " + esc(c.ground_truth_tr)}</code>
           </p>`;
 
-        // 3 Model cards
+        // Model comparison cards (rendered for all models in the data bundle: 3 or 4)
         elModels.innerHTML = DATA.meta.models
           .map((m) => {
             const dPred = c.predictions.direct[m.key][activeCondition];
             const cPred = DATA.meta.has_cot ? c.predictions.cot[m.key][activeCondition] : null;
+            const archTag = m.architecture
+              ? `<div class="model-arch">${esc(m.architecture)}</div>`
+              : "";
             return `
               <article class="model-card">
                 <div class="model-card-head">
                   <h2>${esc(m.label)}</h2>
                   <div class="model-id">${esc(m.model_id)}</div>
+                  ${archTag}
                 </div>
                 <div class="mode-split">
                   ${renderModeBox("Direct (max 64 tok)", dPred)}

@@ -26,27 +26,59 @@ except ImportError:  # Direct CLI execution: ``python src/build_explorer.py``
     import diagnostics  # type: ignore[no-redef]
     import scorer  # type: ignore[no-redef]
 
-EXPECTED_MODELS: tuple[str, ...] = ("qwen25_7b", "trendyol_7b", "qwen3_4b")
+BASELINE_MODELS: tuple[str, ...] = ("qwen25_7b", "trendyol_7b", "qwen3_4b")
+OPTIONAL_MODELS: tuple[str, ...] = ("cosmos_gemma_9b",)
+CANONICAL_MODELS: tuple[str, ...] = (*BASELINE_MODELS, *OPTIONAL_MODELS)
+EXPECTED_MODELS: tuple[str, ...] = CANONICAL_MODELS
 MODEL_METADATA: dict[str, dict[str, str]] = {
     "qwen25_7b": {
         "key": "qwen25_7b",
         "label": "Qwen2.5-7B-Instruct",
         "model_id": "Qwen/Qwen2.5-7B-Instruct",
         "role": "Multilingual 7B Baseline",
+        "architecture": "Qwen2.5 7B",
     },
     "trendyol_7b": {
         "key": "trendyol_7b",
         "label": "Trendyol-LLM-7B-v4.1",
         "model_id": "Trendyol/Trendyol-LLM-7B-chat-v4.1.0",
         "role": "Turkish-Adapted 7B",
+        "architecture": "Qwen2.5 7B (Turkish-adapted)",
     },
     "qwen3_4b": {
         "key": "qwen3_4b",
         "label": "Qwen3-4B-Instruct-2507",
         "model_id": "Qwen/Qwen3-4B-Instruct-2507",
         "role": "Compact 4B Multilingual",
+        "architecture": "Qwen3 4B",
+    },
+    "cosmos_gemma_9b": {
+        "key": "cosmos_gemma_9b",
+        "label": "Cosmos-Gemma-9B",
+        "model_id": "ytu-ce-cosmos/Turkish-Gemma-9b-v0.1",
+        "role": "Turkish-Adapted 9B (Gemma-2)",
+        "architecture": "Gemma-2 9B",
     },
 }
+MODEL_DISPLAY_NAMES: dict[str, str] = {
+    key: metadata["label"] for key, metadata in MODEL_METADATA.items()
+}
+
+
+def resolve_explorer_models(
+    raw_dir: Path | str | None,
+    cot_dir: Path | str | None = None,
+) -> tuple[str, ...]:
+    """Return the baseline 3 models plus any optional model JSONL present."""
+    models = list(BASELINE_MODELS)
+    for optional_model in OPTIONAL_MODELS:
+        filename = f"{optional_model}.jsonl"
+        if any(
+            directory is not None and (Path(directory) / filename).is_file()
+            for directory in (raw_dir, cot_dir)
+        ):
+            models.append(optional_model)
+    return tuple(models)
 CONDITIONS: tuple[str, ...] = ("EN-Ordered", "TR-Ordered", "TR-Distractor")
 CONDITION_LANG: dict[str, str] = {
     "EN-Ordered": "en",
@@ -125,16 +157,17 @@ def build_explorer_payload(
 
     raw_path = Path(raw_dir)
     cot_path = Path(cot_dir) if cot_dir is not None else None
+    models = resolve_explorer_models(raw_path, cot_path)
 
-    direct_maps = {m: _load_jsonl_map(raw_path, m) for m in EXPECTED_MODELS}
-    cot_maps = {m: _load_jsonl_map(cot_path, m) for m in EXPECTED_MODELS}
+    direct_maps = {m: _load_jsonl_map(raw_path, m) for m in models}
+    cot_maps = {m: _load_jsonl_map(cot_path, m) for m in models}
     has_cot = any(bool(m_map) for m_map in cot_maps.values())
 
     # Accumulators for summary stats per (mode, model_key, condition)
     summary_counts: dict[tuple[str, str, str], dict[str, int]] = {}
     modes = ("direct", "cot") if has_cot else ("direct",)
     for mode in modes:
-        for m in EXPECTED_MODELS:
+        for m in models:
             for c in CONDITIONS:
                 summary_counts[(mode, m, c)] = {
                     "correct": 0,
@@ -158,7 +191,7 @@ def build_explorer_payload(
         has_cot_regression = False
         has_format_error = False
 
-        for m in EXPECTED_MODELS:
+        for m in models:
             predictions["direct"][m] = {}
             predictions["cot"][m] = {}
             for c in CONDITIONS:
@@ -245,7 +278,7 @@ def build_explorer_payload(
     summary_stats: dict[str, dict[str, dict[str, Any]]] = {}
     for mode in modes:
         summary_stats[mode] = {}
-        for m in EXPECTED_MODELS:
+        for m in models:
             summary_stats[mode][m] = {}
             for c in CONDITIONS:
                 counts = summary_counts[(mode, m, c)]
@@ -269,7 +302,7 @@ def build_explorer_payload(
             "seed": dataset.get("seed"),
             "count": len(explorer_cases),
             "has_cot": has_cot,
-            "models": [MODEL_METADATA[m] for m in EXPECTED_MODELS],
+            "models": [MODEL_METADATA[m] for m in models],
             "conditions": list(CONDITIONS),
             "summary": summary_stats,
         },

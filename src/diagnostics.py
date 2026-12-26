@@ -30,7 +30,23 @@ try:  # Package import (e.g. ``from src import diagnostics``)
 except ImportError:  # Direct CLI execution: ``python src/analyze_results.py``
     import scorer  # type: ignore[no-redef]
 
-EXPECTED_MODELS: tuple[str, ...] = ("qwen25_7b", "trendyol_7b", "qwen3_4b")
+BASELINE_MODELS: tuple[str, ...] = ("qwen25_7b", "trendyol_7b", "qwen3_4b")
+OPTIONAL_MODELS: tuple[str, ...] = ("cosmos_gemma_9b",)
+CANONICAL_MODELS: tuple[str, ...] = (*BASELINE_MODELS, *OPTIONAL_MODELS)
+EXPECTED_MODELS: tuple[str, ...] = CANONICAL_MODELS
+MODEL_DISPLAY_NAMES: dict[str, str] = {
+    "qwen25_7b": "Qwen2.5-7B-Instruct",
+    "trendyol_7b": "Trendyol-LLM-7B-v4.1",
+    "qwen3_4b": "Qwen3-4B-Instruct-2507",
+    "cosmos_gemma_9b": "Cosmos-Gemma-9B",
+}
+MODEL_LABELS = MODEL_DISPLAY_NAMES
+MODEL_COLORS: dict[str, str] = {
+    "qwen25_7b": "#1F77B4",
+    "trendyol_7b": "#D62728",
+    "qwen3_4b": "#2CA02C",
+    "cosmos_gemma_9b": "#8E44AD",
+}
 CONDITIONS: tuple[str, ...] = ("EN-Ordered", "TR-Ordered", "TR-Distractor")
 CONDITION_PAIRS: tuple[tuple[str, str, str], ...] = (
     ("EN-Ordered -> TR-Ordered", "EN-Ordered", "TR-Ordered"),
@@ -838,19 +854,25 @@ def plot_ci_and_significance(
     row_keys: list[tuple[str, str]] = [
         (row["model_key"], row["condition"]) for _, row in direct_df.iterrows()
     ]
-    labels = [f"{m}\n{c}" for m, c in row_keys]
+    labels = [
+        f"{MODEL_DISPLAY_NAMES.get(m, m)}\n{c}" for m, c in row_keys
+    ]
     y_pos = np.arange(len(row_keys))[::-1]
 
+    num_rows = max(1, len(row_keys))
+    scaled_height = max(6.8, 0.42 * num_rows + 2.2)
     if has_cot:
         fig, (ax_ci, ax_delta) = plt.subplots(
             1,
             2,
-            figsize=(14.5, 6.8),
+            figsize=(max(14.5, 13.0 + 0.15 * num_rows), scaled_height),
             gridspec_kw={"width_ratios": [1.35, 1.0]},
             sharey=True,
         )
     else:
-        fig, ax_ci = plt.subplots(1, 1, figsize=(9.5, 6.2))
+        fig, ax_ci = plt.subplots(
+            1, 1, figsize=(max(9.5, 8.5 + 0.12 * num_rows), scaled_height)
+        )
         ax_delta = None
 
     direct_color = "#3B6FB6"
