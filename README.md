@@ -10,7 +10,7 @@
 
 ## 1. Abstract & Research Questions
 
-Determining a speaker's stance in a nested online discussion requires multi-hop relational tracking: following explicit reply pointers from a root post through a sequence of agreement and disagreement edges while ignoring irrelevant side branches. We present a controlled diagnostic benchmark of 60 locked synthetic signed reply chains (`seed=2026`) spanning 3-, 4-, and 5-hop depths on 20 neutral fictional campus/civic topics, evaluated across three matched conditions (`EN-Ordered`, `TR-Ordered`, `TR-Distractor`) with exact 50%/50% label balance (`majority baseline = 50.0%`), deterministic ground truth (`src/solver.py`), and strict automatic regex scoring (`src/scorer.py`). We evaluate three open instruction-tuned LLMs under uniform 8-bit quantization and greedy decoding: `Qwen/Qwen2.5-7B-Instruct`, `Trendyol/Trendyol-LLM-7B-chat-v4.1.0` (a Turkish-adapted Qwen2.5-7B derivative), and `Qwen/Qwen3-4B-Instruct-2507`.
+Determining a speaker's stance in a nested online discussion requires multi-hop relational tracking: following explicit reply pointers from a root post through a sequence of agreement and disagreement edges while ignoring irrelevant side branches. We present a controlled diagnostic benchmark of 60 locked synthetic signed reply chains (`seed=2026`) spanning 3-, 4-, and 5-hop depths on 20 neutral fictional campus/civic topics, evaluated across three matched conditions (`EN-Ordered`, `TR-Ordered`, `TR-Distractor`) with exact 50%/50% label balance (`majority baseline = 50.0%`), deterministic ground truth (`src/solver.py`), and strict automatic regex scoring (`src/scorer.py`). We evaluate **four open instruction-tuned LLMs across two model families** (1,440 total inferences: 720 `direct` + 720 `cot`) under uniform 8-bit quantization and greedy decoding: `Qwen/Qwen2.5-7B-Instruct`, `Trendyol/Trendyol-LLM-7B-chat-v4.1.0` (Turkish-adapted Qwen2.5-7B), `Qwen/Qwen3-4B-Instruct-2507`, and `ytu-ce-cosmos/Turkish-Gemma-9b-v0.1` (Turkish-adapted Gemma-2 9B).
 
 **Main Research Question:** How do prompt language (English vs. Turkish) and irrelevant side-branch replies (distractors) affect LLM accuracy in 3-to-5-hop target-stance reasoning?
 
@@ -18,8 +18,8 @@ Determining a speaker's stance in a nested online discussion requires multi-hop 
 - **SQ2 (Distractor Effect):** In Turkish, how does adding two irrelevant side-branch replies change accuracy between `TR-Ordered` and `TR-Distractor`, and which individual cases flip?
 
 **Headline Findings:**
-- **Locked `direct` baseline (540 core generations):** Every model × condition combination scores **below the 50.0% majority baseline** (`193/540 = 35.7%` overall). `qwen25_7b` achieves the highest primary accuracy (`48.3%` in `EN-Ordered` and `TR-Distractor`, `46.7%` in `TR-Ordered`, `0` invalid), yet this masks severe negative-class collapse (`56/60` = `93.3%` `KARŞI` predictions in `TR-Ordered`). `trendyol_7b` outperforms its own English baseline in Turkish (`31.7%` → `45.0%`, `+13.3 pp`) because English prompts trigger 20 code-mixed prefix failures (`ANSAYIN: FAVOR`), but degrades `-8.3 pp` to `36.7%` under `TR-Distractor` (6 `C→I` flips vs. 1 `I→C`). `qwen3_4b` drops from `40.0%` (`EN-Ordered`) to `11.7%` (`TR-Ordered`) and `13.3%` (`TR-Distractor`) because it ignores the single-line constraint in Turkish and exhausts the 64-token budget on `46/60` and `48/60` cases.
-- **Optional structured-trace `cot` investigation (540 additional generations):** Requiring an explicit step-by-step signed chain (`User -> Target -> (+1/-1) -> Stance`) with `max_new_tokens=512` produces sharply divergent effects across architectures. `qwen3_4b` surges in Turkish from `11.7%` to **`60.0%`** (`+48.3 pp`, `0` invalid, exact `30/30` label balance) in `TR-Ordered` and from `13.3%` to **`55.0%`** (`+41.7 pp`, `0` invalid) in `TR-Distractor`, becoming the only setup to clearly surpass the 50.0% baseline. `qwen25_7b` improves modestly in `TR-Ordered` (`46.7%` → `51.7%`, `+5.0 pp`) while easing its negative-class collapse (`4/56` → `19/41`). Conversely, `qwen3_4b` stagnates at `40.0%` in `EN-Ordered` despite jumping to `82.8%` valid-only accuracy because 30 outputs misspell `FAVOR` as `ANSWER: FAVER`, and `trendyol_7b` suffers catastrophic format collapse (`45.0%` → `0.0%` in `TR-Ordered`, `-45.0 pp`, `58/60` invalid; `36.7%` → `1.7%` in `TR-Distractor`, `-35.0 pp`, `57/60` invalid) by omitting the mandatory `CEVAP:` prefix.
+- **Locked `direct` baseline (720 core generations):** Single-pass parity tracking fails across both Qwen and Gemma-2 families (`285/720 = 39.6%` overall). All 9 Qwen-family cells fall below the `50.0%` majority baseline, while `cosmos_gemma_9b` (9B) hovers right around chance (`51.7%` `EN-Ordered`, `53.3%` `TR-Ordered`, `48.3%` `TR-Distractor`, `0` invalid). `qwen25_7b` (`48.3%` / `46.7%` / `48.3%`, `0` invalid) masks severe negative-class collapse (`56/60` = `93.3%` `KARŞI` in `TR-Ordered`). `trendyol_7b` rises from `31.7%` (`EN-Ordered`, 20 `ANSAYIN:` prefix failures) to `45.0%` (`TR-Ordered`) and drops `−8.3 pp` to `36.7%` under `TR-Distractor`. `qwen3_4b` collapses to `11.7%` / `13.3%` in Turkish due to 64-token truncation (`46/60` and `48/60` invalid).
+- **Optional structured-trace `cot` investigation (720 additional generations):** Requiring an explicit signed chain (`User -> Target -> (+1/-1) -> Stance`) with `max_new_tokens=512` proves **benchmark solvability** and exposes a **pure cross-lingual reasoning gap**: `cosmos_gemma_9b` surges to **`98.3%`** (`59/60`, `+46.7 pp`, $p < 0.000001$, `0` invalid) in `EN-Ordered`, **`78.3%`** (`47/60`, `+25.0 pp`, $p = 0.000729$, `0` invalid) in `TR-Ordered`, and **`73.3%`** (`44/60`, `+25.0 pp`, $p = 0.005925$, `0` invalid) in `TR-Distractor`. With `0` invalid outputs in both languages, its **`−20.0 pp`** drop from English to Turkish (`98.3% → 78.3%`, $p = 0.001831$) isolates a pure, format-free cross-lingual reasoning deficit even on a Turkish-adapted 9B model. Meanwhile, `qwen3_4b` surges in Turkish (`11.7% → 60.0%`, `+48.3 pp`; `13.3% → 55.0%`, `+41.7 pp`, `0` invalid) while `EN-Ordered` stays at `40.0%` strict (`83.3%` relaxed diagnostic) due to 30 `ANSWER: FAVER` spelling errors, and Turkish-adapted `trendyol_7b` collapses (`45.0% → 0.0%`, `−45.0 pp`; `36.7% → 1.7%`, `−35.0 pp`) by omitting `CEVAP:`—a stark contrast with `cosmos_gemma_9b`.
 
 ---
 
@@ -67,7 +67,7 @@ In `TR-Distractor`, distractor `X` replies to a non-final main-chain user and is
 
 ### 3.3 Locked 60-Case Balance & Pre-Lock Pilot Log
 
-The final test set `data/test_60.json` (`seed=2026`, schema `1.0`, SHA-256 `35a42e4a3f84e18fe3fd32f9216ffe4962fcdea60d149d6424bfe7c1193ab721`) contains **60 base cases** (180 prompts per model; 540 generations per prompt mode):
+The final test set `data/test_60.json` (`seed=2026`, schema `1.0`, SHA-256 `35a42e4a3f84e18fe3fd32f9216ffe4962fcdea60d149d6424bfe7c1193ab721`) contains **60 base cases** (180 prompts per model; 720 generations per prompt mode across 4 models; **1,440 total inferences**):
 
 | Hop Depth ($h$) | `FAVOR` / `DESTEK` | `AGAINST` / `KARŞI` | Total Cases | Majority Baseline |
 |---:|---:|---:|---:|---:|
@@ -89,18 +89,19 @@ Disagreement counts span $d \in \{1, 2, 3, 4, 5\}$ with exact distribution `{1: 
 
 ### 4.1 Models & Inference Configuration
 
-| Model Key | Hugging Face Model ID | Role |
+| Model Key | Hugging Face Model ID | Architecture / Role |
 |---|---|---|
-| `qwen25_7b` | `Qwen/Qwen2.5-7B-Instruct` | General multilingual 7B baseline |
-| `trendyol_7b` | `Trendyol/Trendyol-LLM-7B-chat-v4.1.0` | Turkish-adapted 7B built on Qwen2.5-7B (matched-size language-adaptation comparison) |
-| `qwen3_4b` | `Qwen/Qwen3-4B-Instruct-2507` | Newer compact 4B multilingual model (tests cross-generation / size generalization) |
+| `qwen25_7b` | `Qwen/Qwen2.5-7B-Instruct` | Qwen2.5 7B — general multilingual baseline |
+| `trendyol_7b` | `Trendyol/Trendyol-LLM-7B-chat-v4.1.0` | Qwen2.5 7B — Turkish-adapted 7B (matched-size comparison vs. `qwen25_7b`) |
+| `qwen3_4b` | `Qwen/Qwen3-4B-Instruct-2507` | Qwen3 4B — newer compact multilingual model |
+| `cosmos_gemma_9b` | `ytu-ce-cosmos/Turkish-Gemma-9b-v0.1` | Gemma-2 9B — Turkish-adapted cross-family model (tests generalization beyond Qwen & contrasts with `trendyol_7b`) |
 
 **Fixed Inference Protocol (`src/run_eval.py`):**
-- **Quantization:** Uniform `8-bit` (`BitsAndBytesConfig(load_in_8bit=True)`) across all models and both prompt modes.
-- **Decoding:** Deterministic greedy decoding (`do_sample=False`, `temperature=None`, `top_p=None`, `top_k=None`) via each model's official `apply_chat_template(..., add_generation_prompt=True)`.
+- **Quantization:** Uniform `8-bit` (`BitsAndBytesConfig(load_in_8bit=True)`) across all four models and both prompt modes.
+- **Decoding:** Deterministic greedy decoding (`do_sample=False`, `temperature=None`, `top_p=None`, `top_k=None`) via each model's official `apply_chat_template(..., add_generation_prompt=True)`. For `cosmos_gemma_9b`, `chat_template_system_fallback` was logged as `False` across all 360 records (180 `direct` + 180 `cot`), confirming native `system` + `user` chat-template support without fallback.
 - **Token Budgets:** `max_new_tokens=64` for `direct`; `max_new_tokens=512` for `cot`.
-- **Software Versions (recorded in `results/raw/env_info.json` and `results/raw_cot/env_info.json`):** `Python 3.13.18`, `PyTorch 2.14.1+cu130`, `transformers 5.27.1`, `bitsandbytes 0.51.0`, `accelerate 1.16.0`, `CUDA 13.0`.
-- **Hardware Transparency Note:** The locked `direct` baseline ran on a Google Colab **Tesla T4** GPU (`results/raw/env_info.json`: `gpu_name = "Tesla T4"`, throughput ~0.22–0.25 s/output token). The optional `cot` extension executed on a Google Colab **L4** GPU during inference (higher throughput ~0.15–0.17 s/token for `qwen25_7b` and `trendyol_7b`), while the final `qwen3_4b` invocation ran on a **Tesla T4** (~0.23 s/token) and overwrote `results/raw_cot/env_info.json` (`gpu_name = "Tesla T4"`, `selected_model_keys = ["qwen3_4b"]`). Under deterministic greedy decoding with identical 8-bit weights and locked prompts, the T4 vs. L4 difference affects inference latency only.
+- **Software Versions:** Core 3-model runs (`results/raw/env_info.json`, `results/raw_cot/env_info.json`): `Python 3.13.18`, `PyTorch 2.14.1+cu130`, `transformers 5.27.1`, `bitsandbytes 0.51.0`, `accelerate 1.16.0`, `CUDA 13.0`. `cosmos_gemma_9b` runs (`results/raw/env_info_cosmos_gemma_9b.json`, `results/raw_cot/env_info_cosmos_gemma_9b.json`): identical stack except `transformers 5.24.1`.
+- **Hardware Transparency Note:** All `direct` runs (including `cosmos_gemma_9b`) and both `cosmos_gemma_9b` `direct`/`cot` runs executed on a Google Colab **Tesla T4** GPU (`gpu_name = "Tesla T4"`). During the earlier 3-model `cot` run, `qwen25_7b` and `trendyol_7b` ran on a Google Colab **L4** GPU (faster throughput ~0.15–0.17 s/token), while the final `qwen3_4b` invocation ran on **Tesla T4** and overwrote `results/raw_cot/env_info.json`. Under deterministic greedy decoding with identical 8-bit weights and locked prompts, the T4 vs. L4 difference affects inference latency only.
 
 ### 4.2 Locked Prompts (`src/prompts.py`)
 
@@ -188,6 +189,9 @@ Table 1 reproduces the full locked `direct` summary from `results/scored/summary
 | `qwen3_4b` | `EN-Ordered` | 24 / 60 | **40.0%** | 50.0% | 49 | 11 | 49.0% | 3 | 46 | 6.1 | 0 | 1.739 |
 | `qwen3_4b` | `TR-Ordered` | 7 / 60 | **11.7%** | 50.0% | 14 | 46 | 50.0% | 3 | 11 | 53.4 | 46 | 13.146 |
 | `qwen3_4b` | `TR-Distractor` | 8 / 60 | **13.3%** | 50.0% | 12 | 48 | 66.7% | 2 | 10 | 53.0 | 48 | 13.083 |
+| `cosmos_gemma_9b` | `EN-Ordered` | 31 / 60 | **51.7%** | 50.0% | 60 | 0 | 51.7% | 39 | 21 | 4.0 | 0 | 1.379 |
+| `cosmos_gemma_9b` | `TR-Ordered` | 32 / 60 | **53.3%** | 50.0% | 60 | 0 | 53.3% | 40 | 20 | 7.3 | 0 | 2.527 |
+| `cosmos_gemma_9b` | `TR-Distractor` | 29 / 60 | **48.3%** | 50.0% | 60 | 0 | 48.3% | 33 | 27 | 7.5 | 0 | 2.608 |
 
 *\*Secondary diagnostic (`correct / valid`); primary evaluation metric is `correct / 60`.*
 
@@ -196,12 +200,13 @@ Table 1 reproduces the full locked `direct` summary from `results/scored/summary
 ![Predicted label distribution and INVALID share by model and condition](results/figures/fig2_label_distribution_and_invalid.png)
 
 **Answering SQ1 & SQ2 under `direct` prompting:**
-- **No model solves direct multi-hop parity tracking:** All 9 cells fall below the `50.0%` majority baseline (`193/540 = 35.7%` aggregate). Even when outputs are syntactically valid, almost every cell hovers near random chance (`45.8%–54.0%`, with `qwen3_4b` `TR-Distractor` at `8/12 = 66.7%` on a tiny valid subset).
+- **No model solves direct multi-hop parity tracking across either architecture family:** Aggregate accuracy across all 12 cells is `285/720 = 39.6%`. All 9 Qwen-family cells fall below `50.0%`, and cross-family 9B `cosmos_gemma_9b` hovers right at chance (`51.7%` / `53.3%` / `48.3%`, `0` invalid, with 95% Wilson CIs all straddling `50.0%`).
 - **SQ1 (`EN-Ordered` → `TR-Ordered`) reveals model-specific failure modes:**
-  - `qwen25_7b` maintains perfect formatting (`0` invalid) and nearly flat accuracy (`48.3%` → `46.7%`), but Figure 2 exposes severe **negative-class collapse**: it predicts `AGAINST` on `45/60` (`75.0%`) English cases and `KARŞI` on **`56/60` (`93.3%`)** Turkish cases.
+  - `cosmos_gemma_9b` achieves perfect format compliance (`0` invalid) and nearly identical near-chance accuracy in both languages (`51.7%` → `53.3%`, `+1.7 pp`, `ns`), with moderate positive bias (`65%` `FAVOR`, `67%` `DESTEK`).
+  - `qwen25_7b` maintains `0` invalid and nearly flat accuracy (`48.3%` → `46.7%`), but Figure 2 exposes severe **negative-class collapse**: it predicts `AGAINST` on `45/60` (`75.0%`) English cases and `KARŞI` on **`56/60` (`93.3%`)** Turkish cases.
   - `trendyol_7b` gains `+13.3 pp` in Turkish (`31.7%` → `45.0%`), driven primarily by lower format failure (`20` invalid in EN vs. `10` in TR) and a shift from positive bias in English (`32/40` valid = `FAVOR`) to negative bias in Turkish (`43/50` valid = `KARŞI`).
-  - `qwen3_4b` drops `-28.3 pp` (`40.0%` → `11.7%`) because Turkish prompts trigger unprompted step-by-step prose that truncates at `64` tokens on `46/60` (`76.7%`) cases (`mean_output_tokens = 53.4`).
-- **SQ2 (`TR-Ordered` → `TR-Distractor`) exposes distractor vulnerability in `trendyol_7b`:** Adding two irrelevant side-branch replies drops `trendyol_7b` by **`-8.3 pp`** (`45.0%` → `36.7%`; valid-only `54.0%` → `45.8%`). By contrast, `qwen25_7b` moves only `+1.7 pp` (`46.7%` → `48.3%`) because its near-constant `KARŞI` prior (`56/60` and `53/60`) leaves little room for graph-driven flips, and `qwen3_4b` remains ceiling-limited by truncation (`48/60` invalid).
+  - `qwen3_4b` drops `−28.3 pp` (`40.0%` → `11.7%`, $p = 0.000221$, `***`) because Turkish prompts trigger unprompted step-by-step prose that truncates at `64` tokens on `46/60` (`76.7%`) cases (`mean_output_tokens = 53.4`).
+- **SQ2 (`TR-Ordered` → `TR-Distractor`) shows consistent directional drops in Turkish-adapted models:** Adding two irrelevant side-branch replies drops `trendyol_7b` by **`−8.3 pp`** (`45.0%` → `36.7%`; valid-only `54.0%` → `45.8%`) and `cosmos_gemma_9b` by **`−5.0 pp`** (`53.3%` → `48.3%`, `10 C→I` vs. `7 I→C`). By contrast, `qwen25_7b` moves only `+1.7 pp` (`46.7%` → `48.3%`) because its near-constant `KARŞI` prior (`56/60` and `53/60`) leaves little room for graph-driven flips, and `qwen3_4b` remains ceiling-limited by truncation (`48/60` invalid).
 
 ### 5.2 Hop-Depth & Negation-Count Trends
 
@@ -220,8 +225,11 @@ From `results/scored/breakdown_hops_negations.csv`:
 | `qwen3_4b` | `EN-Ordered` | 40.0% | 40.0% | 40.0% | 31.3% | 52.9% | 26.7% | 62.5% | 25.0% |
 | `qwen3_4b` | `TR-Ordered` | 20.0% | 10.0% | 5.0% | 6.3% | 11.8% | 13.3% | 12.5% | 25.0% |
 | `qwen3_4b` | `TR-Distractor` | 10.0% | 15.0% | 15.0% | 12.5% | 5.9% | 13.3% | 25.0% | 25.0% |
+| `cosmos_gemma_9b` | `EN-Ordered` | 55.0% | 70.0% | 30.0% | 81.3% | 35.3% | 40.0% | 50.0% | 50.0% |
+| `cosmos_gemma_9b` | `TR-Ordered` | 80.0% | 45.0% | 35.0% | 81.3% | 41.2% | 40.0% | 50.0% | 50.0% |
+| `cosmos_gemma_9b` | `TR-Distractor` | 60.0% | 50.0% | 35.0% | 68.8% | 23.5% | 53.3% | 50.0% | 50.0% |
 
-In Turkish, `qwen25_7b` degrades monotonically across hop depth (`55.0% → 45.0% → 40.0%` in `TR-Ordered`; `55.0% → 50.0% → 40.0%` in `TR-Distractor`), and `qwen3_4b` (`TR-Ordered`) drops from `20.0%` at 3 hops (`12` invalid) to `5.0%` at 5 hops (`18` invalid) as deeper chains lengthen its unprompted traces. Across negation counts, accuracy oscillates without genuine parity tracking: in `EN-Ordered`, `qwen3_4b` scores `28.6%` on odd negations ($n=35$) vs. `56.0%` on even negations ($n=25$) because of heavy `AGAINST` bias (`46/49` valid), while `trendyol_7b` (`TR-Ordered`) falls from `62.5%` at $d=1$ to `29.4%` at $d=2$ and `25.0%` at $d=5$.
+In Turkish, both `qwen25_7b` (`55.0% → 45.0% → 40.0%`) and `cosmos_gemma_9b` (`80.0% → 45.0% → 35.0%` in `TR-Ordered`; `60.0% → 50.0% → 35.0%` in `TR-Distractor`) degrade monotonically across hop depth, while `qwen3_4b` (`TR-Ordered`) drops from `20.0%` at 3 hops (`12` invalid) to `5.0%` at 5 hops (`18` invalid) as deeper chains lengthen its unprompted traces. Across negation counts, `cosmos_gemma_9b` exhibits the clearest single-pass double-negation cliff: it solves `81.3%` (`13/16`) of single-negation ($d=1$) chains in both `EN-Ordered` and `TR-Ordered`, then plunges to `35.3%` (`EN-Ordered`), `41.2%` (`TR-Ordered`), and `23.5%` (`TR-Distractor`) as soon as a second disagreement edge ($d=2$) appears.
 
 ### 5.3 Case-Level Flips Across Paired Conditions
 
@@ -235,19 +243,22 @@ Table 2 reports paired transitions from `results/scored/flip_summary.csv` (with 
 | `trendyol_7b` | `TR-Ordered → TR-Distractor` | 21 | 6 | 1 | 32 | −5 |
 | `qwen3_4b` | `EN-Ordered → TR-Ordered` | 5 | 19 | 2 | 34 | −17 |
 | `qwen3_4b` | `TR-Ordered → TR-Distractor` | 3 | 4 | 5 | 48 | +1 |
+| `cosmos_gemma_9b` | `EN-Ordered → TR-Ordered` | 23 | 8 | 9 | 20 | +1 |
+| `cosmos_gemma_9b` | `TR-Ordered → TR-Distractor` | 22 | 10 | 7 | 21 | −3 |
 
-*(For `EN-Ordered → TR-Distractor`: `qwen25_7b` has `20 C→C, 9 C→I, 9 I→C, 22 I→I` [net `0`]; `trendyol_7b` has `2 C→C, 17 C→I, 20 I→C, 21 I→I` [net `+3`]; `qwen3_4b` has `5 C→C, 19 C→I, 3 I→C, 33 I→I` [net `−16`].)*
+*(For `EN-Ordered → TR-Distractor`: `qwen25_7b` has `20 C→C, 9 C→I, 9 I→C, 22 I→I` [net `0`]; `trendyol_7b` has `2 C→C, 17 C→I, 20 I→C, 21 I→I` [net `+3`]; `qwen3_4b` has `5 C→C, 19 C→I, 3 I→C, 33 I→I` [net `−16`]; `cosmos_gemma_9b` has `19 C→C, 12 C→I, 10 I→C, 19 I→I` [net `−2`].)*
 
 ![Case-level correctness transitions across condition pairs](results/figures/fig4_condition_flips.png)
 
-Across all three models, **11 cases** degrade from correct in `TR-Ordered` to incorrect in `TR-Distractor` (`results/scored/case_flips.csv`):
+Across all four models, **21 cases** degrade from correct in `TR-Ordered` to incorrect in `TR-Distractor` (`results/scored/case_flips.csv`):
 - `qwen25_7b` (1): `final_054` (`KARŞI → DESTEK`).
 - `trendyol_7b` (6): `final_001` (`DESTEK → KARŞI`), `final_007` (`DESTEK → INVALID`), `final_012` (`KARŞI → DESTEK`), `final_037` (`DESTEK → KARŞI`), `final_040` (`KARŞI → DESTEK`), `final_055` (`DESTEK → KARŞI`).
 - `qwen3_4b` (4): `final_003`, `final_005`, `final_012`, `final_038` (all 4 valid correct → truncated `INVALID`).
+- `cosmos_gemma_9b` (10): `final_003`, `final_004`, `final_012`, `final_013`, `final_015`, `final_031`, `final_034`, `final_039`, `final_041`, `final_049` (all 10 valid label flips).
 
 ### 5.4 Categorized Error Analysis & Unedited Raw Examples
 
-Every incorrect prediction across the 540 locked `direct` outputs (`347/540`) is assigned to exactly one mutually exclusive primary category (`results/scored/error_analysis_candidates.md`):
+Every incorrect prediction across the 720 locked `direct` outputs (`435/720`) is assigned to exactly one mutually exclusive primary category (`results/scored/error_analysis_candidates.md`):
 
 | Model | Condition | `truncated_no_label` | `wrong_language_label` | `conflicting_labels` | `format_violation_other` | `valid_wrong_high_negation` ($d \ge 2$) | `valid_wrong_low_negation` ($d \le 1$) | Total Incorrect |
 |---|---|---:|---:|---:|---:|---:|---:|---:|
@@ -260,9 +271,12 @@ Every incorrect prediction across the 540 locked `direct` outputs (`347/540`) is
 | `qwen3_4b` | `EN-Ordered` | 0 | 0 | 0 | 11 | 18 | 7 | 36 |
 | `qwen3_4b` | `TR-Ordered` | 46 | 0 | 0 | 0 | 3 | 4 | 53 |
 | `qwen3_4b` | `TR-Distractor` | 48 | 0 | 0 | 0 | 2 | 2 | 52 |
-| **Total** | **All 9 cells** | **95** | **0** | **0** | **52** | **141** | **59** | **347** |
+| `cosmos_gemma_9b` | `EN-Ordered` | 0 | 0 | 0 | 0 | 26 | 3 | 29 |
+| `cosmos_gemma_9b` | `TR-Ordered` | 0 | 0 | 0 | 0 | 25 | 3 | 28 |
+| `cosmos_gemma_9b` | `TR-Distractor` | 0 | 0 | 0 | 0 | 26 | 5 | 31 |
+| **Total** | **All 12 cells** | **95** | **0** | **0** | **52** | **218** | **70** | **435** |
 
-Note that `wrong_language_label` (`0`) and `conflicting_labels` (`0`) never occurred: format failures split cleanly into **64-token truncation (`95`)** and **non-truncated format/prefix violations (`52`)**, while valid wrong predictions split into **high-negation ($d \ge 2$: `141`)** and **low-negation ($d \le 1$: `59`)**.
+Note that `wrong_language_label` (`0`) and `conflicting_labels` (`0`) never occurred: format failures split cleanly into **64-token truncation (`95`)** and **non-truncated format/prefix violations (`52`)**, while valid wrong predictions split into **high-negation ($d \ge 2$: `218`)** and **low-negation ($d \le 1$: `70`)**—with `cosmos_gemma_9b` concentrating `77/88` (`87.5%`) of its errors in $d \ge 2$.
 
 **Representative Unedited Raw Outputs:**
 
@@ -315,16 +329,24 @@ Table 3 combines `results/scored/cot_comparison.csv` with per-cell CoT valid-onl
 | `qwen3_4b` | `EN-Ordered` | 40.0% | 40.0% | 0.0 pp | 11 | 31 | +20 | **82.8%** | 3 / 26 | 6 / 6 |
 | `qwen3_4b` | `TR-Ordered` | 11.7% | **60.0%** | **+48.3 pp** | 46 | 0 | −46 | 60.0% | 30 / 30 | 30 / 1 |
 | `qwen3_4b` | `TR-Distractor` | 13.3% | **55.0%** | **+41.7 pp** | 48 | 0 | −48 | 55.0% | 35 / 25 | 28 / 3 |
+| `cosmos_gemma_9b` | `EN-Ordered` | 51.7% | **98.3%** | **+46.7 pp** | 0 | 0 | 0 | **98.3%** | 31 / 29 | 28 / 0 |
+| `cosmos_gemma_9b` | `TR-Ordered` | 53.3% | **78.3%** | **+25.0 pp** | 0 | 0 | 0 | **78.3%** | 37 / 23 | 17 / 2 |
+| `cosmos_gemma_9b` | `TR-Distractor` | 48.3% | **73.3%** | **+25.0 pp** | 0 | 0 | 0 | **73.3%** | 32 / 28 | 21 / 6 |
 
 *\*Secondary diagnostic (`correct / valid`); primary metric remains `correct / 60`.*
 
 ![Optional Direct vs CoT comparison](results/figures/fig5_direct_vs_cot.png)
 
-### 6.3 Gains, Hidden Formatting Bottlenecks & Regressions
+### 6.3 Gains, Cross-Lingual Reasoning Gap & Regressions
 
-Reporting both improvements and regressions reveals three starkly different regimes:
+Reporting both improvements and regressions across all four models reveals four starkly different regimes:
 
-1. **Strong Gains (`qwen3_4b` Turkish & `qwen25_7b` `TR-Ordered`):**
+1. **Benchmark Solvability & Pure Cross-Lingual Reasoning Gap (`cosmos_gemma_9b`):**
+   - `cosmos_gemma_9b` proves that our synthetic signed reply-chain task is **nearly perfectly solvable** under structured intermediate representation: in `EN-Ordered` CoT, it jumps **`+46.7 pp`** from `51.7%` to **`98.3%`** (`59/60`, `28` cases fixed vs. `0` broken, `0` invalid, $p < 0.000001$).
+   - In Turkish CoT, `cosmos_gemma_9b` also improves strongly (`+25.0 pp` in both `TR-Ordered` `53.3% → 78.3%` and `TR-Distractor` `48.3% → 73.3%`, `0` invalid). Yet because formatting is 100% compliant in both languages (`0` invalid, `0.0 pp` format penalty), the **`−20.0 pp`** drop from English (`98.3%`) to Turkish (`78.3%`, `13 C→I` vs. `1 I→C`, $p = 0.001831$, `**`) isolates a **pure, format-free cross-lingual reasoning gap** even on a Turkish-adapted 9B model.
+   - Comparing the two Turkish-adapted models under CoT exposes a striking divergence: `cosmos_gemma_9b` surges to **`78.3%` / `73.3%`** (`0` invalid), whereas `trendyol_7b` collapses to **`0.0%` / `1.7%`** (`58` / `57` invalid)—showing that Turkish post-training does not automatically preserve structured instruction-following.
+
+2. **Strong Gains (`qwen3_4b` Turkish & `qwen25_7b` `TR-Ordered`):**
    - Giving `qwen3_4b` explicit scratchpad structure eliminates Turkish truncation (`46 → 0` and `48 → 0` invalid) and lifts primary accuracy by **`+48.3 pp`** in `TR-Ordered` (`11.7% → 60.0%`, `30` cases fixed vs. `1` broken, exact `30/30` label balance) and **`+41.7 pp`** in `TR-Distractor` (`13.3% → 55.0%`, `28` fixed vs. `3` broken). On `final_003` (`TR-Distractor`), where `direct` truncated and inverted double negation, `qwen3_4b` now traces every sign accurately and emits `CEVAP: DESTEK`:
      ```text
      Mert -> Kuzey Park bisiklet yolu -> +1 -> DESTEK  
@@ -337,7 +359,7 @@ Reporting both improvements and regressions reveals three starkly different regi
      ```
    - `qwen25_7b` improves `+5.0 pp` in `TR-Ordered` (`46.7% → 51.7%`, `0` invalid) and substantially mitigates its negative-class collapse (`4/56` → `19/41` positive/negative predictions), though `EN-Ordered` gains `14` invalid outputs (`7× ANSWER: FOR`, `7× ANSWER: FOR AGAINST`) and `TR-Distractor` slips `-1.7 pp` (`48.3% → 46.7%`).
 
-2. **Mixed / Hidden Reasoning Gain Masked by Spelling Corruption (`qwen3_4b` `EN-Ordered`):**
+3. **Mixed / Hidden Reasoning Gain Masked by Spelling Corruption (`qwen3_4b` `EN-Ordered`):**
    - Under strict scoring, `qwen3_4b` `EN-Ordered` stays flat at `40.0%` (`24/60`, `0.0 pp`), yet its **valid-only accuracy jumps from `49.0%` to `82.8%` (`24/29`)**. Inspection of `results/raw_cot/qwen3_4b.jsonl` explains the gap: `30/31` invalid outputs end with the misspelled token `ANSWER: FAVER` (and `1/31` ends with `ANSWER: FOR`), and `25` of those `30` `FAVER` cases have ground truth `FAVOR`. Under our zero-repair rule, all 31 remain scored as incorrect—illustrating how minor lexical corruption in 8-bit generation can completely mask genuine reasoning gains. Example (`qwen3_4b | EN-Ordered | final_001`, GT=`FAVOR`, `missing_label`):
      ```text
      Burak -> (root) -> (-1) -> AGAINST  
@@ -348,7 +370,7 @@ Reporting both improvements and regressions reveals three starkly different regi
      ANSWER: FAVER
      ```
 
-3. **Severe Regression (`trendyol_7b` across all conditions):**
+4. **Severe Regression (`trendyol_7b` across all conditions):**
    - `trendyol_7b` collapses under structured CoT: `TR-Ordered` falls **`−45.0 pp`** (`45.0% → 0.0%`, `58/60` invalid, `0` fixed / `27` broken), `TR-Distractor` falls **`−35.0 pp`** (`36.7% → 1.7%`, `57/60` invalid, `0` fixed / `21` broken), and `EN-Ordered` drops **`−13.3 pp`** (`31.7% → 18.3%`, `38/60` invalid). In Turkish, `trendyol_7b` either stops after a single trace line (`34/60` single-line outputs in `TR-Ordered`) or writes a multi-line trace ending with a free-form summary that omits the required `CEVAP:` prefix (`58/60` lack `CEVAP:`). Unedited examples from `results/raw_cot/trendyol_7b.jsonl`:
      - `TR-Ordered | final_001` (GT=`DESTEK`, `13/512` tokens, `missing_label`):
        ```text
@@ -371,12 +393,12 @@ To quantify uncertainty at $n = 60$ and separate lexical format compliance from 
 ![Statistical rigor: 95% Wilson CIs and Exact Two-Sided McNemar Tests](results/figures/fig6_ci_and_significance.png)
 
 - **Exact McNemar Significance (`results/scored/statistical_tests.md`):**
-  - *Direct → CoT shifts:* Four Turkish transitions are highly significant (`***`, $p < 0.001$): `qwen3_4b` improves `+48.3 pp` in `TR-Ordered` (`11.7%` [95% CI: `5.8%–22.2%`] → `60.0%` [`47.4%–71.4%`], `30 I→C` vs. `1 C→I`, $p < 0.000001$) and `+41.7 pp` in `TR-Distractor` (`13.3%` [`6.9%–24.2%`] → `55.0%` [`42.5%–66.9%`], `28 I→C` vs. `3 C→I`, $p = 0.000005$), whereas `trendyol_7b` regresses `−45.0 pp` in `TR-Ordered` (`27 C→I` vs. `0 I→C`, $p < 0.000001$) and `−35.0 pp` in `TR-Distractor` (`21 C→I` vs. `0 I→C`, $p = 0.000001$). All three `qwen25_7b` Direct → CoT shifts (`+1.7`, `+5.0`, `−1.7 pp`) are non-significant (`ns`, $p \ge 0.629$).
-  - *Condition shifts:* Under `direct`, only `qwen3_4b` `EN-Ordered → TR-Ordered` (`−28.3 pp`, $p = 0.000221$, `***`) is significant; `trendyol_7b`'s `TR-Ordered → TR-Distractor` drop (`−8.3 pp`, `6 C→I` vs. `1 I→C`, $p = 0.125$) is directionally consistent but `ns` at $n = 60$. Under `cot`, `EN-Ordered → TR-Ordered` is significant for both `trendyol_7b` (`−18.3 pp`, $p = 0.000977$, `***`) and `qwen3_4b` (`+20.0 pp`, $p = 0.016901$, `*`).
+  - *Direct → CoT shifts:* Seven of the 12 transitions are statistically significant: `cosmos_gemma_9b` improves across **all three conditions**—`EN-Ordered` `+46.7 pp` (`51.7%` [95% CI: `39.3%–63.8%`] → `98.3%` [`91.1%–99.7%`], `28 I→C` vs. `0 C→I`, $p < 0.000001$, `***`), `TR-Ordered` `+25.0 pp` (`53.3%` [`40.9%–65.4%`] → `78.3%` [`66.4%–86.9%`], `17 I→C` vs. `2 C→I`, $p = 0.000729$, `***`), and `TR-Distractor` `+25.0 pp` (`48.3%` [`36.2%–60.7%`] → `73.3%` [`61.0%–82.9%`], `21 I→C` vs. `6 C→I`, $p = 0.005925$, `**`). Likewise, `qwen3_4b` improves highly significantly in `TR-Ordered` (`+48.3 pp`, `30 I→C` vs. `1 C→I`, $p < 0.000001$, `***`) and `TR-Distractor` (`+41.7 pp`, `28 I→C` vs. `3 C→I`, $p = 0.000005$, `***`), whereas `trendyol_7b` regresses highly significantly in `TR-Ordered` (`−45.0 pp`, `27 C→I` vs. `0 I→C`, $p < 0.000001$, `***`) and `TR-Distractor` (`−35.0 pp`, `21 C→I` vs. `0 I→C`, $p = 0.000001$, `***`). All three `qwen25_7b` Direct → CoT shifts (`+1.7`, `+5.0`, `−1.7 pp`) are non-significant (`ns`, $p \ge 0.629$).
+  - *Condition shifts:* Under `direct`, only `qwen3_4b` `EN-Ordered → TR-Ordered` (`−28.3 pp`, $p = 0.000221$, `***`) is significant; `trendyol_7b`'s (`−8.3 pp`, $p = 0.125$) and `cosmos_gemma_9b`'s (`−5.0 pp`, $p = 0.629$) `TR-Ordered → TR-Distractor` drops are directionally consistent but `ns` at $n = 60$. Under `cot`, `EN-Ordered → TR-Ordered` is statistically significant for three models: `cosmos_gemma_9b` (`−20.0 pp`, `13 C→I` vs. `1 I→C`, $p = 0.001831$, `**`), `trendyol_7b` (`−18.3 pp`, $p = 0.000977$, `***`), and `qwen3_4b` (`+20.0 pp`, $p = 0.016901$, `*`).
 - **Secondary Format-vs-Reasoning Diagnostic (`results/scored/format_vs_reasoning_diagnostic.csv`):**
-  - Applying narrow recovery rules *strictly as a secondary diagnostic* (never altering primary scores) reveals dramatic format penalties: in `cot` `EN-Ordered`, `qwen3_4b` jumps from `40.0%` strict to **`83.3%`** relaxed (`+43.3 pp` format penalty, `26` recovered correct, `0` still invalid), confirming strong English CoT reasoning masked by `ANSWER: FAVER` spelling drift. Conversely, recovering `trendyol_7b`'s missing `CEVAP:` prefixes in Turkish CoT lifts it from `0.0% → 40.0%` (`+40.0 pp` penalty, `TR-Ordered`) and `1.7% → 36.7%` (`+35.0 pp` penalty, `TR-Distractor`), yet it still remains below the `50.0%` baseline. In `direct` `EN-Ordered`, `trendyol_7b` incurs a `+15.0 pp` penalty (`31.7% → 46.7%`, `9` recovered from `ANSAYIN:`/`ANSAY:`), and `qwen25_7b` `EN-Ordered` CoT incurs `+8.3 pp` (`50.0% → 58.3%`, `5` recovered from `ANSWER: FOR`).
+  - Applying narrow recovery rules *strictly as a secondary diagnostic* (never altering primary scores) confirms `0.0 pp` format penalty across all 6 `cosmos_gemma_9b` cells (proving its `−20.0 pp` EN→TR CoT gap is purely reasoning-based), while exposing severe lexical format penalties in the Qwen models: in `cot` `EN-Ordered`, `qwen3_4b` jumps from `40.0%` strict to **`83.3%`** relaxed (`+43.3 pp` format penalty, `26` recovered correct, `0` still invalid), confirming strong English CoT reasoning masked by `ANSWER: FAVER` spelling drift. Conversely, recovering `trendyol_7b`'s missing `CEVAP:` prefixes in Turkish CoT lifts it from `0.0% → 40.0%` (`+40.0 pp` penalty, `TR-Ordered`) and `1.7% → 36.7%` (`+35.0 pp` penalty, `TR-Distractor`), yet it still remains below `50.0%`. In `direct` `EN-Ordered`, `trendyol_7b` incurs `+15.0 pp` (`31.7% → 46.7%`, `9` recovered), and `qwen25_7b` `EN-Ordered` CoT incurs `+8.3 pp` (`50.0% → 58.3%`, `5` recovered).
 - **Step-Level CoT Trace Audit (`results/scored/cot_trace_audit.md`):**
-  - Partitioning all `346` strict-incorrect CoT outputs across 5 mutually exclusive buckets yields: `intermediate_sign_propagation_error` (`136`), `incomplete_or_single_line_trace` (`84`), `format_or_typo_only_correct_label` (`76`), `root_polarity_error` (`32`), and `other_cot_error` (`18`). Thus, once formatting is controlled, intermediate sign propagation (not root reading) is the dominant remaining reasoning bottleneck (`20/24` errors for `qwen3_4b` `TR-Ordered` and `27/27` for `qwen3_4b` `TR-Distractor`).
+  - Partitioning all `376` strict-incorrect CoT outputs across 4 models into 5 mutually exclusive buckets yields: `intermediate_sign_propagation_error` (`166`), `incomplete_or_single_line_trace` (`84`), `format_or_typo_only_correct_label` (`76`), `root_polarity_error` (`32`), and `other_cot_error` (`18`). Remarkably, **100% (`30/30`) of `cosmos_gemma_9b`'s CoT errors** (`1` EN, `13` TR-Ordered, `16` TR-Distractor) fall into `intermediate_sign_propagation_error` (`0` format, `0` incomplete, `0` root errors)—confirming that intermediate sign propagation in Turkish is the core residual reasoning bottleneck.
 
 ---
 
@@ -384,17 +406,17 @@ To quantify uncertainty at $n = 60$ and separate lexical format compliance from 
 
 ### 7.1 Key Takeaways
 
-1. **Single-pass parity propagation is unsolved at 4B–7B scale:** Without an explicit intermediate representation, none of the three evaluated models exceeds the `50.0%` majority baseline in either English or Turkish. Apparent accuracy near `47–48%` in `qwen25_7b` arises largely from predicting the negative class up to `93.3%` of the time rather than tracking signed reply edges.
-2. **Turkish language adaptation is a double-edged sword:** Compared with `qwen25_7b`, Turkish-adapted `trendyol_7b` improves its own Turkish direct score over its English score (`45.0%` vs. `31.7%`, valid-only `54.0%`), yet shows greater distractor fragility (`−8.3 pp` under `TR-Distractor`), English prefix interference (`ANSAYIN: FAVOR`), and brittle instruction-following when asked for structured CoT (`−45.0 pp` collapse).
-3. **Structured intermediate state unlocks smaller newer models—when format compliance holds:** `qwen3_4b` moves from the worst direct Turkish performer (`11.7%` / `13.3%`) to the **best overall Turkish performer** under structured CoT (`60.0%` / `55.0%`, `0` invalid), outperforming both 7B models. However, strict formatting remains fragile: both `qwen3_4b` (`ANSWER: FAVER`) and `qwen25_7b` (`ANSWER: FOR`) lose substantial English CoT accuracy to lexical label drift.
+1. **Single-pass parity propagation fails across both Qwen and Gemma-2 families (4B–9B):** Without an explicit intermediate representation, none of the four evaluated models meaningfully clears the `50.0%` majority baseline (`cosmos_gemma_9b` peaks at `53.3%` with 95% CI `[40.9%, 65.4%]` and drops from `81.3%` at $d=1$ to `35.3%–41.2%` at $d=2$).
+2. **Structured intermediate state proves solvability and exposes a pure cross-lingual reasoning gap:** With a signed-chain trace, `cosmos_gemma_9b` reaches **`98.3%` (`59/60`)** in English (`0` invalid) and **`78.3%` / `73.3%`** in Turkish (`0` invalid), isolating a statistically significant **`−20.0 pp`** format-free cross-lingual gap ($p = 0.001831$) even on a Turkish-adapted 9B model. Similarly, `qwen3_4b` surges from `11.7%` to `60.0%` (`+48.3 pp`) in Turkish CoT, outperforming both Qwen2.5-7B models.
+3. **Turkish language adaptation diverges sharply across post-training recipes:** While both `cosmos_gemma_9b` and `trendyol_7b` are Turkish-adapted, `cosmos_gemma_9b` preserves strict structured instruction-following (`0` invalid across all 360 inferences, `+25.0 pp` Turkish CoT gain), whereas `trendyol_7b` collapses (`−45.0 pp`, `58/60` invalid) under structured CoT and suffers English code-mixed prefix drift (`ANSAYIN: FAVOR`).
 
 ### 7.2 Limitations
 
 - **Synthetic templates:** Our unambiguous, neutral templates isolate relational sign propagation cleanly, but omit real-world discourse phenomena such as sarcasm, hedging, implicit agreement, and topic drift.
-- **Sample size (`n = 60`):** Sixty locked base cases per condition enable complete paired inspection on free Colab GPUs, but leave fine-grained subgroup buckets (e.g., $d=5$ with $n=4$) with wide statistical uncertainty.
+- **Sample size (`n = 60`):** Sixty locked base cases per condition enable complete paired inspection on free Colab GPUs, but leave fine-grained subgroup buckets (e.g., $d=5$ with $n=4$) and moderate distractor shifts (`−5.0` to `−8.3 pp`) underpowered.
 - **8-bit quantization:** Uniform 8-bit loading ensured fair VRAM comparability on a 15 GB Colab T4, but quantization noise may exacerbate rare token-spelling artifacts (such as `FAVER` and `ANSAYIN`).
-- **Hardware latency difference (T4 vs. L4):** While the `direct` baseline ran on a Colab T4 GPU, the `cot` run used a Colab L4 GPU during execution (with the final `qwen3_4b` invocation running on T4 and overwriting `results/raw_cot/env_info.json`). Greedy decoding (`do_sample=False`) keeps the evaluation protocol aligned, but latency numbers are not directly comparable across `direct` and `cot` runs.
-- **Model comparison scope:** Only three open models and one locked prompt per mode were evaluated; differences between `trendyol_7b` and `qwen25_7b` reflect post-training data and chat-template differences in addition to Turkish language adaptation.
+- **Hardware & minor version differences:** All `direct` runs and both `cosmos_gemma_9b` runs executed on Colab Tesla T4 (`transformers 5.24.1` for `cosmos_gemma_9b` vs. `5.27.1` for the core 3 models), while `qwen25_7b` and `trendyol_7b` CoT used Colab L4 during execution. Greedy decoding (`do_sample=False`) preserves the locked evaluation protocol, though latencies are not directly comparable across T4 and L4.
+- **Model comparison scope:** Four open models spanning two architecture families (**Qwen** and **Gemma-2**) and one locked prompt per mode were evaluated; differences between `trendyol_7b`, `qwen25_7b`, and `cosmos_gemma_9b` reflect base-architecture, post-training data, and chat-template differences in addition to Turkish language adaptation.
 
 ### 7.3 References
 
@@ -444,16 +466,20 @@ To quantify uncertainty at $n = 60$ and separate lexical format compliance from 
 │   ├── build_explorer.py                            # Builds docs/explorer_data.js for static case explorer
 │   └── analyze_results.py                           # Reproducible scoring, flips, error buckets & plotting
 ├── results/
-│   ├── raw/                                         # Unedited direct JSONL logs + env_info.json
+│   ├── raw/                                         # Unedited direct JSONL logs + env_info metadata
 │   │   ├── env_info.json
+│   │   ├── env_info_cosmos_gemma_9b.json
 │   │   ├── qwen25_7b.jsonl
 │   │   ├── trendyol_7b.jsonl
-│   │   └── qwen3_4b.jsonl
-│   ├── raw_cot/                                     # Unedited CoT JSONL logs + env_info.json
+│   │   ├── qwen3_4b.jsonl
+│   │   └── cosmos_gemma_9b.jsonl
+│   ├── raw_cot/                                     # Unedited CoT JSONL logs + env_info metadata
 │   │   ├── env_info.json
+│   │   ├── env_info_cosmos_gemma_9b.json
 │   │   ├── qwen25_7b.jsonl
 │   │   ├── trendyol_7b.jsonl
-│   │   └── qwen3_4b.jsonl
+│   │   ├── qwen3_4b.jsonl
+│   │   └── cosmos_gemma_9b.jsonl
 │   ├── scored/                                      # Generated tables & error candidates
 │   │   ├── scored_records.csv
 │   │   ├── summary_metrics.csv

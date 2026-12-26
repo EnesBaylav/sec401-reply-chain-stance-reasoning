@@ -17,6 +17,9 @@
 | qwen3_4b | EN-Ordered | 60 | 49 | 11 | 24 | 40.0% | 50.0% | 49.0% | 3 | 46 | 6.1 | 0 | 1.739 |
 | qwen3_4b | TR-Ordered | 60 | 14 | 46 | 7 | 11.7% | 50.0% | 50.0% | 3 | 11 | 53.4 | 46 | 13.146 |
 | qwen3_4b | TR-Distractor | 60 | 12 | 48 | 8 | 13.3% | 50.0% | 66.7% | 2 | 10 | 53.0 | 48 | 13.083 |
+| cosmos_gemma_9b | EN-Ordered | 60 | 60 | 0 | 31 | 51.7% | 50.0% | 51.7% | 39 | 21 | 4.0 | 0 | 1.379 |
+| cosmos_gemma_9b | TR-Ordered | 60 | 60 | 0 | 32 | 53.3% | 50.0% | 53.3% | 40 | 20 | 7.3 | 0 | 2.527 |
+| cosmos_gemma_9b | TR-Distractor | 60 | 60 | 0 | 29 | 48.3% | 50.0% | 48.3% | 33 | 27 | 7.5 | 0 | 2.608 |
 
 Notes:
 - `pred_positive_count` counts predicted FAVOR/DESTEK; `pred_negative_count` counts predicted AGAINST/KARŞI.

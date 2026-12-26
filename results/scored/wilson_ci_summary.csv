@@ -8,6 +8,9 @@ direct,trendyol_7b,TR-Distractor,22,60,36.6667,25.6209,49.317
 direct,qwen3_4b,EN-Ordered,24,60,40.0,28.5695,52.6339
 direct,qwen3_4b,TR-Ordered,7,60,11.6667,5.7677,22.1788
 direct,qwen3_4b,TR-Distractor,8,60,13.3333,6.9141,24.1652
+direct,cosmos_gemma_9b,EN-Ordered,31,60,51.6667,39.3078,63.825
+direct,cosmos_gemma_9b,TR-Ordered,32,60,53.3333,40.8934,65.3721
+direct,cosmos_gemma_9b,TR-Distractor,29,60,48.3333,36.175,60.6922
 cot,qwen25_7b,EN-Ordered,30,60,50.0,37.735,62.265
 cot,qwen25_7b,TR-Ordered,31,60,51.6667,39.3078,63.825
 cot,qwen25_7b,TR-Distractor,28,60,46.6667,34.6279,59.1066
@@ -17,3 +20,6 @@ cot,trendyol_7b,TR-Distractor,1,60,1.6667,0.2948,8.8551
 cot,qwen3_4b,EN-Ordered,24,60,40.0,28.5695,52.6339
 cot,qwen3_4b,TR-Ordered,36,60,60.0,47.3661,71.4305
 cot,qwen3_4b,TR-Distractor,33,60,55.0,42.4919,66.9063
+cot,cosmos_gemma_9b,EN-Ordered,59,60,98.3333,91.1449,99.7052
+cot,cosmos_gemma_9b,TR-Ordered,47,60,78.3333,66.38,86.877
+cot,cosmos_gemma_9b,TR-Distractor,44,60,73.3333,60.9913,82.8674

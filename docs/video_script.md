@@ -14,9 +14,9 @@
 | `0:00 – 0:45` | 0:45 | **Enes** *(her iki üye kamerada)* | `README.md` başlık bloğu | Takım tanıtımı, proje başlığı & kapsam |
 | `0:45 – 2:00` | 1:15 | **Enes** | `README.md` §1 & §3.1 (işaret çarpımı formülü) | Araştırma soruları (`SQ1`, `SQ2`) & neden sentetik reply-chain |
 | `2:00 – 3:40` | 1:40 | **Enes** | Canlı kod & veri: `src/solver.py`, `data/test_60.json`, `src/scorer.py` | Deterministik çözücü, 60-vaka dengesi, pilot → lock, katı regex scorer |
-| `3:40 – 5:35` | 1:55 | **Ertuğrul** | `results/figures/fig1`, `fig2`, `fig4` | 3 model + 8-bit/greedy kurulum, ana `direct` sonuçları & flip analizi |
+| `3:40 – 5:35` | 1:55 | **Ertuğrul** | `results/figures/fig1`, `fig2`, `fig4` | 4 model (2 aile) + 8-bit/greedy kurulum, ana `direct` sonuçları (720 üretim) & flip analizi |
 | `5:35 – 6:35` | 1:00 | **Ertuğrul** | `results/scored/error_analysis_candidates.md` (`final_003`, `final_001`, `final_007`) | Ham çıktılarla somut hata incelemesi (double-negation & `ANSAYIN: FAVOR`) |
-| `6:35 – 7:45` | 1:10 | **Ertuğrul** | `results/figures/fig5_direct_vs_cot.png` & `results/raw_cot/` örnekleri | Opsiyonel `cot` çalışması (+48.3 pp kazanım vs. −45.0 pp çöküş & `FAVER`) |
+| `6:35 – 7:45` | 1:10 | **Ertuğrul** | `results/figures/fig5_direct_vs_cot.png` & `fig6_ci_and_significance.png` | Opsiyonel `cot` çalışması (Cosmos-9B %98.3 EN / %78.3 TR, −20 pp dil açığı, Trendyol-7B çöküşü) |
 | `7:45 – 8:15` | 0:30 | **Enes + Ertuğrul** *(ikisi birlikte)* | `README.md` §7–§9 & terminalde `pytest -v` | Sonuç, kısıtlar, yeniden üretilebilirlik & AI kullanım beyanı |
 
 ### Çekim Öncesi Hızlı Kontrol Listesi
@@ -78,30 +78,30 @@ Test setini kilitlemeden önce 8 vakalık ayrı bir pilot (`data/pilot_8.json`) 
 > **[Kamera: Ertuğrul ön planda (Enes küçük pencerede kalabilir). Ekran: `results/figures/fig1_accuracy_by_model_condition.png`.]**
 
 **Ertuğrul (`3:40 – 4:40`):**  
-Teşekkürler Enes. Ben Ertuğrul Kızıl. Kilitli 60 vakayı üç koşulda, yani model başına 180, toplamda 540 çekirdek üretimle üç açık kaynak model üzerinde Google Colab GPU'da koşturduk:
+Teşekkürler Enes. Ben Ertuğrul Kızıl. Kilitli 60 vakayı üç koşulda, yani model başına 180, toplamda 720 `direct` ve 720 `cot` olmak üzere **1.440 üretimle** iki farklı mimari aileden **dört açık kaynak model** üzerinde Google Colab GPU'da koşturduk:
 1. `Qwen/Qwen2.5-7B-Instruct` — genel çok dilli 7B baz model,
 2. `Trendyol/Trendyol-LLM-7B-chat-v4.1.0` — Qwen2.5-7B tabanlı Türkçe uyarlanmış 7B model,
-3. `Qwen/Qwen3-4B-Instruct-2507` — daha yeni ve kompakt 4B çok dilli model.
+3. `Qwen/Qwen3-4B-Instruct-2507` — daha yeni ve kompakt 4B çok dilli model,
+4. `ytu-ce-cosmos/Turkish-Gemma-9b-v0.1` (`Cosmos-Gemma-9B`) — Gemma-2 mimarisi tabanlı Türkçe uyarlanmış 9B model; böylece bulgularımızın yalnızca Qwen ailesine özgü olmadığını doğruladık.
 
 Hepsini aynı 8-bit `bitsandbytes` kuantizasyonu, deterministik greedy decoding (`do_sample=False`) ve `direct` modda `max_new_tokens=64` bütçesiyle çalıştırdık.
 
-Ekrandaki **Şekil 1** ana `direct` sonuçlarını özetliyor ve ilk bulgumuz oldukça çarpıcı: **9 model × koşul hücresinin tamamı %50.0 majority baseline çizgisinin altında kaldı** (genel doğruluk 193/540, yani %35.7).
-- `qwen25_7b` en yüksek ham doğruluğu verse de %48.3 (`EN-Ordered`), %46.7 (`TR-Ordered`) ve %48.3 (`TR-Distractor`) ile %50'yi aşamıyor.
-- `trendyol_7b` İngilizcede %31.7 iken Türkçede %45.0'e çıkıyor (+13.3 puan), ancak `TR-Distractor` eklendiğinde **−8.3 puan düşerek %36.7'ye** geriliyor.
-- `qwen3_4b` ise İngilizcede %40.0 iken Türkçede %11.7 (`TR-Ordered`) ve %13.3'e (`TR-Distractor`) çöküyor.
+Ekrandaki **Şekil 1** ana `direct` sonuçlarını özetliyor ve ilk bulgumuz çok net: **tek geçişte parite takibi her iki mimari ailede de başarısız oluyor** (genel doğruluk 285/720, yani %39.6).
+- Qwen ailesindeki 9 hücrenin tamamı %50.0 majority baseline'ın altında: `qwen25_7b` %48.3 / %46.7 / %48.3, `trendyol_7b` %31.7 → %45.0 → %36.7, `qwen3_4b` ise %40.0 → %11.7 / %13.3.
+- Cross-family 9B `cosmos_gemma_9b` bile `0` format hatasıyla yalnızca **%51.7 (`EN-Ordered`), %53.3 (`TR-Ordered`) ve %48.3 (`TR-Distractor`)** alarak şans sınırında kalıyor; özellikle tek olumsuzlama ($d=1$) vakalarında %81.3 iken ikinci olumsuzlama ($d=2$) gelince %35.3–%41.2'ye çakılıyor.
 
 > **[Ekran: `results/figures/fig2_label_distribution_and_invalid.png` ve ardından `results/figures/fig4_condition_flips.png`.]**
 
 **Ertuğrul (`4:40 – 5:35`):**  
 Neden böyle olduğunu **Şekil 2** çok net açıklıyor:
-- `qwen25_7b` hiç format hatası yapmasa da (`0 invalid`), özellikle Türkçede ciddi bir **negatif sınıf çöküşü** yaşıyor: `TR-Ordered`'da 60 vakanın **56'sında (%93)** `KARŞI` tahmin ediyor! Yani gerçek bir zincir takibi yapmıyor; neredeyse sabit tahminle %46.7'de kalıyor.
+- `qwen25_7b` hiç format hatası yapmasa da (`0 invalid`), Türkçede ciddi bir **negatif sınıf çöküşü** yaşıyor: `TR-Ordered`'da 60 vakanın **56'sında (%93)** `KARŞI` tahmin ediyor!
 - `qwen3_4b` ise Türkçede "açıklama yazma" kuralını dinlemeyip adım adım açıklama yazmaya başlıyor ve 64 token sınırında kesildiği için vakaların %77–%80'inde (`46/60` ve `48/60`) `INVALID` kalıyor.
-- **Şekil 4**'teki eşleştirilmiş geçişlere (condition flips) baktığımızda, distractor etkisinin en temiz görüldüğü model `trendyol_7b`: `TR-Ordered → TR-Distractor` geçişinde **6 vaka doğrudan yanlışa dönüyor (`C→I`)**, yalnızca 1 vaka düzeliyor (net −5). `qwen25_7b`'de yalnızca 1 `C→I` var ama bunun nedeni neredeyse her şeye `KARŞI` demesi.
+- **Şekil 4**'teki eşleştirilmiş geçişlere (condition flips) baktığımızda, distractor eklendiğinde Türkçe uyarlanmış her iki model de düşüyor: `trendyol_7b` **−8.3 puan** (`6 C→I`, net −5), `cosmos_gemma_9b` ise **−5.0 puan** (`10 C→I`, net −3) geriliyor.
 
 > **[Ekran: `results/scored/error_analysis_candidates.md` dosyasını aç; önce `qwen3_4b | TR-Distractor | final_003`, sonra `trendyol_7b | EN-Ordered | final_001` ve `TR-Distractor | final_007` ham çıktılarını göster.]**
 
 **Ertuğrul (`5:35 – 6:35`):**  
-347 yanlış çıktıyı 6 karşılıklı dışlayıcı kategoride inceledik (`95` kesilme, `52` diğer format ihlali, `141` yüksek negation valid yanlış, `59` düşük negation valid yanlış). İki somut, düzenlenmemiş ham örneği paylaşmak istiyorum:
+720 `direct` çıktısındaki 435 yanlışı 6 karşılıklı dışlayıcı kategoride inceledik (`95` kesilme, `52` diğer format ihlali, `218` yüksek negation valid yanlış, `70` düşük negation valid yanlış). İki somut, düzenlenmemiş ham örneği paylaşmak istiyorum:
 
 İlki `qwen3_4b`, `TR-Distractor`, `final_003` (gerçek cevap `DESTEK`, 3 hop, 2 negation):
 Model 64 token sınırına çarpıp `CEVAP:` yazamadan kesiliyor — ama asıl kritik hata satır içinde gizli. Şöyle yazmış: *"Selin: Karşı ... Can: Karşı (Selin ile aynı görüşü paylaşmıyorum → Selin'in Karşı olduğu için Can da Karşı)"*. Yani hem yan daldaki `Can`'ı takip etmiş hem de açık bir **double-negation (çift olumsuzlama) hatası** yapmış: Karşı olan biriyle aynı görüşü paylaşmamak `Destek` olması gerekirken `Karşı` demiş.
@@ -112,19 +112,19 @@ Model 64 token sınırına çarpıp `CEVAP:` yazamadan kesiliyor — ama asıl k
 
 ## Bölüm 4 — Opsiyonel `cot` Araştırması ve Kapanış (Ertuğrul Kızıl & Enes Baylav | `6:35 – 8:15`)
 
-> **[Ekran: `results/figures/fig5_direct_vs_cot.png` (gerekirse `results/raw_cot/` içinden birer ham örnek göster).]**
+> **[Ekran: `results/figures/fig5_direct_vs_cot.png` ve `results/figures/fig6_ci_and_significance.png`.]**
 
 **Ertuğrul (`6:35 – 7:45`):**  
-Ana deneyde hiçbir model tek geçişte %50'yi aşamayınca, opsiyonel ileri araştırma olarak aynı kilitli 60 vaka ve aynı katı scorer üzerinde **yapılandırılmış ara temsil (`cot`)** istemini test ettik (`Kullanıcı -> Hedef -> (+1/-1) -> Tutum`, `max_new_tokens=512`). **Şekil 5** hem büyük kazanımları hem de ciddi gerilemeleri şeffaf biçimde gösteriyor:
+Ana deneyde hiçbir model tek geçişte şans sınırını aşamayınca, aynı kilitli 60 vaka ve aynı katı scorer üzerinde **yapılandırılmış ara temsil (`cot`)** istemini test ettik (`Kullanıcı -> Hedef -> (+1/-1) -> Tutum`, `max_new_tokens=512`). **Şekil 5 ve Şekil 6** (95% Wilson güven aralıkları ve Exact McNemar testleri) çarpıcı dört farklı davranışı ortaya koyuyor:
 
-1. **Büyük kazanım:** `qwen3_4b` Türkçede kesilme sorununu tamamen sıfırladı (`46 → 0` ve `48 → 0 invalid`) ve `TR-Ordered`'da %11.7'den **%60.0'a (+48.3 puan, tam 30/30 dengeli tahmin)**, `TR-Distractor`'da ise %13.3'ten **%55.0'e (+41.7 puan)** sıçrayarak %50.0 tabanını net biçimde aşan tek model oldu. Az önce hata yaptığı `final_003`'ü de artık hatasız çözüyor. `qwen25_7b` de `TR-Ordered`'da %46.7'den %51.7'ye (+5.0 puan) yükselip sınıf çöküşünü belirgin biçimde azalttı (`4/56 → 19/41`).
-2. **Gizli format darboğazı:** `qwen3_4b` İngilizce `EN-Ordered`'da genel doğrulukta %40.0'da sabit görünse de **valid-only doğruluğu %82.8'e (24/29)** fırladı! Neden genel skora yansımadı? Çünkü 31 geçersiz çıktının 30'unda `ANSWER: FAVOR` yerine `ANSWER: FAVER` yazım hatası yaptı; ham çıktıyı düzeltmediğimiz için hepsi 0 puan aldı.
-3. **Sert gerileme:** Türkçe uyarlanmış `trendyol_7b` yapılandırılmış CoT'ta adeta çöktü: `TR-Ordered`'da %45.0'ten **%0.0'a (−45.0 puan, 58/60 invalid)**, `TR-Distractor`'da %36.7'den **%1.7'ye (−35.0 puan, 57/60 invalid)** düştü; çünkü iz satırını üretip zorunlu `CEVAP:` satırını tamamen atladı.
+1. **Çözülebilirlik kanıtı ve saf diller arası muhakeme açığı (`Cosmos-Gemma-9B`):** `cosmos_gemma_9b` İngilizce CoT'ta %51.7'den **%98.3'e (59/60, +46.7 puan, $p < 0.000001$, `0 invalid`)** fırlayarak kıyaslama görevimizin tamamen çözülebilir olduğunu kanıtlıyor! Türkçede de **%78.3 (`TR-Ordered`, +25.0 puan, $p = 0.000729$)** ve **%73.3 (`TR-Distractor`, +25.0 puan, $p = 0.005925$)** seviyesine çıkıyor. Ancak her iki dilde de sıfır format hatası (`0 invalid`) yapmasına rağmen İngilizceden Türkçeye **−20.0 puanlık ($p = 0.001831$)** istatistiksel olarak anlamlı bir düşüş yaşıyor — yani Türkçe uyarlanmış bir 9B modelde bile saf, formattan bağımsız bir diller arası muhakeme açığı mevcut.
+2. **Küçük modelde büyük kazanım (`Qwen3-4B`):** `qwen3_4b` Türkçede kesilme sorununu sıfırlayarak %11.7'den **%60.0'a (+48.3 puan, $p < 0.000001$)** ve %13.3'ten **%55.0'e (+41.7 puan)** sıçrıyor. İngilizce CoT'ta ise 30 vakada `ANSWER: FAVER` yazım hatası yaptığı için katı skoru %40.0'da kalıyor (ikincil format tanısı %83.3).
+3. **İki Türkçe uyarlanmış model arasında keskin zıtlık (`Cosmos-9B` vs. `Trendyol-7B`):** `cosmos_gemma_9b` Türkçe CoT'ta %78.3 / %73.3'e çıkarken, `trendyol_7b` zorunlu `CEVAP:` ön ekini atladığı için **%0.0 (−45.0 puan, 58/60 invalid)** ve **%1.7 (−35.0 puan, 57/60 invalid)** seviyesine çöküyor.
 
 > **[Kamera: Enes ve Ertuğrul tekrar birlikte görünür. Ekran: `README.md` §7–§9 (Sonuç, Kısıtlar, Reproducibility) ve kısa `pytest -v` çıktısı.]**
 
 **Ertuğrul (`7:45 – 8:00`):**  
-Özetle; 4B–7B ölçeğindeki modeller tek geçişte işaret paritesi takibini çözemiyor. Türkçe adaptasyon doğrudan yanıtta ufak avantaj sağlasa da yapılandırılmış yönerge takibinde kırılgan kalabiliyor; buna karşın daha yeni `qwen3_4b`, doğru ara temsil verildiğinde her iki 7B modeli de geçiyor. Kısıtlarımız arasında şablonların sentetik ve ironisiz olması, 60 vakalık örneklem boyutu, 8-bit kuantizasyon ve `direct` (T4) ile `cot` (L4/T4) arasında yalnızca gecikmeyi etkileyen GPU farkı yer alıyor.
+Özetle; 4B–9B ölçeğindeki modeller iki farklı mimari ailede de tek geçişte işaret paritesi takibini çözemiyor. Yapılandırılmış ara temsil `Cosmos-Gemma-9B`'yi İngilizcede %98.3'e taşırken Türkçede %78.3'te bırakarak saf bir diller arası muhakeme açığını belgeliyor ve Türkçe uyarlama stratejilerinin yönerge takibinde ne kadar farklılaşabildiğini (`Cosmos-9B` vs. `Trendyol-7B`) gösteriyor. Kısıtlarımız arasında şablonların sentetik olması, 60 vakalık örneklem boyutu, 8-bit kuantizasyon ve 2 model ailesi / 4 model kapsamı yer alıyor.
 
 **Enes (`8:00 – 8:15`):**  
-Tüm ham JSONL çıktıları düzenlenmeden depomuzda saklanıyor; `pytest -v` test paketimiz ve `src/analyze_results.py` betiğimizle tüm tablolar ve 5 grafik tek komutla yeniden üretilebiliyor. Ayrıca `README.md` sonunda belirttiğimiz gibi, planlama, iskelet kod/test yazımı ve rapor düzenlemesinde Gemini ve Antigravity araçlarından destek aldık; ancak deney tasarımı, şablon kontrolü, tüm Colab GPU koşuları ve sonuç doğrulaması tamamen ikimizin sorumluluğundadır. Dinlediğiniz için teşekkür ederiz!
+1.440 ham JSONL çıktısının tamamı düzenlenmeden depomuzda saklanıyor; `pytest -v` test paketimiz, `src/analyze_results.py` betiğimiz ve GitHub Pages üzerindeki etkileşimli vaka gezginimizle (`docs/index.html`) tüm tablolar, 6 grafik ve ham örnekler tek komutla yeniden üretilebiliyor. Ayrıca `README.md` sonunda belirttiğimiz gibi, planlama, iskelet kod/test yazımı ve rapor düzenlemesinde Gemini ve Antigravity araçlarından destek aldık; ancak deney tasarımı, şablon kontrolü, tüm Colab GPU koşuları ve sonuç doğrulaması tamamen ikimizin sorumluluğundadır. Dinlediğiniz için teşekkür ederiz!

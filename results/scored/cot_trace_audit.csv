@@ -8,3 +8,6 @@ trendyol_7b,TR-Distractor,21,19,2,10,7,59
 qwen3_4b,EN-Ordered,26,0,0,10,0,36
 qwen3_4b,TR-Ordered,0,0,4,20,0,24
 qwen3_4b,TR-Distractor,0,0,0,27,0,27
+cosmos_gemma_9b,EN-Ordered,0,0,0,1,0,1
+cosmos_gemma_9b,TR-Ordered,0,0,0,13,0,13
+cosmos_gemma_9b,TR-Distractor,0,0,0,16,0,16

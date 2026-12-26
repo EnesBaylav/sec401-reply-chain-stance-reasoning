@@ -1391,14 +1391,19 @@ def plot_label_distribution_and_invalid(
         zorder=5,
     )
     ax.set_xticks(x)
-    ax.set_xticklabels(labels, fontsize=8 if len(labels) <= 12 else 7.2)
+    ax.set_xticklabels(
+        labels,
+        fontsize=8 if len(labels) <= 12 else 7.2,
+        rotation=25,
+        ha="right",
+    )
     ax.set_ylim(0, 100)
     ax.set_ylabel("Share of all expected cases (%)")
     ax.set_title("Predicted label distribution and INVALID share by model and condition")
     ax.grid(axis="y", alpha=0.25, zorder=0)
     ax.legend(
         loc="upper center",
-        bbox_to_anchor=(0.5, -0.14),
+        bbox_to_anchor=(0.5, -0.22),
         ncol=4,
         frameon=False,
     )
@@ -1554,9 +1559,20 @@ def plot_condition_flips(flip_summary_df: pd.DataFrame, path: Path) -> Path:
 def plot_direct_vs_cot(cot_comparison_df: pd.DataFrame, path: Path) -> Path:
     """Figure 5: Direct vs CoT accuracy, signed delta, and invalid counts."""
     _apply_plot_style()
+    short_models = {
+        "qwen25_7b": "Qwen2.5-7B",
+        "trendyol_7b": "Trendyol-7B",
+        "qwen3_4b": "Qwen3-4B",
+        "cosmos_gemma_9b": "Cosmos-9B",
+    }
+    short_conds = {
+        "EN-Ordered": "EN-Ord",
+        "TR-Ordered": "TR-Ord",
+        "TR-Distractor": "TR-Dist",
+    }
     labels = [
-        f"{MODEL_DISPLAY_NAMES.get(row['model_key'], row['model_key'])}\n"
-        f"{row['condition']}"
+        f"{short_models.get(row['model_key'], row['model_key'])} · "
+        f"{short_conds.get(row['condition'], row['condition'])}"
         for _, row in cot_comparison_df.iterrows()
     ]
     x = np.arange(len(labels))
@@ -1667,7 +1683,7 @@ def plot_direct_vs_cot(cot_comparison_df: pd.DataFrame, path: Path) -> Path:
     for ax in axes:
         ax.set_xticks(x)
         ax.set_xticklabels(
-            labels, fontsize=7.5 if len(labels) <= 12 else 6.8, rotation=20, ha="right"
+            labels, fontsize=7.8 if len(labels) <= 12 else 6.8, rotation=40, ha="right"
         )
         ax.grid(axis="y", alpha=0.25, zorder=0)
     fig.suptitle(

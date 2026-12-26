@@ -24,6 +24,9 @@ Every incorrect prediction is assigned to exactly one mutually exclusive primary
 | qwen3_4b | EN-Ordered | 0 | 0 | 0 | 11 | 18 | 7 | 36 |
 | qwen3_4b | TR-Ordered | 46 | 0 | 0 | 0 | 3 | 4 | 53 |
 | qwen3_4b | TR-Distractor | 48 | 0 | 0 | 0 | 2 | 2 | 52 |
+| cosmos_gemma_9b | EN-Ordered | 0 | 0 | 0 | 0 | 26 | 3 | 29 |
+| cosmos_gemma_9b | TR-Ordered | 0 | 0 | 0 | 0 | 25 | 3 | 28 |
+| cosmos_gemma_9b | TR-Distractor | 0 | 0 | 0 | 0 | 26 | 5 | 31 |
 
 ## Representative unedited raw examples per category
 
@@ -111,7 +114,7 @@ Kerem: Kuzey Yurdu çamaşırhane yenilemesi konusunda Deniz ile aynı görüş�
 ANSAY: FAVOR
 ```
 
-### valid_wrong_high_negation (n=141)
+### valid_wrong_high_negation (n=218)
 
 #### Example 1: qwen25_7b | EN-Ordered | final_054
 
@@ -143,7 +146,7 @@ CEVAP: DESTEK
 ANSWER: FAVOR
 ```
 
-### valid_wrong_low_negation (n=59)
+### valid_wrong_low_negation (n=70)
 
 #### Example 1: trendyol_7b | TR-Distractor | final_001
 
@@ -177,7 +180,7 @@ CEVAP: DESTEK
 
 ## TR-Ordered Correct -> TR-Distractor Incorrect cases
 
-Total such degraded cases: **11**.
+Total such degraded cases: **21**.
 
 ### Degraded Example 1: qwen25_7b | final_054
 
@@ -227,4 +230,4 @@ Kerem'in "Kuzey Yurdu çamaşırhane yenilemesi" konusuna yönelik nihai tutumu,
 Kerem: Kuzey Yurdu çamaşırhane yenilemesi konusunda Deniz ile aynı görüşü paylaşıyorum.
 ```
 
-(8 additional degraded cases are listed in `case_flips.csv`.)
+(18 additional degraded cases are listed in `case_flips.csv`.)

@@ -15,6 +15,9 @@ All primary accuracy estimates use strict automatic scoring (`src/scorer.py`), k
 | direct | qwen3_4b | EN-Ordered | 24/60 | 40.0% | [28.6%, 52.6%] |
 | direct | qwen3_4b | TR-Ordered | 7/60 | 11.7% | [5.8%, 22.2%] |
 | direct | qwen3_4b | TR-Distractor | 8/60 | 13.3% | [6.9%, 24.2%] |
+| direct | cosmos_gemma_9b | EN-Ordered | 31/60 | 51.7% | [39.3%, 63.8%] |
+| direct | cosmos_gemma_9b | TR-Ordered | 32/60 | 53.3% | [40.9%, 65.4%] |
+| direct | cosmos_gemma_9b | TR-Distractor | 29/60 | 48.3% | [36.2%, 60.7%] |
 | cot | qwen25_7b | EN-Ordered | 30/60 | 50.0% | [37.7%, 62.3%] |
 | cot | qwen25_7b | TR-Ordered | 31/60 | 51.7% | [39.3%, 63.8%] |
 | cot | qwen25_7b | TR-Distractor | 28/60 | 46.7% | [34.6%, 59.1%] |
@@ -24,6 +27,9 @@ All primary accuracy estimates use strict automatic scoring (`src/scorer.py`), k
 | cot | qwen3_4b | EN-Ordered | 24/60 | 40.0% | [28.6%, 52.6%] |
 | cot | qwen3_4b | TR-Ordered | 36/60 | 60.0% | [47.4%, 71.4%] |
 | cot | qwen3_4b | TR-Distractor | 33/60 | 55.0% | [42.5%, 66.9%] |
+| cot | cosmos_gemma_9b | EN-Ordered | 59/60 | 98.3% | [91.1%, 99.7%] |
+| cot | cosmos_gemma_9b | TR-Ordered | 47/60 | 78.3% | [66.4%, 86.9%] |
+| cot | cosmos_gemma_9b | TR-Distractor | 44/60 | 73.3% | [61.0%, 82.9%] |
 
 ## 2. Paired Exact McNemar Tests — Direct Condition Shifts
 
@@ -35,6 +41,8 @@ All primary accuracy estimates use strict automatic scoring (`src/scorer.py`), k
 | trendyol_7b | TR-Ordered -> TR-Distractor | 45.0% | 36.7% | -8.3 | 21 | 6 | 1 | 32 | 7 | 0.125000 | `ns` |
 | qwen3_4b | EN-Ordered -> TR-Ordered | 40.0% | 11.7% | -28.3 | 5 | 19 | 2 | 34 | 21 | 0.000221 | `***` |
 | qwen3_4b | TR-Ordered -> TR-Distractor | 11.7% | 13.3% | +1.7 | 3 | 4 | 5 | 48 | 9 | 1.000000 | `ns` |
+| cosmos_gemma_9b | EN-Ordered -> TR-Ordered | 51.7% | 53.3% | +1.7 | 23 | 8 | 9 | 20 | 17 | 1.000000 | `ns` |
+| cosmos_gemma_9b | TR-Ordered -> TR-Distractor | 53.3% | 48.3% | -5.0 | 22 | 10 | 7 | 21 | 17 | 0.629059 | `ns` |
 
 ## 3. Paired Exact McNemar Tests — CoT Condition Shifts
 
@@ -46,6 +54,8 @@ All primary accuracy estimates use strict automatic scoring (`src/scorer.py`), k
 | trendyol_7b | TR-Ordered -> TR-Distractor | 0.0% | 1.7% | +1.7 | 0 | 0 | 1 | 59 | 1 | 1.000000 | `ns` |
 | qwen3_4b | EN-Ordered -> TR-Ordered | 40.0% | 60.0% | +20.0 | 19 | 5 | 17 | 19 | 22 | 0.016901 | `*` |
 | qwen3_4b | TR-Ordered -> TR-Distractor | 60.0% | 55.0% | -5.0 | 25 | 11 | 8 | 16 | 19 | 0.647606 | `ns` |
+| cosmos_gemma_9b | EN-Ordered -> TR-Ordered | 98.3% | 78.3% | -20.0 | 46 | 13 | 1 | 0 | 14 | 0.001831 | `**` |
+| cosmos_gemma_9b | TR-Ordered -> TR-Distractor | 78.3% | 73.3% | -5.0 | 36 | 11 | 8 | 5 | 19 | 0.647606 | `ns` |
 
 ## 4. Paired Exact McNemar Tests — Direct -> CoT Prompt Shifts
 
@@ -60,3 +70,6 @@ All primary accuracy estimates use strict automatic scoring (`src/scorer.py`), k
 | qwen3_4b | EN-Ordered: direct -> cot | 40.0% | 40.0% | +0.0 | 18 | 6 | 6 | 30 | 12 | 1.000000 | `ns` |
 | qwen3_4b | TR-Ordered: direct -> cot | 11.7% | 60.0% | +48.3 | 6 | 1 | 30 | 23 | 31 | <0.000001 | `***` |
 | qwen3_4b | TR-Distractor: direct -> cot | 13.3% | 55.0% | +41.7 | 5 | 3 | 28 | 24 | 31 | 0.000005 | `***` |
+| cosmos_gemma_9b | EN-Ordered: direct -> cot | 51.7% | 98.3% | +46.7 | 31 | 0 | 28 | 1 | 28 | <0.000001 | `***` |
+| cosmos_gemma_9b | TR-Ordered: direct -> cot | 53.3% | 78.3% | +25.0 | 30 | 2 | 17 | 11 | 19 | 0.000729 | `***` |
+| cosmos_gemma_9b | TR-Distractor: direct -> cot | 48.3% | 73.3% | +25.0 | 23 | 6 | 21 | 10 | 27 | 0.005925 | `**` |

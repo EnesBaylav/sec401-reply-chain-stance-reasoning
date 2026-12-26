@@ -193,3 +193,37 @@ qwen3_4b,TR-Ordered->TR-Distractor,final_056,I->C,TR-Ordered,,False,False,missin
 Furkan: Deniz ile farklı görüşteyim → FURKAN: DESTEK  
 Can: Furkan ile farklı görüşteyim → CAN: KARŞI  
 Selin: Can ile hemfikir değilim → SELİN: DE",TR-Distractor,KARŞI,True,True,,CEVAP: KARŞI,KARŞI,KARŞI,5,4
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_002,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,3,2
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_004,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,3,3
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_005,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,3,3
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_009,I->C,EN-Ordered,AGAINST,True,False,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,FAVOR,DESTEK,3,2
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_010,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,3,3
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_014,I->C,EN-Ordered,FAVOR,True,False,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,AGAINST,KARŞI,3,2
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_017,I->C,EN-Ordered,AGAINST,True,False,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,FAVOR,DESTEK,3,3
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_023,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,4,2
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_025,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,4,3
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_032,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,False,,CEVAP: DESTEK,AGAINST,KARŞI,4,3
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_036,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,False,,CEVAP: DESTEK,AGAINST,KARŞI,4,1
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_038,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,False,,CEVAP: DESTEK,AGAINST,KARŞI,4,2
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_041,I->C,EN-Ordered,AGAINST,True,False,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,FAVOR,DESTEK,5,1
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_047,C->I,EN-Ordered,FAVOR,True,True,,ANSWER: FAVOR,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,FAVOR,DESTEK,5,4
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_050,C->I,EN-Ordered,AGAINST,True,True,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,False,,CEVAP: DESTEK,AGAINST,KARŞI,5,1
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_051,I->C,EN-Ordered,AGAINST,True,False,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,FAVOR,DESTEK,5,1
+cosmos_gemma_9b,EN-Ordered->TR-Ordered,final_057,I->C,EN-Ordered,AGAINST,True,False,,ANSWER: AGAINST,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,FAVOR,DESTEK,5,4
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_003,C->I,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,False,,CEVAP: KARŞI,DESTEK,DESTEK,3,2
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_004,C->I,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,TR-Distractor,DESTEK,True,False,,CEVAP: DESTEK,KARŞI,KARŞI,3,3
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_005,I->C,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,TR-Distractor,DESTEK,True,True,,CEVAP: DESTEK,DESTEK,DESTEK,3,3
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_012,C->I,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,TR-Distractor,DESTEK,True,False,,CEVAP: DESTEK,KARŞI,KARŞI,3,1
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_013,C->I,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,False,,CEVAP: KARŞI,DESTEK,DESTEK,3,1
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_015,C->I,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,False,,CEVAP: KARŞI,DESTEK,DESTEK,3,2
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_030,I->C,TR-Ordered,DESTEK,True,False,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,True,,CEVAP: KARŞI,KARŞI,KARŞI,4,2
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_031,C->I,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,False,,CEVAP: KARŞI,DESTEK,DESTEK,4,2
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_032,I->C,TR-Ordered,DESTEK,True,False,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,True,,CEVAP: KARŞI,KARŞI,KARŞI,4,3
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_034,C->I,TR-Ordered,KARŞI,True,True,,CEVAP: KARŞI,TR-Distractor,DESTEK,True,False,,CEVAP: DESTEK,KARŞI,KARŞI,4,4
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_036,I->C,TR-Ordered,DESTEK,True,False,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,True,,CEVAP: KARŞI,KARŞI,KARŞI,4,1
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_039,C->I,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,False,,CEVAP: KARŞI,DESTEK,DESTEK,4,2
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_040,I->C,TR-Ordered,DESTEK,True,False,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,True,,CEVAP: KARŞI,KARŞI,KARŞI,4,3
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_041,C->I,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,False,,CEVAP: KARŞI,DESTEK,DESTEK,5,1
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_047,I->C,TR-Ordered,KARŞI,True,False,,CEVAP: KARŞI,TR-Distractor,DESTEK,True,True,,CEVAP: DESTEK,DESTEK,DESTEK,5,4
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_049,C->I,TR-Ordered,DESTEK,True,True,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,False,,CEVAP: KARŞI,DESTEK,DESTEK,5,5
+cosmos_gemma_9b,TR-Ordered->TR-Distractor,final_058,I->C,TR-Ordered,DESTEK,True,False,,CEVAP: DESTEK,TR-Distractor,KARŞI,True,True,,CEVAP: KARŞI,KARŞI,KARŞI,5,5

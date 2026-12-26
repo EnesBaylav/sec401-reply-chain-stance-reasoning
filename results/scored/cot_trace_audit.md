@@ -15,7 +15,10 @@ Every incorrect CoT prediction (`is_correct == False` under strict `src/scorer.p
 | qwen3_4b | EN-Ordered | 26 | 0 | 0 | 10 | 0 | 36 |
 | qwen3_4b | TR-Ordered | 0 | 0 | 4 | 20 | 0 | 24 |
 | qwen3_4b | TR-Distractor | 0 | 0 | 0 | 27 | 0 | 27 |
-| **Total** | **All cells** | **76** | **84** | **32** | **136** | **18** | **346** |
+| cosmos_gemma_9b | EN-Ordered | 0 | 0 | 0 | 1 | 0 | 1 |
+| cosmos_gemma_9b | TR-Ordered | 0 | 0 | 0 | 13 | 0 | 13 |
+| cosmos_gemma_9b | TR-Distractor | 0 | 0 | 0 | 16 | 0 | 16 |
+| **Total** | **All cells** | **76** | **84** | **32** | **166** | **18** | **376** |
 
 ## Representative Unedited CoT Examples per Category
 
@@ -93,7 +96,7 @@ Furkan -> Deniz -> (-1) -> AGAINST
 ANSWER: AGAINST
 ```
 
-### `intermediate_sign_propagation_error` (n=136)
+### `intermediate_sign_propagation_error` (n=166)
 
 #### Example 1: `qwen25_7b | EN-Ordered | final_005`
 - ground_truth: `FAVOR`; strict pred_label: `AGAINST`; is_valid: `True`; hops: `3`; negation_count: `3`

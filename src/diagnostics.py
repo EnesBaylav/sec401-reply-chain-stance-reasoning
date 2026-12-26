@@ -947,7 +947,13 @@ def plot_ci_and_significance(
     ax_ci.grid(axis="x", linestyle="-", alpha=0.22)
     ax_ci.spines["top"].set_visible(False)
     ax_ci.spines["right"].set_visible(False)
-    ax_ci.legend(loc="lower right", frameon=True, fontsize=8.5)
+    ax_ci.legend(
+        loc="upper center",
+        bbox_to_anchor=(0.5, -0.11),
+        ncol=3,
+        frameon=False,
+        fontsize=8.5,
+    )
 
     # Right panel: Paired CoT - Direct delta with Exact McNemar significance markers
     if ax_delta is not None:
